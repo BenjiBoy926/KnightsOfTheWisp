@@ -231,7 +231,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 3507b97c4f9ff0e41b3b44b42a5739f7, type: 2}
     - target: {fileID: 3971130924698502630, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 5101414906605673024, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_Name
@@ -640,7 +640,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 993612a1e35461446a18fab92f5f3eb2, type: 2}
     - target: {fileID: 3971130924698502630, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 4286867146449019190, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_text
@@ -794,7 +794,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: ddac0102a3e127c448c9ad3e4157b7d9, type: 2}
     - target: {fileID: 3971130924698502630, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 5101414906605673024, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_Name
@@ -1043,7 +1043,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: a4de038665c080c4f828968fe8fd978b, type: 2}
     - target: {fileID: 3971130924698502630, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 5101414906605673024, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_Name
@@ -1170,7 +1170,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3971130924698502630, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 5101414906605673024, guid: 86398ba1f9086dd4abb6628849bce6a6, type: 3}
       propertyPath: m_Name
@@ -2901,7 +2901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2658952773716326641, guid: 20ad5e644c0da144da412113093c2ab1, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7095416772414518370, guid: 20ad5e644c0da144da412113093c2ab1, type: 3}
       propertyPath: m_Pivot.x
@@ -3225,7 +3225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _playerTurn: {fileID: 7919014680834639915}
   _enemyTurn: {fileID: 1058725971615380619}
-  _muteThisBattle: 1
+  _muteThisBattle: 0
 --- !u!4 &7365386443031279769
 Transform:
   m_ObjectHideFlags: 0

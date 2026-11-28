@@ -63,6 +63,15 @@ public class Battle : MonoBehaviour
         _sequencer = GetComponent<BattleSequencer>();
         _player = GetComponentInChildren<Player>();
         _computerPlayer = GetComponentInChildren<ComputerPlayer>();
+
+        // NOTE: easier to do level design if canvases are disabled at edit time, so this line of code makes sure
+        // we can just leave them disabled without breaking the game at run time
+        Canvas[] canvases = FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (var canvas in canvases)
+        {
+            canvas.gameObject.SetActive(true);
+        }
+
         Prepare();
     }
 

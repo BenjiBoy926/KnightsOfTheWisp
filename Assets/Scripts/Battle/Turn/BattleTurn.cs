@@ -19,7 +19,7 @@ public class BattleTurn : MonoBehaviour
     private void Awake()
     {
         _battle = GetComponent<Battle>();
-        _animation = GetComponentInChildren<BattleTurnChangeAnimation>();
+        _animation = GetComponentInChildren<BattleTurnChangeAnimation>(true);
     }
 
 
