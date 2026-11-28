@@ -251,7 +251,7 @@ public class Character : MonoBehaviour
         _battle.NotifyCharacterMoveFinished(this, other);
     }
 
-    private IEnumerator RaiseEvent(BattleEvent e)
+    public IEnumerator RaiseEvent(BattleEvent e)
     {
         yield return _abilities.GetActivationSequence(e);
         yield return _battle.GetSequence(e);

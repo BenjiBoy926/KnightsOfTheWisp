@@ -27,6 +27,7 @@ public class CharacterAttackBehaviour : MonoBehaviour
     {
         yield return _character.BeginMoveSequence(other);
         yield return GetAttackAloneSequence(other);
+        yield return _character.RaiseEvent(BattleEvent.AfterInteraction(_character, other));
         if (InteractionResult.ShouldOtherCounter(_character, other, other.CurrentHealth))
         {
             yield return other.GetAttackAloneSequence(_character);
