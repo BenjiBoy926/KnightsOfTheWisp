@@ -48,4 +48,9 @@ public class BattleEvent
         Interactor = interactor;
         Target = target;
     }
+
+    public override string ToString()
+    {
+        return $"Type: {Type}, Interactor: {Interactor}, Target: {Target}";
+    }
 }

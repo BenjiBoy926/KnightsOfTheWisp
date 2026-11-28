@@ -26,9 +26,7 @@ public class CharacterAttackBehaviour : MonoBehaviour
     public IEnumerator GetSequence(Character other)
     {
         yield return _character.BeginMoveSequence(other);
-        yield return _character.ActivateAbilities(other);
         yield return GetAttackAloneSequence(other);
-        yield return _character.ActivateAbilities(other);
         if (InteractionResult.ShouldOtherCounter(_character, other, other.CurrentHealth))
         {
             yield return other.GetAttackAloneSequence(_character);

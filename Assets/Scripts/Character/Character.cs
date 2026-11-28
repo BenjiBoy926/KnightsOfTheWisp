@@ -217,7 +217,7 @@ public class Character : MonoBehaviour
             other.LookAt(Position);
         }
         yield return MoveToCellCenter();
-        yield return _battle.GetSequence(BattleEvent.MoveStart(this, other));
+        yield return RaiseEvent(BattleEvent.MoveStart(this, other));
     }
 
     public YieldInstruction MoveToCellCenter()
@@ -227,7 +227,7 @@ public class Character : MonoBehaviour
 
     public IEnumerator EndMoveSequence(Character other)
     {
-        yield return _battle.GetSequence(BattleEvent.BeforeMoveEnd(this, other));
+        yield return RaiseEvent(BattleEvent.BeforeMoveEnd(this, other));
 
         WaitInProfile(other);
         ChangeEnergy(-1);
@@ -237,6 +237,7 @@ public class Character : MonoBehaviour
             other.FadeAppearanceToTargetState();
         }
         yield return FadeAppearanceToTargetState();
+        yield return RaiseEvent(BattleEvent.AfterMoveEnd(this, other));
 
         if (other)
         {
@@ -246,11 +247,14 @@ public class Character : MonoBehaviour
         {
             RecordMove();
         }
-
-        yield return _battle.GetSequence(BattleEvent.AfterMoveEnd(this, other));
-
         SetIsActing(false);
         _battle.NotifyCharacterMoveFinished(this, other);
+    }
+
+    private IEnumerator RaiseEvent(BattleEvent e)
+    {
+        yield return _abilities.GetActivationSequence(e);
+        yield return _battle.GetSequence(e);
     }
 
     private void WaitInProfile(Character other)
@@ -633,13 +637,6 @@ public class Character : MonoBehaviour
     public void SetFootstepsAudible(bool audible)
     {
         _footfallAudio.enabled = audible;
-    }
-
-    // -- Abilities -------------------------------------------------------
-
-    public Coroutine ActivateAbilities(Character other)
-    {
-        return CoroutineRunner.Run(this, _abilities.GetActivationSequence(other));
     }
 
     // ── Battle ───────────────────────────────────────────────────────────

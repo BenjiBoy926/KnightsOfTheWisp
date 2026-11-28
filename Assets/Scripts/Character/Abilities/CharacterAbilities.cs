@@ -10,9 +10,9 @@ public class CharacterAbilities : MonoBehaviour
         _character = GetComponentInParent<Character>();
     }
 
-    public IEnumerator GetActivationSequence(Character other)
+    public IEnumerator GetActivationSequence(BattleEvent e)
     {
-        Debug.Log($"Abilities activated on: {other}", _character);
+        Debug.Log($"Abilities activated. Event: {e}", _character);
         yield break;
     }
 }
