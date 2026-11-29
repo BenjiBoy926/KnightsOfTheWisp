@@ -377,7 +377,16 @@ public class Battle : MonoBehaviour
 
     // Sequencer ===
 
-    public IEnumerator GetSequence(BattleEvent e)
+    public IEnumerator SendEvent(BattleEvent e)
+    {
+        foreach (var c in _allCharacters)
+        {
+            yield return c.ReceiveEvent(e);
+        }
+        yield return ReceiveEvent(e);
+    }
+
+    public IEnumerator ReceiveEvent(BattleEvent e)
     {
         return _sequencer.GetSequence(e);
     }

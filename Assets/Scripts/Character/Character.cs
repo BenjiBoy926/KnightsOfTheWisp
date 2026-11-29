@@ -258,7 +258,7 @@ public class Character : MonoBehaviour
         {
             yield return e.Target.ReceiveEvent(e);
         }
-        yield return _battle.GetSequence(e);
+        yield return _battle.ReceiveEvent(e);
     }
 
     public IEnumerator ReceiveEvent(BattleEvent e)

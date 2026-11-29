@@ -172,7 +172,7 @@ public class BattleHistory : MonoBehaviour
     private IEnumerator SequenceEnd()
     {
         yield return _overlay.FadeOut();
-        yield return _battle.GetSequence(BattleEvent.UndoRedoEnd());
+        yield return _battle.ReceiveEvent(BattleEvent.UndoRedoEnd());
         _playingHistories.Remove(this);
     }   
 
