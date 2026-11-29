@@ -24,7 +24,7 @@ public class CharacterDefendBehaviour : MonoBehaviour
 
         EazySoundManager.PlaySound(_clip);
 
-        yield return _character.RaiseEvent(BattleEvent.AfterInteraction(_character, null));
+        yield return _character.SendEvent(BattleEvent.AfterInteraction(_character, null));
         yield return _character.EndMoveSequence(null);
     }
 

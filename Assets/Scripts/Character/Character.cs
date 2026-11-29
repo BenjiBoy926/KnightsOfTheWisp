@@ -217,7 +217,7 @@ public class Character : MonoBehaviour
             other.LookAt(Position);
         }
         yield return MoveToCellCenter();
-        yield return RaiseEvent(BattleEvent.MoveStart(this, other));
+        yield return SendEvent(BattleEvent.MoveStart(this, other));
     }
 
     public YieldInstruction MoveToCellCenter()
@@ -227,7 +227,7 @@ public class Character : MonoBehaviour
 
     public IEnumerator EndMoveSequence(Character other)
     {
-        yield return RaiseEvent(BattleEvent.BeforeMoveEnd(this, other));
+        yield return SendEvent(BattleEvent.BeforeMoveEnd(this, other));
 
         WaitInProfile(other);
         ChangeEnergy(-1);
@@ -237,7 +237,7 @@ public class Character : MonoBehaviour
             other.FadeAppearanceToTargetState();
         }
         yield return FadeAppearanceToTargetState();
-        yield return RaiseEvent(BattleEvent.AfterMoveEnd(this, other));
+        yield return SendEvent(BattleEvent.AfterMoveEnd(this, other));
 
         if (other)
         {
@@ -251,10 +251,19 @@ public class Character : MonoBehaviour
         _battle.NotifyCharacterMoveFinished(this, other);
     }
 
-    public IEnumerator RaiseEvent(BattleEvent e)
+    public IEnumerator SendEvent(BattleEvent e)
+    {
+        yield return ReceiveEvent(e);
+        if (e.Target)
+        {
+            yield return e.Target.ReceiveEvent(e);
+        }
+        yield return _battle.GetSequence(e);
+    }
+
+    public IEnumerator ReceiveEvent(BattleEvent e)
     {
         yield return _abilities.GetActivationSequence(e);
-        yield return _battle.GetSequence(e);
     }
 
     private void WaitInProfile(Character other)
