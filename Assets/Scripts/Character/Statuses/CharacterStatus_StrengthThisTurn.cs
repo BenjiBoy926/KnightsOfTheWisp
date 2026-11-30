@@ -6,6 +6,11 @@ public class CharacterStatus_StrengthThisTurn : CharacterStatus
 {
     [ShowNonSerializedField] private int _strength = 0;
 
+    public void Stack(int value)
+    {
+        _strength += value;
+    }
+
     public override int GetOutgoingDamageOffset()
     {
         return _strength;

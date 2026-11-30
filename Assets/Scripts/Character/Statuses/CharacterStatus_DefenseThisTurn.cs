@@ -1,11 +1,14 @@
 using NaughtyAttributes;
 using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 public class CharacterStatus_DefenseThisTurn : CharacterStatus
 {
     [ShowNonSerializedField] private int _defense = 0;
+
+    public void Stack(int value)
+    {
+        _defense += value;
+    }
 
     public override int GetIncomingDamageOffset()
     {
