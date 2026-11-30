@@ -10,7 +10,7 @@ public class CharacterAbility_Judgement : CharacterAbility
 
     public override IEnumerator Trigger(BattleEvent e)
     {
-        Debug.Log($"{e.Interactor} judges {e.Target}!", e.Interactor);
+        var strength = e.Target.AddStatus<CharacterStatus_StrengthThisTurn>();
         yield break;
     }
 }

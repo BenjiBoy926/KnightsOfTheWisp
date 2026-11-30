@@ -2,17 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterStatus_DefenseThisTurn : MonoBehaviour
+public class CharacterStatus_DefenseThisTurn : CharacterStatus
 {
-    // Start is called before the first frame update
-    void Start()
+    private int _defense = 0;
+
+    public override int GetIncomingDamageOffset()
     {
-        
+        return -_defense;
     }
 
-    // Update is called once per frame
-    void Update()
+    public override IEnumerator ReceiveEvent(BattleEvent e)
     {
-        
+        // At the end of my turn, remove this status
+        yield break;
     }
 }

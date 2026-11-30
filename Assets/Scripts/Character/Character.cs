@@ -101,6 +101,7 @@ public class Character : MonoBehaviour
     private CharacterSpeech _speech;
     private CharacterFootfallAudio _footfallAudio;
     private CharacterAbilities _abilities;
+    private CharacterStatuses _statuses;
     private Battle _battle;
     private static readonly HashSet<Character> _actingCharacters = new();
 
@@ -126,6 +127,7 @@ public class Character : MonoBehaviour
         _speech = GetComponent<CharacterSpeech>();
         _footfallAudio = GetComponent<CharacterFootfallAudio>();
         _abilities = GetComponentInChildren<CharacterAbilities>();
+        _statuses = GetComponentInChildren<CharacterStatuses>();
     }
 
     private void OnEnable()
@@ -264,6 +266,7 @@ public class Character : MonoBehaviour
     public IEnumerator ReceiveEvent(BattleEvent e)
     {
         yield return _abilities.GetActivationSequence(e);
+        yield return _statuses.ReceiveEvent(e);
     }
 
     private void WaitInProfile(Character other)
@@ -646,6 +649,13 @@ public class Character : MonoBehaviour
     public void SetFootstepsAudible(bool audible)
     {
         _footfallAudio.enabled = audible;
+    }
+
+    // -- Statuses -------------------------------------------------------------
+
+    public TStatus AddStatus<TStatus>() where TStatus : CharacterStatus
+    {
+        return _statuses.AddStatus<TStatus>();
     }
 
     // ── Battle ───────────────────────────────────────────────────────────

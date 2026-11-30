@@ -1,19 +1,25 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CharacterStatuses : MonoBehaviour
 {
-    private CharacterStatus[] _statuses;
+    private readonly Dictionary<Type, CharacterStatus> _statuses = new();
 
-    private void Awake()
+    public TStatus AddStatus<TStatus>() where TStatus : CharacterStatus
     {
-        _statuses = GetComponents<CharacterStatus>();
+        Type type = typeof(TStatus);
+        if (!_statuses.ContainsKey(type))
+        {
+            _statuses[type] = gameObject.AddComponent<TStatus>();
+        }
+        return _statuses[type] as TStatus;
     }
 
     public IEnumerator ReceiveEvent(BattleEvent e)
     {
-        foreach (var status in _statuses)
+        foreach (var status in _statuses.Values)
         {
             yield return status.ReceiveEvent(e);
         }
