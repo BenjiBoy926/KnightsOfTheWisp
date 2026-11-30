@@ -120,6 +120,7 @@ public class CharacterRange : MonoBehaviour
         Vector2Int currentCell = _character.WorldToCell(position);
         if (cells.Contains(currentCell)) return position;
 
+        // NOTE: min rect distance is 1 but should be higher for characters with a wider attack range
         Vector2Int closestCell = ClosestCell(position, cells);
         Vector2 cellPosition = _character.CellToWorld(closestCell);
 
@@ -135,11 +136,6 @@ public class CharacterRange : MonoBehaviour
 
     public Vector2Int ClosestCell(Vector2 input, HashSet<Vector2Int> cells)
     {
-        return ClosestCellInRange(input, cells, new(0, int.MaxValue));
-    }
-
-    public Vector2Int ClosestCellInRange(Vector2 input, HashSet<Vector2Int> cells, Vector2Int range)
-    {
         Vector2Int inputCell = _character.WorldToCell(input);
         if (cells.Count == 0) return inputCell;
 
@@ -149,10 +145,8 @@ public class CharacterRange : MonoBehaviour
         foreach (Vector2Int cell in cells)
         {
             int rectangularDistance = RectangularDistance(inputCell, cell);
-            if (rectangularDistance < range.x || rectangularDistance > range.y)
-                continue;
-
             float euclidianDistance = SqrDistance(input, cell);
+
             if (rectangularDistance < closestRectangularDistance ||
                 (rectangularDistance == closestRectangularDistance && euclidianDistance < closestEuclidianDistance))
             {

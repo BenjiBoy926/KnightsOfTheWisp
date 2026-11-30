@@ -549,8 +549,7 @@ public class Character : MonoBehaviour
 
     public Vector2Int ClosestStayableCell(Vector2 position)
     {
-        Vector2Int range = _isRanged ? new(2, 2) : new(1, 1);
-        return _range.ClosestCellInRange(position, _range.StayableCells, range);
+        return _range.ClosestCell(position, _range.StayableCells);
     }
 
     public Vector2 ClampToStayableCells(Vector2 position)
