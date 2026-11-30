@@ -1,9 +1,10 @@
+using NaughtyAttributes;
 using System.Collections;
 using UnityEngine;
 
 public class CharacterStatus_StrengthThisTurn : CharacterStatus
 {
-    private int _strength = 0;
+    [ShowNonSerializedField] private int _strength = 0;
 
     public override int GetOutgoingDamageOffset()
     {
