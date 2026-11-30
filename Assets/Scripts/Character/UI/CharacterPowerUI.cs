@@ -3,17 +3,17 @@ using UnityEngine;
 
 public class CharacterPowerUI : MonoBehaviour
 {
-    private CharacterStats _stats;
+    private Character _character;
     private TMP_Text _label;
 
     public void ShowPower()
     {
-        _label.text = _stats.CurrentPower.ToString();
+        _label.text = _character.CurrentPower.ToString();
     }
 
     private void Awake()
     {
-        _stats = GetComponentInParent<CharacterStats>();
+        _character = GetComponentInParent<Character>();
         _label = GetComponentInChildren<TMP_Text>();
     }
 }

@@ -24,4 +24,57 @@ public class CharacterStatuses : MonoBehaviour
             yield return status.ReceiveEvent(e);
         }
     }
+
+    public int ModifyBasePower(int power)
+    {
+        float finalPower = (power + GetOutgoingDamageOffset()) * GetOutgoingDamageMultiplier();
+        return Mathf.RoundToInt(finalPower);
+    }
+
+    public int ModifyIncomingDamage(int damage)
+    {
+        float finalDamage = (damage + GetIncomingDamageOffset()) * GetIncomingDamageMultiplier();
+        return Mathf.RoundToInt(finalDamage);
+    }
+
+    private int GetIncomingDamageOffset()
+    {
+        int offset = 0;
+        foreach (var status in _statuses.Values)
+        {
+            offset += status.GetIncomingDamageOffset();
+        }
+        return offset;
+    }
+
+    private float GetIncomingDamageMultiplier()
+    {
+        float multiplier = 1;
+        foreach (var status in _statuses.Values)
+        {
+            multiplier *= status.GetIncomingDamageMultiplier();
+        }
+        return multiplier;
+    }
+
+    private int GetOutgoingDamageOffset()
+    {
+        int offset = 0;
+        foreach (var status in _statuses.Values)
+        {
+            offset += status.GetOutgoingDamageOffset();
+        }
+        return offset;
+    }
+
+    private float GetOutgoingDamageMultiplier()
+    {
+        float multiplier = 1;
+        foreach (var status in _statuses.Values)
+        {
+            multiplier *= status.GetOutgoingDamageMultiplier();
+        }
+        return multiplier;
+    }
+
 }

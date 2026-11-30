@@ -5,9 +5,9 @@ using UnityEngine;
 public class CharacterStats : MonoBehaviour
 {
     public int BaseHealth => _baseHealth;
+    public int BasePower => _basePower;
     public int BaseEnergy => _baseEnergy;
     public int CurrentHealth => _currentHealth;
-    public int CurrentPower => _basePower;
     public int CurrentEnergy => _currentEnergy;
     public int TraversalRange => _traversalRange;
     public bool IsDead => _currentHealth <= 0;

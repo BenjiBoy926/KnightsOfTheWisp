@@ -55,8 +55,9 @@ public class Character : MonoBehaviour
     // Stats
     public int BaseHealth => _stats.BaseHealth;
     public int BaseEnergy => _stats.BaseEnergy;
+    public int BasePower => _stats.BasePower;
     public int CurrentHealth => _stats.CurrentHealth;
-    public int CurrentPower => _stats.CurrentPower;
+    public int CurrentPower => _statuses.ModifyBasePower(_stats.BasePower);
     public int CurrentEnergy => _stats.CurrentEnergy;
     public int TraversalRange => _stats.TraversalRange;
     public bool IsDead => _stats.IsDead;
@@ -366,9 +367,7 @@ public class Character : MonoBehaviour
 
     public Color GetPowerColor(int currentPower)
     {
-        // NOTE: don't actually distinguish current and base power yet because
-        // we haven't implemented any mechanics that would change the current power of a character.
-        return _uiStyle.GetPowerColor(currentPower, _stats.CurrentPower);
+        return _uiStyle.GetPowerColor(currentPower, BasePower);
     }
 
     public Color GetEnergyColor(int currentEnergy)

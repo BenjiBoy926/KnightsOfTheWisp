@@ -8,7 +8,7 @@ public abstract class CharacterStatus : MonoBehaviour
         return 0;
     }
 
-    public virtual int GetIncomingDamageMultiplier()
+    public virtual float GetIncomingDamageMultiplier()
     {
         return 1;
     }
@@ -18,7 +18,7 @@ public abstract class CharacterStatus : MonoBehaviour
         return 0;
     }
 
-    public virtual int GetOutgoingDamageMultiplier()
+    public virtual float GetOutgoingDamageMultiplier()
     {
         return 1;
     }
