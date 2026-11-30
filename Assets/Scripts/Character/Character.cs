@@ -35,6 +35,7 @@ public class Character : MonoBehaviour
     }
     public static bool IsAnyCharacterActing => _actingCharacters.Count > 0;
     public bool IsAbleToMove => !IsDead && _stats.CurrentEnergy > 0;
+    public bool IsMyTurn => _battle.CurrentFactionTurn == _faction;
 
     // Faction
     public Faction Faction => _faction;
@@ -70,7 +71,6 @@ public class Character : MonoBehaviour
     public Vector2 CellSize => new(_battle.CellWidth, _battle.CellHeight);
     public Vector2 CurrentCellCenter => _battle.SnapToGrid(Position);
     public Vector2Int CurrentCell => _battle.WorldToCell(Position);
-    public Faction CurrentFactionTurn => _battle.CurrentFactionTurn;
     public HashSet<Character> AllCharactersInBattle => _battle.AllCharacters;
 
     // ── Fields ───────────────────────────────────────────────────────────

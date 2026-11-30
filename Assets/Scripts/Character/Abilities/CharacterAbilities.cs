@@ -3,16 +3,21 @@ using UnityEngine;
 
 public class CharacterAbilities : MonoBehaviour
 {
-    private Character _character;
+    private CharacterAbility[] _abilities;
 
     private void Awake()
     {
-        _character = GetComponentInParent<Character>();
+        _abilities = GetComponents<CharacterAbility>();
     }
 
     public IEnumerator GetActivationSequence(BattleEvent e)
     {
-        Debug.Log($"Abilities activated. Event: {e}", _character);
-        yield break;
+        foreach (var ability in _abilities)
+        {
+            if (ability.ShouldTrigger(e))
+            {
+                yield return ability.Trigger(e);
+            }
+        }
     }
 }

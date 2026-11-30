@@ -69,7 +69,7 @@ public class CharacterAppearance : MonoBehaviour
         {
             return State.DeadAndGone;
         }
-        else if (_character.Faction == _character.CurrentFactionTurn && !_character.IsAbleToMove)
+        else if (_character.IsMyTurn && !_character.IsAbleToMove)
         {
             return State.CantMove;
         }
