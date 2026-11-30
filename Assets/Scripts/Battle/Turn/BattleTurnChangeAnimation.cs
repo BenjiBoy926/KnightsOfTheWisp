@@ -40,6 +40,6 @@ public class BattleTurnChangeAnimation : MonoBehaviour
         yield return _overlay.FadeOut();
         _isPlaying = false;
 
-        yield return _battle.ReceiveEvent(BattleEvent.TurnStart());
+        yield return _battle.SendEvent(BattleEvent.TurnStart());
     }
 }

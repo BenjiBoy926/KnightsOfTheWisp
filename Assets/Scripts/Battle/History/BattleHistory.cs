@@ -24,7 +24,7 @@ public class BattleHistory : MonoBehaviour
     private void Awake()
     {
         _battle = GetComponent<Battle>();
-        _overlay = GetComponentInChildren<Overlay>();
+        _overlay = GetComponentInChildren<Overlay>(true);
     }
 
     public void RecordInitialState()
@@ -172,7 +172,7 @@ public class BattleHistory : MonoBehaviour
     private IEnumerator SequenceEnd()
     {
         yield return _overlay.FadeOut();
-        yield return _battle.ReceiveEvent(BattleEvent.UndoRedoEnd());
+        yield return _battle.SendEvent(BattleEvent.UndoRedoEnd());
         _playingHistories.Remove(this);
     }   
 
