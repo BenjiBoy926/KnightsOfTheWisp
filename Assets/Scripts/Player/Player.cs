@@ -258,7 +258,7 @@ public class Player : MonoBehaviour
         _activeCharacter.LookAt(newPosition);
         if (IsTargettingOtherCharacter())
         {
-            Vector2Int cell = _activeCharacter.ClosestStayableCell(newPosition);
+            Vector2Int cell = SelectInteractionStayableCell(newPosition);
             _activeCharacter.Position = _battle.CellToWorld(cell);
         }
         else
@@ -266,6 +266,27 @@ public class Player : MonoBehaviour
             _activeCharacter.Position = _activeCharacter.ClampToStayableCells(newPosition);
         }
         _activeCharacter.RefreshCell();
+    }
+
+    private Vector2Int SelectInteractionStayableCell(Vector2 position)
+    {
+        Vector2 targetCellCenter = _characterAtCurrentCell.CurrentCellCenter;
+        Vector2 cursorToTarget = targetCellCenter - position;
+
+        Vector2Int closestCell = _activeCharacter.CurrentCell;
+        float smallestAngle = float.MaxValue;
+
+        foreach (var cell in _interactionStayableCells)
+        {
+            Vector2 cellToTarget = targetCellCenter - _battle.CellToWorld(cell);
+            float angle = Vector2.Angle(cursorToTarget, cellToTarget);
+            if (angle < smallestAngle)
+            {
+                smallestAngle = angle;
+                closestCell = cell;
+            }
+        }
+        return closestCell;
     }
 
     private void SetHoveredCharacter(Character hoveredCharacter)

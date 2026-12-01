@@ -160,7 +160,7 @@ public class CharacterRange : MonoBehaviour
 
     public void GetInteractionStayableCells(Character other, HashSet<Vector2Int> result)
     {
-        int targetDistance = _character.IsRanged && other.Faction == _character.Faction ? 2 : 1;
+        int targetDistance = _character.IsRanged && other.Faction != _character.Faction ? 2 : 1;
         Vector2Int targetCell = other.CurrentCell;
 
         result.Clear();
