@@ -36,6 +36,7 @@ public class Player : MonoBehaviour
     private Character _activeCharacter;
     private ActionDirectionIndicator _actionDirectionIndicator;
     private Vector2Int _currentCell;
+    private readonly HashSet<Vector2Int> _interactionStayableCells = new();
     private bool _isInputAllowed = false;
 
     private void Awake()
@@ -351,6 +352,10 @@ public class Player : MonoBehaviour
 
         _currentCell = cell;
         _characterAtCurrentCell = _battle.GetOccupant(_currentCell);
+        if (IsTargettingOtherCharacter())
+        {
+            _activeCharacter.GetInteractionStayableCells(_characterAtCurrentCell, _interactionStayableCells);
+        }
 
         Vector2 worldPosition = _battle.CellToWorld(_currentCell);
         _gridReticle.MoveToPosition(worldPosition);

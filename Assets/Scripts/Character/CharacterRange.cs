@@ -158,6 +158,22 @@ public class CharacterRange : MonoBehaviour
         return closestCell;
     }
 
+    public void GetInteractionStayableCells(Character other, HashSet<Vector2Int> result)
+    {
+        int targetDistance = _character.IsRanged && other.Faction == _character.Faction ? 2 : 1;
+        Vector2Int targetCell = other.CurrentCell;
+
+        result.Clear();
+        foreach (var cell in _stayableCells)
+        {
+            int distance = RectangularDistance(cell, targetCell);
+            if (distance == targetDistance)
+            {
+                result.Add(cell);
+            }
+        }
+    }
+
     private float SqrDistance(Vector2 position, Vector2Int cell)
     {
         Vector2 cellPosition = _character.CellToWorld(cell);

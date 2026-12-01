@@ -552,6 +552,11 @@ public class Character : MonoBehaviour
         return _range.ClosestCell(position, _range.StayableCells);
     }
 
+    public void GetInteractionStayableCells(Character other, HashSet<Vector2Int> result)
+    {
+        _range.GetInteractionStayableCells(other, result);
+    }
+
     public Vector2 ClampToStayableCells(Vector2 position)
     {
         return _range.ClampToStayableCells(position);
