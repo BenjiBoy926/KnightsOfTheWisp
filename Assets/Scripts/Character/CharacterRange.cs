@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using static Unity.VisualScripting.Member;
 
 [RequireComponent(typeof(Character))]
 [RequireComponent(typeof(CharacterRangeDisplay))]
@@ -46,6 +44,22 @@ public class CharacterRange : MonoBehaviour
         }
 
         _reachableCells.Clear();
+        if (_character.IsRanged)
+        {
+            SetRangedReachableCells();
+        }
+        else
+        {
+            SetMeleeReachableCells();
+        }
+
+        _allCells.Clear();
+        _allCells.UnionWith(_traversibleCells);
+        _allCells.UnionWith(_reachableCells);
+    }
+
+    private void SetMeleeReachableCells()
+    {
         foreach (var sourceCell in _stayableCells)
         {
             CellNeighbors neighbors = CellNeighbors.Get(sourceCell);
@@ -55,10 +69,11 @@ public class CharacterRange : MonoBehaviour
                 _reachableCells.Add(cell);
             }
         }
+    }
 
-        _allCells.Clear();
-        _allCells.UnionWith(_traversibleCells);
-        _allCells.UnionWith(_reachableCells);
+    private void SetRangedReachableCells()
+    {
+
     }
 
     public void ShowTransparentRange()
