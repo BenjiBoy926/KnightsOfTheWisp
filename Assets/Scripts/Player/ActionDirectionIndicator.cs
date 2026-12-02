@@ -19,9 +19,11 @@ public class ActionDirectionIndicator : MonoBehaviour
         RefreshIsActive();
         if (_renderer.enabled)
         {
-            // NOTE: update the POSITION here as well as rotation because character at current cell can change without active state also changing
             Vector2 toTarget = _player.CharacterAtCurrentCell.CurrentCellCenter - _player.ActiveCharacter.CurrentCellCenter;
             transform.up = toTarget;
+
+            transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
+            _renderer.color = CalculateCorrectColor();
         }
     }
 
@@ -36,11 +38,6 @@ public class ActionDirectionIndicator : MonoBehaviour
             return;
 
         _renderer.enabled = isActive;
-        if (isActive)
-        {
-            transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
-            _renderer.color = CalculateCorrectColor();
-        }
     }
 
     private Color CalculateCorrectColor()
