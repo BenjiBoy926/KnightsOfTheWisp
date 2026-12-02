@@ -14,6 +14,9 @@ public class ActionDirectionIndicator : MonoBehaviour
         RefreshIsActive();
     }
 
+    // Note to self: change this to behave like PlayerCursor.cs and check Player.cs to see if we should be active
+    // instead of making the player update this manually (ShouldBeActive is supposed to be the same as Player.IsTargettingOtherCharacter)
+
     public void SetTargeter(Character targeter)
     {
         _targeter = targeter;
