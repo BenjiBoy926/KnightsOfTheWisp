@@ -153,7 +153,7 @@ public class Player : MonoBehaviour
     {
         if (_activeCharacter)
         {
-            newPosition = _activeCharacter.ClampToCells(newPosition, _activeCharacter.AllCellsInRange);
+            newPosition = _activeCharacter.ClampToCells(newPosition, _activeCharacter.SelectableCells);
         }
         else
         {
@@ -420,7 +420,7 @@ public class Player : MonoBehaviour
 
     public bool IsTargettingOtherCharacter()
     {
-        return _activeCharacter && _characterAtCurrentCell && _characterAtCurrentCell != _activeCharacter;
+        return _activeCharacter && _characterAtCurrentCell && _characterAtCurrentCell != _activeCharacter && _activeCharacter.IsReachable(_currentCell);
     }
 
     private void ClearPreview()

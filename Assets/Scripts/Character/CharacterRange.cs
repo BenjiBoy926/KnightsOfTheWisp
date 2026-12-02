@@ -10,6 +10,7 @@ public class CharacterRange : MonoBehaviour
 
     public HashSet<Vector2Int> AllCells => _allCells;
     public HashSet<Vector2Int> StayableCells => _stayableCells;
+    public HashSet<Vector2Int> SelectableCells => _selectableCells;
 
     [SerializeField] private List<TileBase> _wallTiles = new();
     private Character _character;

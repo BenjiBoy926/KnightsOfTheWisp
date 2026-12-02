@@ -66,6 +66,7 @@ public class Character : MonoBehaviour
     // Range
     public HashSet<Vector2Int> AllCellsInRange => _range.AllCells;
     public HashSet<Vector2Int> StayableCells => _range.StayableCells;
+    public HashSet<Vector2Int> SelectableCells => _range.SelectableCells;
 
     // Battle
     public float CellWidth => _battle.CellWidth;
