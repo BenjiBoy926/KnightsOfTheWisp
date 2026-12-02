@@ -19,6 +19,7 @@ public class ActionDirectionIndicator : MonoBehaviour
         RefreshIsActive();
         if (_renderer.enabled)
         {
+            // NOTE: update the POSITION here as well as rotation because character at current cell can change without active state also changing
             Vector2 toTarget = _player.CharacterAtCurrentCell.CurrentCellCenter - _player.ActiveCharacter.CurrentCellCenter;
             transform.up = toTarget;
         }
