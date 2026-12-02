@@ -96,16 +96,6 @@ public class CharacterRange : MonoBehaviour
         _display.Hide();
     }
 
-    public Vector2 ClampToStayableCells(Vector2 position)
-    {
-        return ClampToCells(position, _stayableCells);
-    }
-
-    public Vector2 ClampToReachableCells(Vector2 position)
-    {
-        return ClampToCells(position, _reachableCells);
-    }
-
     public bool CouldWalkThroughCell(Vector2Int cell)
     {
         TileBase tile = _character.GetTile(cell);
@@ -127,7 +117,7 @@ public class CharacterRange : MonoBehaviour
         return _stayableCells.Contains(cell);
     }
 
-    private Vector2 ClampToCells(Vector2 position, HashSet<Vector2Int> cells)
+    public Vector2 ClampToCells(Vector2 position, HashSet<Vector2Int> cells)
     {
         Vector2Int currentCell = _character.WorldToCell(position);
         if (cells.Contains(currentCell)) return position;

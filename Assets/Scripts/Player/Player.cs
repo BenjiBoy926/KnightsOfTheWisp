@@ -153,7 +153,7 @@ public class Player : MonoBehaviour
     {
         if (_activeCharacter)
         {
-            newPosition = _activeCharacter.ClampToReachableCells(newPosition);
+            newPosition = _activeCharacter.ClampToCells(newPosition, _activeCharacter.AllCellsInRange);
         }
         else
         {
@@ -263,7 +263,7 @@ public class Player : MonoBehaviour
         }
         else
         {
-            _activeCharacter.Position = _activeCharacter.ClampToStayableCells(newPosition);
+            _activeCharacter.Position = _activeCharacter.ClampToCells(newPosition, _activeCharacter.StayableCells);
         }
         _activeCharacter.RefreshCell();
     }

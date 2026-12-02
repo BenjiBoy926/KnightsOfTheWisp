@@ -65,6 +65,7 @@ public class Character : MonoBehaviour
 
     // Range
     public HashSet<Vector2Int> AllCellsInRange => _range.AllCells;
+    public HashSet<Vector2Int> StayableCells => _range.StayableCells;
 
     // Battle
     public float CellWidth => _battle.CellWidth;
@@ -547,24 +548,14 @@ public class Character : MonoBehaviour
         _range.Hide();
     }
 
-    public Vector2Int ClosestStayableCell(Vector2 position)
-    {
-        return _range.ClosestCell(position, _range.StayableCells);
-    }
-
     public void GetInteractionStayableCells(Character other, HashSet<Vector2Int> result)
     {
         _range.GetInteractionStayableCells(other, result);
     }
 
-    public Vector2 ClampToStayableCells(Vector2 position)
+    public Vector2 ClampToCells(Vector2 position, HashSet<Vector2Int> cells)
     {
-        return _range.ClampToStayableCells(position);
-    }
-
-    public Vector2 ClampToReachableCells(Vector2 input)
-    {
-        return _range.ClampToReachableCells(input);
+        return _range.ClampToCells(position, cells);
     }
 
     public bool CouldWalkThroughCell(Vector2Int cell)
