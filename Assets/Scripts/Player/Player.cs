@@ -34,7 +34,6 @@ public class Player : MonoBehaviour
     private Character _characterAtCurrentCell;
     private Character _hoveredCharacter;
     private Character _activeCharacter;
-    private ActionDirectionIndicator _actionDirectionIndicator;
     private Vector2Int _currentCell;
     private readonly HashSet<Vector2Int> _interactionStayableCells = new();
     private bool _isInputAllowed = false;
@@ -46,7 +45,6 @@ public class Player : MonoBehaviour
         _gridReticle = GetComponentInChildren<PlayerGridReticle>();
         _actionTimer = GetComponent<PlayerActionTimer>();
         _rangeWarning = GetComponent<RangeWarningSystem>();
-        _actionDirectionIndicator = GetComponentInChildren<ActionDirectionIndicator>(true);
     }
 
     private void Start()
@@ -314,7 +312,6 @@ public class Player : MonoBehaviour
             _activeCharacter.HideRange();
         }        
         _activeCharacter = activeCharacter;
-        _actionDirectionIndicator.SetTargeter(_activeCharacter);
         RefreshWarningSystem();
         RefreshDetailPanel();
         if (_activeCharacter)
@@ -380,7 +377,6 @@ public class Player : MonoBehaviour
 
         Vector2 worldPosition = _battle.CellToWorld(_currentCell);
         _gridReticle.MoveToPosition(worldPosition);
-        _actionDirectionIndicator.SetTarget(_characterAtCurrentCell);
         if (_isInputAllowed)
         {
             _cellHoverAudio.Play();

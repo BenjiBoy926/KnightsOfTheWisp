@@ -5,62 +5,46 @@ public class ActionDirectionIndicator : MonoBehaviour
     [SerializeField] private Color _attackColor = Color.red;
     [SerializeField] private Color _healColor = Color.green;
     private SpriteRenderer _renderer;
-    private Character _targeter;
-    private Character _target;
+    private Player _player;
 
     private void Awake()
     {
         _renderer = GetComponentInChildren<SpriteRenderer>();
+        _player = GetComponentInParent<Player>();
         RefreshIsActive();
-    }
-
-    // Note to self: change this to behave like PlayerCursor.cs and check Player.cs to see if we should be active
-    // instead of making the player update this manually (ShouldBeActive is supposed to be the same as Player.IsTargettingOtherCharacter)
-
-    public void SetTargeter(Character targeter)
-    {
-        _targeter = targeter;
-        RefreshIsActive();
-        RefreshColor();
-    }
-
-    public void SetTarget(Character target)
-    {
-        _target = target;
-        if (target)
-        {
-            transform.position = target.transform.position;
-        }
-        RefreshIsActive();
-        RefreshColor();
-    }
-
-    private void RefreshIsActive()
-    {
-        gameObject.SetActive(ShouldBeActive());
-    }
-
-    private bool ShouldBeActive()
-    {
-        return _target && _targeter && _target != _targeter;
-    }
-
-    private void RefreshColor()
-    {
-        _renderer.color = CalculateCorrectColor();
-    }
-
-    private Color CalculateCorrectColor()
-    {
-        bool bothExist = _target && _targeter;
-        return bothExist ? 
-            (_targeter.Faction == _target.Faction ? _healColor : _attackColor) : 
-            Color.white;
     }
 
     private void Update()
     {
-        Vector2 toTarget = _target.CurrentCellCenter - _targeter.CurrentCellCenter;
-        transform.up = toTarget;
+        RefreshIsActive();
+        if (_renderer.enabled)
+        {
+            Vector2 toTarget = _player.CharacterAtCurrentCell.CurrentCellCenter - _player.ActiveCharacter.CurrentCellCenter;
+            transform.up = toTarget;
+        }
     }
+
+    private void RefreshIsActive()
+    {
+        SetIsActive(_player.IsTargettingOtherCharacter());
+    }
+
+    private void SetIsActive(bool isActive)
+    {
+        if (_renderer.enabled == isActive)
+            return;
+
+        _renderer.enabled = isActive;
+        if (isActive)
+        {
+            transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
+            _renderer.color = CalculateCorrectColor();
+        }
+    }
+
+    private Color CalculateCorrectColor()
+    {
+        return _player.ActiveCharacter.Faction == _player.CharacterAtCurrentCell.Faction ? _healColor : _attackColor;
+    }
+
 }
