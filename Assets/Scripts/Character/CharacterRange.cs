@@ -2,6 +2,7 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using static Unity.VisualScripting.Member;
 
 [RequireComponent(typeof(Character))]
 [RequireComponent(typeof(CharacterRangeDisplay))]
@@ -44,24 +45,20 @@ public class CharacterRange : MonoBehaviour
             }
         }
 
-        ExtendToNeighbors(_stayableCells, _reachableCells);
-        ExtendToNeighbors(_traversibleCells, _allCells);
-    }
-
-    private void ExtendToNeighbors(HashSet<Vector2Int> source, HashSet<Vector2Int> destination)
-    {
-        destination.Clear();
-        foreach (var sourceCell in source)
+        _reachableCells.Clear();
+        foreach (var sourceCell in _stayableCells)
         {
-            destination.Add(sourceCell);
-
             CellNeighbors neighbors = CellNeighbors.Get(sourceCell);
             for (int i = 0; i < CellNeighbors.Count; i++)
             {
                 Vector2Int cell = neighbors[i];
-                destination.Add(cell);
+                _reachableCells.Add(cell);
             }
         }
+
+        _allCells.Clear();
+        _allCells.UnionWith(_traversibleCells);
+        _allCells.UnionWith(_reachableCells);
     }
 
     public void ShowTransparentRange()
