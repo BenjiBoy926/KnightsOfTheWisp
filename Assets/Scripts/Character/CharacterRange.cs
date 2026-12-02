@@ -60,20 +60,33 @@ public class CharacterRange : MonoBehaviour
 
     private void SetMeleeReachableCells()
     {
-        foreach (var sourceCell in _stayableCells)
+        foreach (var cell in _stayableCells)
         {
-            CellNeighbors neighbors = CellNeighbors.Get(sourceCell);
+            CellNeighbors neighbors = CellNeighbors.Get(cell);
             for (int i = 0; i < CellNeighbors.Count; i++)
             {
-                Vector2Int cell = neighbors[i];
-                _reachableCells.Add(cell);
+                Vector2Int neighbor = neighbors[i];
+                _reachableCells.Add(neighbor);
             }
         }
     }
 
     private void SetRangedReachableCells()
     {
-
+        foreach (var stayableCell in _stayableCells)
+        {            
+            for (int x = -2; x <= 2; x++)
+            {
+                for (int y = -2; y <= 2; y++)
+                {
+                    if (Mathf.Abs(x) + Mathf.Abs(y) == 2)
+                    {
+                        Vector2Int cell = stayableCell + new Vector2Int(x, y);
+                        _reachableCells.Add(cell);
+                    }
+                }
+            }
+        }
     }
 
     public void ShowTransparentRange()
