@@ -46,11 +46,11 @@ public class CharacterRange : MonoBehaviour
         _reachableCells.Clear();
         if (_character.IsRanged)
         {
-            SetRangedReachableCells();
+            SetReachableRange(2);
         }
         else
         {
-            SetMeleeReachableCells();
+            SetReachableRange(1);
         }
 
         _allCells.Clear();
@@ -58,28 +58,15 @@ public class CharacterRange : MonoBehaviour
         _allCells.UnionWith(_reachableCells);
     }
 
-    private void SetMeleeReachableCells()
-    {
-        foreach (var cell in _stayableCells)
-        {
-            CellNeighbors neighbors = CellNeighbors.Get(cell);
-            for (int i = 0; i < CellNeighbors.Count; i++)
-            {
-                Vector2Int neighbor = neighbors[i];
-                _reachableCells.Add(neighbor);
-            }
-        }
-    }
-
-    private void SetRangedReachableCells()
+    private void SetReachableRange(int range)
     {
         foreach (var stayableCell in _stayableCells)
-        {            
-            for (int x = -2; x <= 2; x++)
+        {
+            for (int x = -range; x <= range; x++)
             {
-                for (int y = -2; y <= 2; y++)
+                for (int y = -range; y <= range; y++)
                 {
-                    if (Mathf.Abs(x) + Mathf.Abs(y) == 2)
+                    if (Mathf.Abs(x) + Mathf.Abs(y) == range)
                     {
                         Vector2Int cell = stayableCell + new Vector2Int(x, y);
                         _reachableCells.Add(cell);
