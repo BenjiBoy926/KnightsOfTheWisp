@@ -15,10 +15,10 @@ public class CharacterRange : MonoBehaviour
     private Character _character;
     private CharacterRangeDisplay _display;
     private HashSet<TileBase> _wallTilesSet;
-    private readonly HashSet<Vector2Int> _traversibleCells = new();
     private readonly HashSet<Vector2Int> _stayableCells = new();
     private readonly HashSet<Vector2Int> _reachableCells = new();
     private readonly HashSet<Vector2Int> _allCells = new();
+    private readonly HashSet<Vector2Int> _selectableCells = new();
 
     private void Awake()
     {
@@ -31,11 +31,9 @@ public class CharacterRange : MonoBehaviour
     public void Refresh()
     {
         GridSearchResult result = _character.SearchGrid(new GridSearchStrategy.FindAllCellsInRange());
-        _traversibleCells.Clear();
-        _traversibleCells.UnionWith(result.VisitedCells);
 
         _stayableCells.Clear();
-        foreach (var traversibleCell in _traversibleCells)
+        foreach (var traversibleCell in result.VisitedCells)
         {
             if (_character.CouldStayInCell(traversibleCell))
             {
@@ -46,21 +44,29 @@ public class CharacterRange : MonoBehaviour
         _reachableCells.Clear();
         if (_character.IsRanged)
         {
-            SetReachableRange(2);
+            Expand(_stayableCells, _reachableCells, 2);
         }
         else
         {
-            SetReachableRange(1);
+            Expand(_stayableCells, _reachableCells, 1);
         }
 
         _allCells.Clear();
-        _allCells.UnionWith(_traversibleCells);
+        _allCells.UnionWith(result.VisitedCells);
         _allCells.UnionWith(_reachableCells);
+
+        _selectableCells.Clear();
+        _selectableCells.UnionWith(_allCells);
+        // To cover special case where ranged character has holes that the player cursor needs to be able to move through
+        if (_character.IsRanged)
+        {
+            Expand(_stayableCells, _selectableCells, 1);
+        }
     }
 
-    private void SetReachableRange(int range)
+    private static void Expand(HashSet<Vector2Int> source, HashSet<Vector2Int> destination, int range)
     {
-        foreach (var stayableCell in _stayableCells)
+        foreach (var sourceCell in source)
         {
             for (int x = -range; x <= range; x++)
             {
@@ -68,8 +74,8 @@ public class CharacterRange : MonoBehaviour
                 {
                     if (Mathf.Abs(x) + Mathf.Abs(y) == range)
                     {
-                        Vector2Int cell = stayableCell + new Vector2Int(x, y);
-                        _reachableCells.Add(cell);
+                        Vector2Int cell = sourceCell + new Vector2Int(x, y);
+                        destination.Add(cell);
                     }
                 }
             }
@@ -162,7 +168,11 @@ public class CharacterRange : MonoBehaviour
 
     public void GetInteractionStayableCells(Character other, HashSet<Vector2Int> result)
     {
-        int targetDistance = _character.IsRanged && other.Faction != _character.Faction ? 2 : 1;
+        // NOTE: this means that ranged characters attack AND heal from a distance.
+        // From a gameplay standpoint it feels like a they should heal up close and only be able to attack far away.
+        // But from a code standpoint it would be harder to implement.
+        // So we will leave this in for now unless we become convinced that ranged characters really should heal up close.
+        int targetDistance = _character.IsRanged ? 2 : 1;
         Vector2Int targetCell = other.CurrentCell;
 
         result.Clear();
