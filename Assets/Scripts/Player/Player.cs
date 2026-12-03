@@ -7,6 +7,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     public Character CharacterAtCurrentCell => _characterAtCurrentCell;
+    public Character HoveredCharacter => _hoveredCharacter;
     public Character ActiveCharacter => _activeCharacter;
     public Faction Faction => _faction;
     public Transform CommanderTransform => _faction.CommanderTransform;
@@ -31,7 +32,6 @@ public class Player : MonoBehaviour
     private PlayerGridReticle _gridReticle;
     private PlayerActionTimer _actionTimer;
     private RangeWarningSystem _rangeWarning;
-    private CharacterRangeDisplay _rangeDisplay;
     private Character _characterAtCurrentCell;
     private Character _hoveredCharacter;
     private Character _activeCharacter;
@@ -46,7 +46,6 @@ public class Player : MonoBehaviour
         _gridReticle = GetComponentInChildren<PlayerGridReticle>();
         _actionTimer = GetComponent<PlayerActionTimer>();
         _rangeWarning = GetComponent<RangeWarningSystem>();
-        _rangeDisplay = GetComponentInChildren<CharacterRangeDisplay>();
     }
 
     private void Start()
@@ -292,15 +291,10 @@ public class Player : MonoBehaviour
     private void SetHoveredCharacter(Character hoveredCharacter)
     {
         if (hoveredCharacter == _hoveredCharacter) return;
-        if (_hoveredCharacter)
-        {
-            _rangeDisplay.Hide();
-        }
         _hoveredCharacter = hoveredCharacter;
         if (_hoveredCharacter)
         {
             _hoveredCharacter.RefreshRange();
-            _rangeDisplay.ShowTransparent(_hoveredCharacter);
         }
         RefreshWarningSystem();
         RefreshDetailPanel();
@@ -309,10 +303,6 @@ public class Player : MonoBehaviour
     private void SetActiveCharacter(Character activeCharacter)
     {
         if (activeCharacter == _activeCharacter) return;
-        if (_activeCharacter)
-        {
-            _rangeDisplay.Hide();
-        }        
         _activeCharacter = activeCharacter;
         RefreshWarningSystem();
         RefreshDetailPanel();
@@ -321,7 +311,6 @@ public class Player : MonoBehaviour
             SetHoveredCharacter(null);
             _activeCharacter.Position = _cursor.Position;
             _activeCharacter.SetIsRunning(true);
-            _rangeDisplay.ShowOpaque(_activeCharacter);
         }
     }
 
@@ -375,11 +364,6 @@ public class Player : MonoBehaviour
         if (IsTargettingOtherCharacter())
         {
             _activeCharacter.GetInteractionStayableCells(_characterAtCurrentCell, _interactionStayableCells);
-            _rangeDisplay.ShowNearInvisible(_activeCharacter);
-        }
-        else if (_activeCharacter)
-        {
-            _rangeDisplay.ShowOpaque(_activeCharacter);
         }
 
         Vector2 worldPosition = _battle.CellToWorld(_currentCell);

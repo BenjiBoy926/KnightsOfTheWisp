@@ -44,5 +44,4 @@ public class ActionDirectionIndicator : MonoBehaviour
     {
         return _player.ActiveCharacter.Faction == _player.CharacterAtCurrentCell.Faction ? _healColor : _attackColor;
     }
-
 }
