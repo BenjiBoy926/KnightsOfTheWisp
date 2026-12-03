@@ -27,14 +27,40 @@ public class CharacterRangeDisplay : MonoBehaviour
         _player = GetComponentInParent<Player>();
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        bool didCharacterChange = SetTargetCharacter(CalculateTargetCharacter());
-        bool didModeChange = SetCurrentMode(CalculateTargetMode());
-        if (didCharacterChange || didModeChange)
-        {
-            RefreshAppearance();
-        }
+        _player.HoveredCharacterChanged += OnHoveredCharacterChanged;
+        _player.ActiveCharacterChanged += OnActiveCharacterChanged;
+        _player.CharacterAtCurrentCellChanged += OnCharacterAtCurrentCellChanged;
+    }
+
+    private void OnDisable()
+    {
+        _player.HoveredCharacterChanged -= OnHoveredCharacterChanged;
+        _player.ActiveCharacterChanged -= OnActiveCharacterChanged;
+        _player.CharacterAtCurrentCellChanged -= OnCharacterAtCurrentCellChanged;
+    }
+
+    private void OnHoveredCharacterChanged()
+    {
+        Refresh();
+    }
+
+    private void OnActiveCharacterChanged()
+    {
+        Refresh();
+    }
+
+    private void OnCharacterAtCurrentCellChanged()
+    {
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        _currentMode = CalculateTargetMode();
+        SetTargetCharacter(CalculateTargetCharacter());
+        RefreshAppearance();
     }
 
     private Character CalculateTargetCharacter()
@@ -42,15 +68,14 @@ public class CharacterRangeDisplay : MonoBehaviour
         return _player.HoveredCharacter ? _player.HoveredCharacter : _player.ActiveCharacter;
     }
 
-    private bool SetTargetCharacter(Character character)
+    private void SetTargetCharacter(Character character)
     {
         if (_targetCharacter == character)
-            return false;
+            return;
 
         _targetCharacter = character;
         Clear();
         AddAllCells();
-        return true;
     }
 
     private Mode CalculateTargetMode()
@@ -68,16 +93,6 @@ public class CharacterRangeDisplay : MonoBehaviour
             return Mode.Transparent;
         }
         return Mode.None;
-    }
-
-    private bool SetCurrentMode(Mode mode)
-    {
-        if (_currentMode == mode)
-            return false;
-
-        _currentMode = mode;
-        RefreshAppearance();
-        return true;
     }
 
     private void RefreshAppearance()

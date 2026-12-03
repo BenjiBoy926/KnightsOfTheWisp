@@ -1,11 +1,18 @@
 using Hellmade.Sound;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 [RequireComponent(typeof(PlayerActionTimer))]
 [RequireComponent(typeof(RangeWarningSystem))]
 public class Player : MonoBehaviour
 {
+    public event Action CurrentCellChanged = delegate { };
+    public event Action CharacterAtCurrentCellChanged = delegate { };
+    public event Action HoveredCharacterChanged = delegate { };
+    public event Action ActiveCharacterChanged = delegate { };
+
     public Character CharacterAtCurrentCell => _characterAtCurrentCell;
     public Character HoveredCharacter => _hoveredCharacter;
     public Character ActiveCharacter => _activeCharacter;
@@ -160,7 +167,10 @@ public class Player : MonoBehaviour
             newPosition = _battle.ClampToField(newPosition);
         }
         _cursor.Position = newPosition;
-        SetCurrentCell(newPosition);
+
+        Vector2Int cell = _battle.WorldToCell(newPosition);
+        SetCurrentCell(cell);
+        
         SetActiveCharacterPosition(newPosition);
         CancelEndTurn();
     }
@@ -289,6 +299,45 @@ public class Player : MonoBehaviour
         return closestCell;
     }
 
+    private void SetCurrentCell(Vector2Int cell)
+    {
+        if (_currentCell == cell) return;
+
+        _currentCell = cell;
+        SetCharacterAtCurrentCell(_battle.GetOccupant(_currentCell));
+
+        Vector2 worldPosition = _battle.CellToWorld(_currentCell);
+        _gridReticle.MoveToPosition(worldPosition);
+        if (_isInputAllowed)
+        {
+            _cellHoverAudio.Play();
+        }
+        RefreshHoveredCharacter();
+        RefreshMovePreview();
+        CurrentCellChanged.Invoke();
+    }
+
+    private void SetCharacterAtCurrentCell(Character character)
+    {
+        if (character == _characterAtCurrentCell) 
+            return;
+
+        _characterAtCurrentCell = character;
+        if (IsTargettingOtherCharacter())
+        {
+            _activeCharacter.GetInteractionStayableCells(_characterAtCurrentCell, _interactionStayableCells);
+        }
+        CharacterAtCurrentCellChanged.Invoke();
+    }
+
+    private void RefreshHoveredCharacter()
+    {
+        if (!_activeCharacter && _isInputAllowed)
+        {
+            SetHoveredCharacter(_characterAtCurrentCell);
+        }
+    }
+
     private void SetHoveredCharacter(Character hoveredCharacter)
     {
         if (hoveredCharacter == _hoveredCharacter) 
@@ -301,6 +350,7 @@ public class Player : MonoBehaviour
         }
         RefreshWarningSystem();
         RefreshDetailPanel();
+        HoveredCharacterChanged.Invoke();
     }
 
     private void SetActiveCharacter(Character activeCharacter)
@@ -315,6 +365,7 @@ public class Player : MonoBehaviour
             _activeCharacter.Position = _cursor.Position;
             _activeCharacter.SetIsRunning(true);
         }
+        ActiveCharacterChanged.Invoke();
     }
 
     private void RefreshWarningSystem()
@@ -349,41 +400,6 @@ public class Player : MonoBehaviour
         {
             _detailPanel.Populate(_hoveredCharacter);
             _detailPanel.Show();
-        }
-    }
-
-    private void SetCurrentCell(Vector2 position)
-    {
-        Vector2Int cell = _battle.WorldToCell(position);
-        SetCurrentCell(cell);
-    }
-
-    private void SetCurrentCell(Vector2Int cell)
-    {
-        if (_currentCell == cell) return;
-
-        _currentCell = cell;
-        _characterAtCurrentCell = _battle.GetOccupant(_currentCell);
-        if (IsTargettingOtherCharacter())
-        {
-            _activeCharacter.GetInteractionStayableCells(_characterAtCurrentCell, _interactionStayableCells);
-        }
-
-        Vector2 worldPosition = _battle.CellToWorld(_currentCell);
-        _gridReticle.MoveToPosition(worldPosition);
-        if (_isInputAllowed)
-        {
-            _cellHoverAudio.Play();
-        }
-        RefreshHoveredCharacter();
-        RefreshMovePreview();
-    }
-
-    private void RefreshHoveredCharacter()
-    {
-        if (!_activeCharacter && _isInputAllowed)
-        {
-            SetHoveredCharacter(_characterAtCurrentCell);
         }
     }
 
