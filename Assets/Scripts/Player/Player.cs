@@ -2,12 +2,12 @@ using Hellmade.Sound;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 [RequireComponent(typeof(PlayerActionTimer))]
 [RequireComponent(typeof(RangeWarningSystem))]
 public class Player : MonoBehaviour
 {
+    public event Action IsInputAllowedChanged = delegate { };
     public event Action PositionChanged = delegate { };
     public event Action CurrentCellChanged = delegate { };
     public event Action CharacterAtCurrentCellChanged = delegate { };
@@ -463,7 +463,8 @@ public class Player : MonoBehaviour
 
     private void SetIsInputAllowed(bool isInputAllowed)
     {
-        if (isInputAllowed == _isInputAllowed) return;
+        if (isInputAllowed == _isInputAllowed) 
+            return;
 
         _isInputAllowed = isInputAllowed;
         if (isInputAllowed)
@@ -475,5 +476,6 @@ public class Player : MonoBehaviour
             _detailPanel.Hide();
             Deselect();
         }
+        IsInputAllowedChanged.Invoke();
     }
 }
