@@ -9,8 +9,6 @@ public class CharacterRangeDisplay : MonoBehaviour
         None, Transparent, Opaque, Preview
     }
 
-    private Character Character => _player.HoveredCharacter ? _player.HoveredCharacter : _player.ActiveCharacter;
-
     [SerializeField] private SpriteRenderer _cellPrefab;
     [SerializeField] private Color _stayableCellColor = Color.blue;
     [SerializeField] private Color _attackableCellColor = Color.red;
@@ -20,6 +18,7 @@ public class CharacterRangeDisplay : MonoBehaviour
     [FormerlySerializedAs("_nearInvisibleAlpha")]
     [SerializeField] private float _previewAlpha = 0.05f;
     private Player _player;
+    private Character _targetCharacter;
     private readonly HashSet<SpriteRenderer> _cells = new();
     private Mode _currentMode = Mode.None;
     private float _currentAlpha = 0;
@@ -31,7 +30,28 @@ public class CharacterRangeDisplay : MonoBehaviour
 
     private void Update()
     {
-        SetCurrentMode(CalculateTargetMode());
+        bool didCharacterChange = SetTargetCharacter(CalculateTargetCharacter());
+        bool didModeChange = SetCurrentMode(CalculateTargetMode());
+        if (didCharacterChange || didModeChange)
+        {
+            RefreshAppearance();
+        }
+    }
+
+    private Character CalculateTargetCharacter()
+    {
+        return _player.HoveredCharacter ? _player.HoveredCharacter : _player.ActiveCharacter;
+    }
+
+    private bool SetTargetCharacter(Character character)
+    {
+        if (_targetCharacter == character)
+            return false;
+
+        _targetCharacter = character;
+        Clear();
+        AddAllCells();
+        return true;
     }
 
     private Mode CalculateTargetMode()
@@ -51,22 +71,19 @@ public class CharacterRangeDisplay : MonoBehaviour
         return Mode.None;
     }
 
-    private void SetCurrentMode(Mode mode)
+    private bool SetCurrentMode(Mode mode)
     {
-        if (_currentMode == mode) 
-            return;
-        
-        if (mode == Mode.None)
-        {
-            Clear();
-        }
-        else if (_currentMode == Mode.None)
-        {
-            AddAllCells();
-        }
+        if (_currentMode == mode)
+            return false;
 
         _currentMode = mode;
-        switch (mode)
+        RefreshAppearance();
+        return true;
+    }
+
+    private void RefreshAppearance()
+    {
+        switch (_currentMode)
         {
             case Mode.None:
                 Clear();
@@ -94,10 +111,10 @@ public class CharacterRangeDisplay : MonoBehaviour
 
     private void AddAllCells()
     {
-        if (!Character)
+        if (!_targetCharacter)
             return;
 
-        foreach (var cell in Character.AllCellsInRange)
+        foreach (var cell in _targetCharacter.AllCellsInRange)
         {
             AddCell(cell);
         }
@@ -105,7 +122,7 @@ public class CharacterRangeDisplay : MonoBehaviour
 
     private SpriteRenderer AddCell(Vector2Int cell)
     {
-        Vector2 position = Character.CellToWorld(cell);
+        Vector2 position = _targetCharacter.CellToWorld(cell);
         SpriteRenderer cellObj = Instantiate(_cellPrefab, position, Quaternion.identity, transform);
         cellObj.color = GetCellColor(cell);
         _cells.Add(cellObj);
@@ -114,11 +131,11 @@ public class CharacterRangeDisplay : MonoBehaviour
 
     private Color GetCellColor(Vector2Int cell)
     {
-        if (Character.IsAllyInCell(cell))
+        if (_targetCharacter.IsAllyInCell(cell))
         {
             return _allyInteractionCellColor;
         }
-        else if (Character.IsStayable(cell))
+        else if (_targetCharacter.IsStayable(cell))
         {
             return _stayableCellColor;
         }

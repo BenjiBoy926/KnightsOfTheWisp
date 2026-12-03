@@ -290,7 +290,9 @@ public class Player : MonoBehaviour
 
     private void SetHoveredCharacter(Character hoveredCharacter)
     {
-        if (hoveredCharacter == _hoveredCharacter) return;
+        if (hoveredCharacter == _hoveredCharacter) 
+            return;
+
         _hoveredCharacter = hoveredCharacter;
         if (_hoveredCharacter)
         {
