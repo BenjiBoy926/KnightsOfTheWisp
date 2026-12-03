@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 [RequireComponent(typeof(Character))]
-[RequireComponent(typeof(CharacterRangeDisplay))]
 public class CharacterRange : MonoBehaviour
 {
     private const float ClampMargin = 1e-3f;
@@ -14,7 +13,6 @@ public class CharacterRange : MonoBehaviour
 
     [SerializeField] private List<TileBase> _wallTiles = new();
     private Character _character;
-    private CharacterRangeDisplay _display;
     private HashSet<TileBase> _wallTilesSet;
     private readonly HashSet<Vector2Int> _stayableCells = new();
     private readonly HashSet<Vector2Int> _reachableCells = new();
@@ -24,7 +22,6 @@ public class CharacterRange : MonoBehaviour
     private void Awake()
     {
         _character = GetComponent<Character>();
-        _display = GetComponent<CharacterRangeDisplay>();
         _wallTilesSet = new(_wallTiles);
     }
 
@@ -81,26 +78,6 @@ public class CharacterRange : MonoBehaviour
                 }
             }
         }
-    }
-
-    public void ShowTransparentRange()
-    {
-        _display.ShowTransparent();
-    }
-
-    public void ShowOpaqueRange()
-    {
-        _display.ShowOpaque();
-    }
-
-    public void ShowNearInvisibleRange()
-    {
-        _display.ShowNearInvisible();
-    }
-
-    public void Hide()
-    {
-        _display.Hide();
     }
 
     public bool CouldWalkThroughCell(Vector2Int cell)

@@ -534,21 +534,6 @@ public class Character : MonoBehaviour
         _range.Refresh();
     }
 
-    public void ShowTransparentRange()
-    {
-        _range.ShowTransparentRange();
-    }
-
-    public void ShowOpaqueRange()
-    {
-        _range.ShowOpaqueRange();
-    }
-
-    public void HideRange()
-    {
-        _range.Hide();
-    }
-
     public void GetInteractionStayableCells(Character other, HashSet<Vector2Int> result)
     {
         _range.GetInteractionStayableCells(other, result);
@@ -598,13 +583,11 @@ public class Character : MonoBehaviour
     public void PreviewInteraction(Character other)
     {
         _preview.PreviewMove(other);
-        _range.ShowNearInvisibleRange();
     }
 
     public void ClearInteractionPreview()
     {
         _preview.Clear();
-        _range.ShowOpaqueRange();
     }
 
     // ── Attack Behaviour ─────────────────────────────────────────────────

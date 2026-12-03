@@ -14,47 +14,28 @@ public class CharacterRangeDisplay : MonoBehaviour
     private readonly HashSet<SpriteRenderer> _cells = new();
     private float _currentAlpha = 0;
 
-    private static Transform _cellParent;
-    private static int _instanceCount = 0;
-
-    private void Awake()
-    {
-        _character = GetComponentInParent<Character>();
-        _instanceCount++;
-        if (_instanceCount == 1)
-        {
-            _cellParent = new GameObject($"Cell Highlight Parent").transform;
-        }
-    }
-
-    private void OnDestroy()
-    {
-        _instanceCount--;
-        if (_instanceCount == 0 && _cellParent)
-        {
-            Destroy(_cellParent.gameObject);
-        }
-    }
-
     public void Hide()
     {
         Clear();
     }
 
-    public void ShowTransparent()
+    public void ShowTransparent(Character character)
     {
+        _character = character;
         Refresh();
         SetCurrentAlpha(_transparentAlpha);
     }
 
-    public void ShowOpaque()
+    public void ShowOpaque(Character character)
     {
+        _character = character;
         Refresh();
         SetCurrentAlpha(_opaqueAlpha);
     }
 
-    public void ShowNearInvisible()
+    public void ShowNearInvisible(Character character)
     {
+        _character = character;
         Refresh();
         SetCurrentAlpha(_nearInvisibleAlpha);
     }
@@ -62,10 +43,7 @@ public class CharacterRangeDisplay : MonoBehaviour
     private void Refresh()
     {
         Clear();
-        foreach (var cell in _character.AllCellsInRange)
-        {
-            AddCell(cell);
-        }
+        AddAllCells();
     }
 
     private void Clear()
@@ -77,10 +55,21 @@ public class CharacterRangeDisplay : MonoBehaviour
         _cells.Clear();
     }
 
+    private void AddAllCells()
+    {
+        if (!_character)
+            return;
+
+        foreach (var cell in _character.AllCellsInRange)
+        {
+            AddCell(cell);
+        }
+    }
+
     private SpriteRenderer AddCell(Vector2Int cell)
     {
         Vector2 position = _character.CellToWorld(cell);
-        SpriteRenderer cellObj = Instantiate(_cellPrefab, position, Quaternion.identity, _cellParent);
+        SpriteRenderer cellObj = Instantiate(_cellPrefab, position, Quaternion.identity, transform);
         cellObj.color = GetCellColor(cell);
         _cells.Add(cellObj);
         return cellObj;
