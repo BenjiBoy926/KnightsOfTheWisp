@@ -19,9 +19,8 @@ public class CharacterRangeDisplay : MonoBehaviour
     [SerializeField] private float _previewAlpha = 0.05f;
     private Player _player;
     private Character _targetCharacter;
-    private readonly HashSet<SpriteRenderer> _cells = new();
+    private readonly Dictionary<Vector2Int, SpriteRenderer> _cells = new();
     private Mode _currentMode = Mode.None;
-    private float _currentAlpha = 0;
 
     private void Awake()
     {
@@ -89,22 +88,23 @@ public class CharacterRangeDisplay : MonoBehaviour
                 Clear();
                 break;
             case Mode.Transparent:
-                SetCurrentAlpha(_transparentAlpha);
+                SetAlphaOfAllCells(_transparentAlpha);
                 break;
             case Mode.Opaque:
-                SetCurrentAlpha(_opaqueAlpha);
+                SetAlphaOfAllCells(_opaqueAlpha);
                 break;
             case Mode.Preview:
-                SetCurrentAlpha(_previewAlpha);
+                SetAlphaOfAllCells(_previewAlpha);
+                SetAlphaOfCells(_player.InteractionStayableCells, _opaqueAlpha);
                 break;
         }
     }
 
     private void Clear()
     {
-        foreach (var cell in _cells)
+        foreach (var cellHighlight in _cells.Values)
         {
-            Destroy(cell.gameObject);
+            Destroy(cellHighlight.gameObject);
         }
         _cells.Clear();
     }
@@ -123,10 +123,10 @@ public class CharacterRangeDisplay : MonoBehaviour
     private SpriteRenderer AddCell(Vector2Int cell)
     {
         Vector2 position = _targetCharacter.CellToWorld(cell);
-        SpriteRenderer cellObj = Instantiate(_cellPrefab, position, Quaternion.identity, transform);
-        cellObj.color = GetCellColor(cell);
-        _cells.Add(cellObj);
-        return cellObj;
+        SpriteRenderer cellHighlight = Instantiate(_cellPrefab, position, Quaternion.identity, transform);
+        cellHighlight.color = GetCellColor(cell);
+        _cells.Add(cell, cellHighlight);
+        return cellHighlight;
     }
 
     private Color GetCellColor(Vector2Int cell)
@@ -145,19 +145,22 @@ public class CharacterRangeDisplay : MonoBehaviour
         }
     }
 
-    private void SetCurrentAlpha(float alpha)
+    private void SetAlphaOfAllCells(float alpha)
     {
-        _currentAlpha = alpha;
-        ReflectCurrentAlpha();
+        foreach (var cellHighlight in _cells.Values)
+        {
+            cellHighlight.color = cellHighlight.color.SetAlpha(alpha);
+        }
     }
 
-    private void ReflectCurrentAlpha()
+    private void SetAlphaOfCells(HashSet<Vector2Int> cells, float alpha)
     {
-        foreach (var cell in _cells)
+        foreach (var cell in cells)
         {
-            Color color = cell.color;
-            color.a = _currentAlpha;
-            cell.color = color;
+            if (_cells.TryGetValue(cell, out var cellHighlight))
+            {
+                cellHighlight.color = cellHighlight.color.SetAlpha(alpha);
+            }
         }
     }
 }

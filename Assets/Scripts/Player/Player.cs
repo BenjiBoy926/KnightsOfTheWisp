@@ -20,6 +20,7 @@ public class Player : MonoBehaviour
         set => _battle.CameraPosition = value;
     }
     public Vector2 CursorPosition => _cursor.Position;
+    public HashSet<Vector2Int> InteractionStayableCells => _interactionStayableCells;
 
     [SerializeField] private Faction _faction;
     [SerializeField] private AudioSource _cellHoverAudio;
