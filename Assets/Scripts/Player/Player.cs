@@ -8,6 +8,7 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(RangeWarningSystem))]
 public class Player : MonoBehaviour
 {
+    public event Action PositionChanged = delegate { };
     public event Action CurrentCellChanged = delegate { };
     public event Action CharacterAtCurrentCellChanged = delegate { };
     public event Action HoveredCharacterChanged = delegate { };
@@ -173,6 +174,7 @@ public class Player : MonoBehaviour
         
         SetActiveCharacterPosition(newPosition);
         CancelEndTurn();
+        PositionChanged.Invoke();
     }
 
     public void Grab()

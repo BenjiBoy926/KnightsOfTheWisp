@@ -11,33 +11,51 @@ public class ActionDirectionIndicator : MonoBehaviour
     {
         _renderer = GetComponentInChildren<SpriteRenderer>();
         _player = GetComponentInParent<Player>();
-        RefreshIsActive();
+        _renderer.enabled = false;
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        RefreshIsActive();
-        if (_renderer.enabled)
+        _player.ActiveCharacterChanged += OnActiveCharacterChanged;
+        _player.CharacterAtCurrentCellChanged += OnCharacterAtCurrentCellChanged;
+        _player.PositionChanged += OnPlayerPositionChanged;
+    }
+
+    private void OnDisable()
+    {
+        _player.ActiveCharacterChanged -= OnActiveCharacterChanged;
+        _player.CharacterAtCurrentCellChanged -= OnCharacterAtCurrentCellChanged;
+        _player.PositionChanged -= OnPlayerPositionChanged;
+    }
+
+    private void OnActiveCharacterChanged()
+    {
+        Refresh();
+    }
+
+    private void OnCharacterAtCurrentCellChanged()
+    {
+        Refresh();
+    }
+
+    private void OnPlayerPositionChanged()
+    {
+        if (_player.IsTargettingOtherCharacter())
         {
             Vector2 toTarget = _player.CharacterAtCurrentCell.CurrentCellCenter - _player.ActiveCharacter.CurrentCellCenter;
             transform.up = toTarget;
-
-            transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
-            _renderer.color = CalculateCorrectColor();
         }
     }
 
-    private void RefreshIsActive()
+    private void Refresh()
     {
-        SetIsActive(_player.IsTargettingOtherCharacter());
-    }
-
-    private void SetIsActive(bool isActive)
-    {
-        if (_renderer.enabled == isActive)
-            return;
-
+        bool isActive = _player.IsTargettingOtherCharacter();
         _renderer.enabled = isActive;
+        if (isActive)
+        {
+            transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
+            _renderer.color = CalculateCorrectColor();
+        }
     }
 
     private Color CalculateCorrectColor()
