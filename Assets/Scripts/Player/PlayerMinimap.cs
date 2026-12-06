@@ -56,6 +56,7 @@ public class PlayerMinimap : MonoBehaviour
         {
             transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
             _pointer.SetColor(CalculateCorrectColor());
+            _pointer.SetScale(_player.ActiveCharacter.IsRanged ? .5f : 1f);
         }
     }
 

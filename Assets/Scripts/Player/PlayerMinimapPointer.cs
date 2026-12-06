@@ -14,4 +14,9 @@ public class PlayerMinimapPointer : MonoBehaviour
     {
         transform.up = direction;
     }
+
+    public void SetScale(float scale)
+    {
+        _scaleTransform.localScale = new(scale, 1, 1);
+    }
 }
