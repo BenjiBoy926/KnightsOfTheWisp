@@ -66,7 +66,9 @@ public class CharacterAnimator : MonoBehaviour
 
     public void SetDirection(Vector2 direction)
     {
-        bool isHorizontal = Mathf.Abs(direction.x) > Mathf.Abs(direction.y);
+        float diff = Mathf.Abs(direction.x) - Mathf.Abs(direction.y);
+        // If very close to perfect diagonal, prefer horizontal
+        bool isHorizontal = diff > -1e-3f;
         bool isVertical = !isHorizontal;
 
         if (isHorizontal && direction.x > 0)
