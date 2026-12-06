@@ -2,26 +2,23 @@ using UnityEngine;
 
 public class ActionDirectionIndicator : MonoBehaviour
 {
+    [SerializeField] private SpriteRenderer _colorTick;
     [SerializeField] private Color _attackColor = Color.red;
     [SerializeField] private Color _healColor = Color.green;
-    private SpriteRenderer _renderer;
     private Player _player;
 
     private void Awake()
     {
-        _renderer = GetComponentInChildren<SpriteRenderer>();
         _player = GetComponentInParent<Player>();
-        _renderer.enabled = false;
-    }
 
-    private void OnEnable()
-    {
         _player.ActiveCharacterChanged += OnActiveCharacterChanged;
         _player.CharacterAtCurrentCellChanged += OnCharacterAtCurrentCellChanged;
         _player.PositionChanged += OnPlayerPositionChanged;
+
+        gameObject.SetActive(false);
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         _player.ActiveCharacterChanged -= OnActiveCharacterChanged;
         _player.CharacterAtCurrentCellChanged -= OnCharacterAtCurrentCellChanged;
@@ -50,11 +47,11 @@ public class ActionDirectionIndicator : MonoBehaviour
     private void Refresh()
     {
         bool isActive = _player.IsTargettingOtherCharacter();
-        _renderer.enabled = isActive;
+        gameObject.SetActive(isActive);
         if (isActive)
         {
             transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
-            _renderer.color = CalculateCorrectColor();
+            _colorTick.color = CalculateCorrectColor();
         }
     }
 
