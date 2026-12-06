@@ -40,14 +40,7 @@ public class CharacterRange : MonoBehaviour
         }
 
         _reachableCells.Clear();
-        if (_character.IsRanged)
-        {
-            Expand(_stayableCells, _reachableCells, 2);
-        }
-        else
-        {
-            Expand(_stayableCells, _reachableCells, 1);
-        }
+        Expand(_stayableCells, _reachableCells, _character.InteractionRange);
 
         _allCells.Clear();
         _allCells.UnionWith(result.VisitedCells);
@@ -150,7 +143,7 @@ public class CharacterRange : MonoBehaviour
         // From a gameplay standpoint it feels like a they should heal up close and only be able to attack far away.
         // But from a code standpoint it would be harder to implement.
         // So we will leave this in for now unless we become convinced that ranged characters really should heal up close.
-        int targetDistance = _character.IsRanged ? 2 : 1;
+        int targetDistance = _character.InteractionRange;
         Vector2Int targetCell = other.CurrentCell;
 
         result.Clear();
