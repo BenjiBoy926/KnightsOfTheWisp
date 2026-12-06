@@ -2,20 +2,24 @@ using UnityEngine;
 
 public class PlayerMinimap : MonoBehaviour
 {
-    [SerializeField] private SpriteRenderer _colorTick;
     [SerializeField] private Color _attackColor = Color.red;
     [SerializeField] private Color _healColor = Color.green;
+    private PlayerMinimapPointer _pointer;
     private Player _player;
 
     private void Awake()
     {
+        _pointer = GetComponentInChildren<PlayerMinimapPointer>(true);
         _player = GetComponentInParent<Player>();
 
         _player.ActiveCharacterChanged += OnActiveCharacterChanged;
         _player.CharacterAtCurrentCellChanged += OnCharacterAtCurrentCellChanged;
         _player.PositionChanged += OnPlayerPositionChanged;
+    }
 
-        gameObject.SetActive(false);
+    private void Start()
+    {
+        Refresh();
     }
 
     private void OnDestroy()
@@ -40,7 +44,7 @@ public class PlayerMinimap : MonoBehaviour
         if (_player.IsTargettingOtherCharacter())
         {
             Vector2 toTarget = _player.CharacterAtCurrentCell.CurrentCellCenter - _player.ActiveCharacter.CurrentCellCenter;
-            transform.up = toTarget;
+            _pointer.SetDirection(toTarget);
         }
     }
 
@@ -51,7 +55,7 @@ public class PlayerMinimap : MonoBehaviour
         if (isActive)
         {
             transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
-            _colorTick.color = CalculateCorrectColor();
+            _pointer.SetColor(CalculateCorrectColor());
         }
     }
 

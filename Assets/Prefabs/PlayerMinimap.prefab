@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 581286717301201836}
   - component: {fileID: 4391333756678773402}
   m_Layer: 0
-  m_Name: Pointer
+  m_Name: PointerSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -129,7 +129,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 732af8d7b62e93940abfecfb35aeeb4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _colorTick: {fileID: 4391333756678773402}
   _attackColor: {r: 1, g: 0, b: 0, a: 1}
   _healColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &3489083658716627877
@@ -141,8 +140,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6345654726711395720}
+  - component: {fileID: 8705472966193612394}
   m_Layer: 0
-  m_Name: Rotation
+  m_Name: Pointer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -165,6 +165,20 @@ Transform:
   - {fileID: 8083093640906318804}
   m_Father: {fileID: 2049427973019505410}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8705472966193612394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3489083658716627877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1dddf4029d15ed4abcaab5352a9c204, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _coloredRenderer: {fileID: 4391333756678773402}
+  _scaleTransform: {fileID: 8083093640906318804}
 --- !u!1 &5383769767132616618
 GameObject:
   m_ObjectHideFlags: 0
