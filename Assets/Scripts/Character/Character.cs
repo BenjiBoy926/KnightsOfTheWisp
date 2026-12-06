@@ -279,6 +279,11 @@ public class Character : MonoBehaviour
             return;
 
         direction = GetHorizontalDirectionAwayFromPreviousCell();
+        if (Mathf.Approximately(direction.x, 0))
+        {
+            direction = GetLastRecordedState().Direction;
+        }
+
         if (IsAlive)
         {
             SetDirection(direction);
