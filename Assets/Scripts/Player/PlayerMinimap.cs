@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ActionDirectionIndicator : MonoBehaviour
+public class PlayerMinimap : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer _colorTick;
     [SerializeField] private Color _attackColor = Color.red;
