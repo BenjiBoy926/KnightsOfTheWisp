@@ -2,8 +2,12 @@ using UnityEngine;
 
 public class PlayerMinimapPointer : MonoBehaviour
 {
-    [SerializeField] private SpriteRenderer _coloredRenderer;
-    [SerializeField] private Transform _scaleTransform;
+    private SpriteRenderer _coloredRenderer;
+
+    private void Awake()
+    {
+        _coloredRenderer = GetComponentInChildren<SpriteRenderer>(true);
+    }
 
     public void SetColor(Color color)
     {
@@ -17,6 +21,6 @@ public class PlayerMinimapPointer : MonoBehaviour
 
     public void SetScale(float scale)
     {
-        _scaleTransform.localScale = new(scale, 1, 1);
+        transform.localScale = new(scale, 1, 1);
     }
 }
