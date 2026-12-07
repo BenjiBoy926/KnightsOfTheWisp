@@ -28,6 +28,7 @@ public class Character : MonoBehaviour
     public Sprite Icon => _icon;
     public bool IsInBattle => gameObject.activeSelf;
     public bool IsRanged => _isRanged;
+    public float MoveToCellCenterDuration => _moveToCellCenterDuration;
     public int InteractionRange => _isRanged ? 2 : 1;
     public Vector2 Position
     {
