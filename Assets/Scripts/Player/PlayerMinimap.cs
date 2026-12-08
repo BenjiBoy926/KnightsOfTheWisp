@@ -2,6 +2,19 @@ using UnityEngine;
 
 public class PlayerMinimap : MonoBehaviour
 {
+    public float SizePercent => transform.localScale.x;
+    public Vector2 Size => _player.CellSize * SizePercent;
+    public Rect Rect
+    {
+        get
+        {
+            Rect rect = default;
+            rect.size = Size;
+            rect.center = transform.position;
+            return rect;
+        }
+    }
+
     [SerializeField] private Color _attackColor = Color.red;
     [SerializeField] private Color _healColor = Color.green;
     private PlayerMinimapPointer _pointer;
@@ -46,6 +59,13 @@ public class PlayerMinimap : MonoBehaviour
             Vector2 toTarget = _player.CharacterAtCurrentCell.CurrentCellCenter - _player.ActiveCharacter.CurrentCellCenter;
             _pointer.SetDirection(toTarget);
         }
+    }
+
+    public bool Contains(Vector2 position)
+    {
+        bool contains = Rect.Contains(position);
+        Debug.Log($"{Rect.xMin}, {Rect.yMin} to {Rect.xMax}, {Rect.yMax} contains {position} = {contains}");
+        return contains;
     }
 
     private void Refresh()

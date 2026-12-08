@@ -17,6 +17,7 @@ public class Battle : MonoBehaviour
     public bool IsInProgress => _isInProgress;
     public float CellWidth => _field.CellWidth;
     public float CellHeight => _field.CellHeight;
+    public Vector2 CellSize => _field.CellSize;
     public bool IsTurnChangeAnimationPlaying => _turn.IsAnimationPlaying;
     public Faction CurrentFactionTurn => _turn.CurrentFaction;
     public Faction PlayerFaction => _player.Faction;

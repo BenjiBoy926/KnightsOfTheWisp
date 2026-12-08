@@ -29,6 +29,7 @@ public class Player : MonoBehaviour
     }
     public Vector2 CursorPosition => _cursor.Position;
     public HashSet<Vector2Int> InteractionStayableCells => _interactionStayableCells;
+    public Vector2 CellSize => _battle.CellSize;
 
     [SerializeField] private Faction _faction;
     [SerializeField] private AudioSource _cellHoverAudio;
@@ -41,6 +42,8 @@ public class Player : MonoBehaviour
     private PlayerGridReticle _gridReticle;
     private PlayerActionTimer _actionTimer;
     private RangeWarningSystem _rangeWarning;
+    private PlayerMinimap _minimap;
+
     private Character _characterAtCurrentCell;
     private Character _hoveredCharacter;
     private Character _activeCharacter;
@@ -55,6 +58,7 @@ public class Player : MonoBehaviour
         _gridReticle = GetComponentInChildren<PlayerGridReticle>();
         _actionTimer = GetComponent<PlayerActionTimer>();
         _rangeWarning = GetComponent<RangeWarningSystem>();
+        _minimap = GetComponentInChildren<PlayerMinimap>(true);
     }
 
     private void Start()
@@ -169,9 +173,7 @@ public class Player : MonoBehaviour
         }
         _cursor.Position = newPosition;
 
-        Vector2Int cell = _battle.WorldToCell(newPosition);
-        SetCurrentCell(cell);
-        
+        SetCurrentCell(newPosition);
         SetActiveCharacterPosition(newPosition);
         CancelEndTurn();
         PositionChanged.Invoke();
@@ -299,6 +301,14 @@ public class Player : MonoBehaviour
             }
         }
         return closestCell;
+    }
+
+    private void SetCurrentCell(Vector2 position)
+    {
+        if (IsTargettingOtherCharacter() && _minimap.Contains(position))
+            return;
+
+        SetCurrentCell(_battle.WorldToCell(position));
     }
 
     private void SetCurrentCell(Vector2Int cell)
