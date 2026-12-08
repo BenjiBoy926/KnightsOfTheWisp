@@ -17,6 +17,8 @@ public class PlayerMinimap : MonoBehaviour
 
     [SerializeField] private Color _attackColor = Color.red;
     [SerializeField] private Color _healColor = Color.green;
+    [SerializeField] private float _meleeSizePercent = 1.5f;
+    [SerializeField] private float _rangedSizePercent = 2f;
     private PlayerMinimapPointer _pointer;
     private Player _player;
     private SpriteRenderer[] _renderers;
@@ -65,9 +67,7 @@ public class PlayerMinimap : MonoBehaviour
 
     public bool Contains(Vector2 position)
     {
-        bool contains = Rect.Contains(position);
-        Debug.Log($"{Rect.xMin}, {Rect.yMin} to {Rect.xMax}, {Rect.yMax} contains {position} = {contains}");
-        return contains;
+        return Rect.Contains(position);
     }
 
     private void Refresh()
@@ -78,6 +78,8 @@ public class PlayerMinimap : MonoBehaviour
         {
             transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
             RefreshColor();
+
+            transform.localScale = Vector3.one * (_player.ActiveCharacter.IsRanged ? _rangedSizePercent : _meleeSizePercent);
             _pointer.SetScale(_player.ActiveCharacter.IsRanged ? .5f : 1f);
         }
     }
