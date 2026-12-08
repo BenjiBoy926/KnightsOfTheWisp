@@ -2,21 +2,14 @@ using UnityEngine;
 
 public class PlayerMinimapPointer : MonoBehaviour
 {
-    private SpriteRenderer _coloredRenderer;
-
-    private void Awake()
-    {
-        _coloredRenderer = GetComponentInChildren<SpriteRenderer>(true);
-    }
-
-    public void SetColor(Color color)
-    {
-        _coloredRenderer.color = color;
-    }
+    [SerializeField] private SpriteRenderer _cornerTick;
 
     public void SetDirection(Vector2 direction)
     {
         transform.up = direction;
+
+        bool isCardinal = Mathf.Approximately(direction.x, 0) || Mathf.Approximately(direction.y, 0);
+        _cornerTick.enabled = !isCardinal;
     }
 
     public void SetScale(float scale)
