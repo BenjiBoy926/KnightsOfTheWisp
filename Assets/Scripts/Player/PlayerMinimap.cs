@@ -19,11 +19,13 @@ public class PlayerMinimap : MonoBehaviour
     [SerializeField] private Color _healColor = Color.green;
     private PlayerMinimapPointer _pointer;
     private Player _player;
+    private SpriteRenderer[] _renderers;
 
     private void Awake()
     {
         _pointer = GetComponentInChildren<PlayerMinimapPointer>(true);
         _player = GetComponentInParent<Player>();
+        _renderers = GetComponentsInChildren<SpriteRenderer>(true);
 
         _player.ActiveCharacterChanged += OnActiveCharacterChanged;
         _player.CharacterAtCurrentCellChanged += OnCharacterAtCurrentCellChanged;
@@ -75,8 +77,16 @@ public class PlayerMinimap : MonoBehaviour
         if (isActive)
         {
             transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
-            _pointer.SetColor(CalculateCorrectColor());
+            RefreshColor();
             _pointer.SetScale(_player.ActiveCharacter.IsRanged ? .5f : 1f);
+        }
+    }
+
+    private void RefreshColor()
+    {
+        foreach (var renderer in _renderers)
+        {
+            renderer.color = CalculateCorrectColor();
         }
     }
 
