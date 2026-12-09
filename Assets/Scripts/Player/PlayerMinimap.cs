@@ -86,9 +86,10 @@ public class PlayerMinimap : MonoBehaviour
 
     private void RefreshColor()
     {
+        Color color = CalculateCorrectColor();
         foreach (var renderer in _renderers)
         {
-            renderer.color = CalculateCorrectColor();
+            renderer.color = renderer.color.SetRGB(color);
         }
     }
 

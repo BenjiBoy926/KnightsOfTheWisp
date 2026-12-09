@@ -50,7 +50,7 @@ TagManager:
   - name: UI
     uniqueID: 1409985309
     locked: 0
-  - name: ActionDirectionIndicator
+  - name: PlayerMinimap
     uniqueID: 2817226921
     locked: 0
   - name: RangeWarning
