@@ -25,7 +25,6 @@ public class CharacterRange : MonoBehaviour
         _wallTilesSet = new(_wallTiles);
     }
 
-    // TODO: this method has become very expensive, need to reduce GC alloc here and in SearchGrid
     public void Refresh()
     {
         GridSearchResult result = _character.SearchGrid(new GridSearchStrategy.FindAllCellsInRange());
@@ -55,19 +54,24 @@ public class CharacterRange : MonoBehaviour
         }
     }
 
-    private static void Expand(HashSet<Vector2Int> source, HashSet<Vector2Int> destination, int range)
+    public static void Expand(HashSet<Vector2Int> source, HashSet<Vector2Int> destination, int range)
     {
         foreach (var sourceCell in source)
         {
-            for (int x = -range; x <= range; x++)
+            Expand(sourceCell, range, destination);
+        }
+    }
+
+    public static void Expand(Vector2Int cell, int range, HashSet<Vector2Int> destination)
+    {
+        for (int x = -range; x <= range; x++)
+        {
+            for (int y = -range; y <= range; y++)
             {
-                for (int y = -range; y <= range; y++)
+                if (Mathf.Abs(x) + Mathf.Abs(y) == range)
                 {
-                    if (Mathf.Abs(x) + Mathf.Abs(y) == range)
-                    {
-                        Vector2Int cell = sourceCell + new Vector2Int(x, y);
-                        destination.Add(cell);
-                    }
+                    Vector2Int newCell = cell + new Vector2Int(x, y);
+                    destination.Add(newCell);
                 }
             }
         }
