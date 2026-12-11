@@ -71,6 +71,11 @@ public class Player : MonoBehaviour
     {
         RefreshIsInputAllowed();
     }
+    
+    public Vector2 CellToWorld(Vector2Int cell)
+    {
+        return _battle.CellToWorld(cell);
+    }
 
     public void OverrideCursor(PlayerCursor.Mode mode)
     {

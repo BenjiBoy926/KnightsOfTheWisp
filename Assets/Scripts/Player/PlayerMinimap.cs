@@ -80,7 +80,7 @@ public class PlayerMinimap : MonoBehaviour
             RefreshColor();
 
             transform.localScale = Vector3.one * (_player.ActiveCharacter.IsRanged ? _rangedSizePercent : _meleeSizePercent);
-            _pointer.SetScale(_player.ActiveCharacter.IsRanged ? .5f : 1f);
+            _pointer.SetScale(_player.ActiveCharacter);
         }
     }
 

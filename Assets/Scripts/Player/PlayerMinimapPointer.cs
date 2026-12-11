@@ -12,8 +12,9 @@ public class PlayerMinimapPointer : MonoBehaviour
         _cornerTick.SetActive(!isCardinal);
     }
 
-    public void SetScale(float scale)
+    public void SetScale(Character character)
     {
+        float scale = 1f / character.InteractionRange;
         transform.localScale = new(scale, 1, 1);
     }
 }

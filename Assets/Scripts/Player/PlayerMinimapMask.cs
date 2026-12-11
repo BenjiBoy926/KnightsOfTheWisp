@@ -57,6 +57,22 @@ public class PlayerMinimapMask : MonoBehaviour
         _allPossibleInteractionStayableCells.Clear();
         CharacterRange.Expand(target.CurrentCell, interactor.InteractionRange, _allPossibleInteractionStayableCells);
 
+        foreach (var cell in _allPossibleInteractionStayableCells)
+        {
+            if (!_player.InteractionStayableCells.Contains(cell))
+            {
+                AddMask(cell);
+            }
+        }
+    }
 
+    private void AddMask(Vector2Int cell)
+    {
+        PlayerMinimapPointer mask = Instantiate(_maskPrefab, transform);
+        Vector2 stayPosition = _player.CellToWorld(cell);
+        mask.SetDirection(_player.CharacterAtCurrentCell.CurrentCellCenter - stayPosition);
+        mask.SetScale(_player.ActiveCharacter);
+        mask.gameObject.SetActive(true);
+        _masks.Add(mask);
     }
 }
