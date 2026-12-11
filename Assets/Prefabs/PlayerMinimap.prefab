@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 581286717301201836}
   - component: {fileID: 4391333756678773402}
+  - component: {fileID: 2238495993953105431}
   m_Layer: 0
   m_Name: PointerSprite
   m_TagString: Untagged
@@ -84,6 +85,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2238495993953105431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 37898816267782847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76049459dd436e64f8771463d3796e03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _attackColor: {r: 1, g: 0, b: 0, a: 1}
+  _healColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &1213189886586680913
 GameObject:
   m_ObjectHideFlags: 0
@@ -141,6 +156,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7447843475381805258}
   - component: {fileID: 1700564678597147381}
+  - component: {fileID: 8676159771851401415}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -215,6 +231,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 2
   m_SpriteSortPoint: 0
+--- !u!114 &8676159771851401415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1875535207310078468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76049459dd436e64f8771463d3796e03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _attackColor: {r: 1, g: 0, b: 0, a: 0.5019608}
+  _healColor: {r: 0, g: 1, b: 0, a: 0.2}
 --- !u!1 &2093208371227392913
 GameObject:
   m_ObjectHideFlags: 0
@@ -225,6 +255,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1292697558371657861}
   - component: {fileID: 7582804484055030597}
+  - component: {fileID: 1098590241595769318}
   m_Layer: 0
   m_Name: DiagonalTick
   m_TagString: Untagged
@@ -299,6 +330,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1098590241595769318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2093208371227392913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76049459dd436e64f8771463d3796e03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _attackColor: {r: 1, g: 0, b: 0, a: 1}
+  _healColor: {r: 0, g: 1, b: 0, a: 1}
 --- !u!1 &2165699836115097538
 GameObject:
   m_ObjectHideFlags: 0
@@ -427,8 +472,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 732af8d7b62e93940abfecfb35aeeb4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _attackColor: {r: 1, g: 0, b: 0, a: 1}
-  _healColor: {r: 0, g: 1, b: 0, a: 1}
   _meleeSizePercent: 1.5
   _rangedSizePercent: 2
 --- !u!1 &3489083658716627877
@@ -620,6 +663,7 @@ GameObject:
   m_Component:
   - component: {fileID: 17722284312492859}
   - component: {fileID: 7386626186560766014}
+  - component: {fileID: 5444080772288658412}
   m_Layer: 0
   m_Name: Outline
   m_TagString: Untagged
@@ -694,3 +738,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &5444080772288658412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8546061597413428873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76049459dd436e64f8771463d3796e03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _attackColor: {r: 1, g: 0, b: 0, a: 1}
+  _healColor: {r: 0, g: 1, b: 0, a: 1}
