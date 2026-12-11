@@ -35,14 +35,16 @@ public class ArrowBlur : MonoBehaviour
     private Vector2 GetArrowLaunchPoint(Character target)
     {
         Vector2 offset = GetArrowOffset(target);
-        return (Vector2)transform.position + offset;
+        return transform.TransformPoint(offset);
     }
 
     private Vector2 GetArrowOffset(Character target)
     {
         Vector2 direction = target.Position - _character.Position;
 
-        bool isHorizontal = Mathf.Abs(direction.x) > Mathf.Abs(direction.y);
+        // NOTE: same code as CharacterAnimator.SetDirection, combine at some point?
+        float diff = Mathf.Abs(direction.x) - Mathf.Abs(direction.y);
+        bool isHorizontal = diff > -1e-3f;
         bool isVertical = !isHorizontal;
 
         if (isHorizontal && direction.x > 0)
