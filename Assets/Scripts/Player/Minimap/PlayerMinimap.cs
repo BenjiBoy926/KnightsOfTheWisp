@@ -74,7 +74,6 @@ public class PlayerMinimap : MonoBehaviour
         {
             transform.position = _player.CharacterAtCurrentCell.CurrentCellCenter;
             transform.localScale = Vector3.one * (_player.ActiveCharacter.IsRanged ? _rangedSizePercent : _meleeSizePercent);
-            _pointer.SetScale(_player.ActiveCharacter);
         }
     }
 }

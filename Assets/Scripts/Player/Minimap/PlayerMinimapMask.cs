@@ -71,7 +71,6 @@ public class PlayerMinimapMask : MonoBehaviour
         PlayerMinimapPointer mask = Instantiate(_maskPrefab, transform);
         Vector2 stayPosition = _player.CellToWorld(cell);
         mask.SetDirection(_player.CharacterAtCurrentCell.CurrentCellCenter - stayPosition);
-        mask.SetScale(_player.ActiveCharacter);
         mask.gameObject.SetActive(true);
         _masks.Add(mask);
     }
