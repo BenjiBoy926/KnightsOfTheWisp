@@ -22,7 +22,7 @@ public class ArrowBlur : MonoBehaviour
 
     public void Play(Character target)
     {
-        Vector2 arrowLaunchPoint = GetArrowLaunchPoint(target);
+        Vector2 arrowLaunchPoint = GetArrowLaunchPoint();
         Vector2 targetPoint = target.Position + new Vector2(0, _sidePosition.y);
         _line.SetPosition(0, arrowLaunchPoint);
         _line.SetPosition(1, targetPoint);
@@ -32,19 +32,16 @@ public class ArrowBlur : MonoBehaviour
         DOTween.To(GetLineWidthMultiplier, SetLineWidthMultiplier, 0, _duration).OnComplete(OnWidthTweenComplete);
     }
 
-    private Vector2 GetArrowLaunchPoint(Character target)
+    private Vector2 GetArrowLaunchPoint()
     {
-        Vector2 offset = GetArrowOffset(target);
+        Vector2 offset = GetArrowOffset();
         return transform.TransformPoint(offset);
     }
 
-    private Vector2 GetArrowOffset(Character target)
+    private Vector2 GetArrowOffset()
     {
-        Vector2 direction = target.Position - _character.Position;
-
-        // NOTE: same code as CharacterAnimator.SetDirection, combine at some point?
-        float diff = Mathf.Abs(direction.x) - Mathf.Abs(direction.y);
-        bool isHorizontal = diff > -1e-3f;
+        Vector2 direction = _character.GetDirection();
+        bool isHorizontal = Mathf.Abs(direction.x) > Mathf.Abs(direction.y);
         bool isVertical = !isHorizontal;
 
         if (isHorizontal && direction.x > 0)
