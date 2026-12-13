@@ -17,6 +17,7 @@ public class CharacterRangeDisplay : MonoBehaviour
     [SerializeField] private float _opaqueAlpha = 0.5f;
     [FormerlySerializedAs("_nearInvisibleAlpha")]
     [SerializeField] private float _previewAlpha = 0.05f;
+    [SerializeField] private float _interactionStayableAlpha = 1;
     private Player _player;
     private Character _targetCharacter;
     private readonly Dictionary<Vector2Int, SpriteRenderer> _cells = new();
@@ -110,7 +111,7 @@ public class CharacterRangeDisplay : MonoBehaviour
                 break;
             case Mode.Preview:
                 SetAlphaOfAllCells(_previewAlpha);
-                SetAlphaOfCells(_player.InteractionStayableCells, _opaqueAlpha);
+                SetAlphaOfCells(_player.InteractionStayableCells, _interactionStayableAlpha);
                 break;
         }
     }
