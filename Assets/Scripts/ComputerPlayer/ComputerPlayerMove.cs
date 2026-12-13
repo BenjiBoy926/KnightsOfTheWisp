@@ -11,6 +11,7 @@ public class ComputerPlayerMove : MonoBehaviour
     [SerializeField, ReadOnly] private Character _character;
     [SerializeField, ReadOnly] private List<Character> _attackableCharacters = new();
     private ComputerPlayer _computerPlayer;
+    private readonly HashSet<Vector2Int> _interactionStayableCells = new();
 
     private void Awake()
     {
@@ -57,22 +58,23 @@ public class ComputerPlayerMove : MonoBehaviour
     private IEnumerator AttackBestTarget(List<Character> attackable)
     {
         Character target = GetBestTarget(attackable);
-        Vector2Int adjacentCell = GetBestAdjacentTile(target);
-        GridSearchResult result = _character.SearchGrid(new GridSearchStrategy.FindPathToCell(adjacentCell));
+        Vector2Int interactionCell = GetBestInteractionStayableCell(target);
+        GridSearchResult result = _character.SearchGrid(new GridSearchStrategy.FindPathToCell(interactionCell));
         if (result.ExitNode == null)
         {
-            Debug.LogError($"{_character.name} decided to attack {target.name} from the cell {adjacentCell}, " +
-                $"but no walking path from {_character.CurrentCell} to {adjacentCell} could be found.");
+            Debug.LogError($"{_character.name} decided to attack {target.name} from the cell {interactionCell}, " +
+                $"but no walking path from {_character.CurrentCell} to {interactionCell} could be found.");
             yield break;
         }
 
         Coroutine initialCameraGlideRoutine = _computerPlayer.CameraFollow(_character.transform);
         yield return _character.WalkToNodeClamped(result.ExitNode);
 
+        _character.RefreshCell();
         int rectDistance = CharacterRange.RectangularDistance(_character.CurrentCell, target.CurrentCell);
-        if (rectDistance > 1)
+        if (rectDistance != _character.InteractionRange)
         {
-            Debug.LogError($"{_character.name} could not stay in cell {adjacentCell} to attack {target.name}. " +
+            Debug.LogError($"{_character.name} could not stay in cell {interactionCell} to attack {target.name}. " +
                 $"Stopped at {_character.CurrentCell}");
             yield break;
         }
@@ -140,10 +142,10 @@ public class ComputerPlayerMove : MonoBehaviour
         return _character != target && _character.Faction != target.Faction && !target.IsDead;
     }
 
-    private Vector2Int GetBestAdjacentTile(Character target)
+    private Vector2Int GetBestInteractionStayableCell(Character target)
     {
-        CellNeighbors neighbors = CellNeighbors.Get(target.CurrentCell);
-        return GetBestStayableCell(ToEnumerable(neighbors));
+        _character.GetInteractionStayableCells(target, _interactionStayableCells);
+        return GetBestStayableCell(_interactionStayableCells);
     }
 
     private bool IsStayable(Vector2Int cell)
@@ -166,13 +168,5 @@ public class ComputerPlayerMove : MonoBehaviour
     private bool IsAlly(Character other)
     {
         return other != _character && other.Faction == _character.Faction;
-    }
-
-    private IEnumerable<Vector2Int> ToEnumerable(CellNeighbors cells)
-    {
-        for (int i = 0; i < CellNeighbors.Count; i++)
-        {
-            yield return cells[i];
-        }
     }
 }

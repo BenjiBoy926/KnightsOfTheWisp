@@ -62,10 +62,14 @@ public class CharacterDetailPanel : MonoBehaviour
 
         if (info.Health != _target.CurrentHealth)
         {
+            _healthLabel.DOKill();
+            _healthLabel.color = _healthLabel.color.SetAlpha(1);
             _healthLabel.DOFade(0, _previewFadeDuration).SetLoops(-1, LoopType.Yoyo);
         }
         if (info.Energy != _target.CurrentEnergy)
         {
+            _energyLabel.DOKill();
+            _energyLabel.color = _energyLabel.color.SetAlpha(1);
             _energyLabel.DOFade(0, _previewFadeDuration).SetLoops(-1, LoopType.Yoyo);
         }
     }

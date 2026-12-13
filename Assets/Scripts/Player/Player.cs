@@ -1,4 +1,5 @@
 using Hellmade.Sound;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,7 +7,15 @@ using UnityEngine;
 [RequireComponent(typeof(RangeWarningSystem))]
 public class Player : MonoBehaviour
 {
+    public event Action IsInputAllowedChanged = delegate { };
+    public event Action PositionChanged = delegate { };
+    public event Action CurrentCellChanged = delegate { };
+    public event Action CharacterAtCurrentCellChanged = delegate { };
+    public event Action HoveredCharacterChanged = delegate { };
+    public event Action ActiveCharacterChanged = delegate { };
+
     public Character CharacterAtCurrentCell => _characterAtCurrentCell;
+    public Character HoveredCharacter => _hoveredCharacter;
     public Character ActiveCharacter => _activeCharacter;
     public Faction Faction => _faction;
     public Transform CommanderTransform => _faction.CommanderTransform;
@@ -19,6 +28,8 @@ public class Player : MonoBehaviour
         set => _battle.CameraPosition = value;
     }
     public Vector2 CursorPosition => _cursor.Position;
+    public HashSet<Vector2Int> InteractionStayableCells => _interactionStayableCells;
+    public Vector2 CellSize => _battle.CellSize;
 
     [SerializeField] private Faction _faction;
     [SerializeField] private AudioSource _cellHoverAudio;
@@ -31,11 +42,13 @@ public class Player : MonoBehaviour
     private PlayerGridReticle _gridReticle;
     private PlayerActionTimer _actionTimer;
     private RangeWarningSystem _rangeWarning;
+    private PlayerMinimap _minimap;
+
     private Character _characterAtCurrentCell;
     private Character _hoveredCharacter;
     private Character _activeCharacter;
-    private ActionDirectionIndicator _actionDirectionIndicator;
     private Vector2Int _currentCell;
+    private readonly HashSet<Vector2Int> _interactionStayableCells = new();
     private bool _isInputAllowed = false;
 
     private void Awake()
@@ -45,7 +58,7 @@ public class Player : MonoBehaviour
         _gridReticle = GetComponentInChildren<PlayerGridReticle>();
         _actionTimer = GetComponent<PlayerActionTimer>();
         _rangeWarning = GetComponent<RangeWarningSystem>();
-        _actionDirectionIndicator = GetComponentInChildren<ActionDirectionIndicator>(true);
+        _minimap = GetComponentInChildren<PlayerMinimap>(true);
     }
 
     private void Start()
@@ -57,6 +70,11 @@ public class Player : MonoBehaviour
     private void Update()
     {
         RefreshIsInputAllowed();
+    }
+    
+    public Vector2 CellToWorld(Vector2Int cell)
+    {
+        return _battle.CellToWorld(cell);
     }
 
     public void OverrideCursor(PlayerCursor.Mode mode)
@@ -152,16 +170,18 @@ public class Player : MonoBehaviour
     {
         if (_activeCharacter)
         {
-            newPosition = _activeCharacter.ClampToReachableCells(newPosition);
+            newPosition = _activeCharacter.ClampToCells(newPosition, _activeCharacter.SelectableCells);
         }
         else
         {
             newPosition = _battle.ClampToField(newPosition);
         }
         _cursor.Position = newPosition;
+
         SetCurrentCell(newPosition);
         SetActiveCharacterPosition(newPosition);
         CancelEndTurn();
+        PositionChanged.Invoke();
     }
 
     public void Grab()
@@ -257,42 +277,103 @@ public class Player : MonoBehaviour
         _activeCharacter.LookAt(newPosition);
         if (IsTargettingOtherCharacter())
         {
-            Vector2Int cell = _activeCharacter.ClosestStayableCell(newPosition);
+            Vector2Int cell = SelectInteractionStayableCell(newPosition);
             _activeCharacter.Position = _battle.CellToWorld(cell);
         }
         else
         {
-            _activeCharacter.Position = _activeCharacter.ClampToStayableCells(newPosition);
+            _activeCharacter.Position = _activeCharacter.ClampToCells(newPosition, _activeCharacter.StayableCells);
         }
         _activeCharacter.RefreshCell();
     }
 
+    private Vector2Int SelectInteractionStayableCell(Vector2 position)
+    {
+        Vector2 targetCellCenter = _characterAtCurrentCell.CurrentCellCenter;
+        Vector2 cursorToTarget = targetCellCenter - position;
+
+        Vector2Int closestCell = _activeCharacter.CurrentCell;
+        float smallestAngle = float.MaxValue;
+
+        foreach (var cell in _interactionStayableCells)
+        {
+            Vector2 cellToTarget = targetCellCenter - _battle.CellToWorld(cell);
+            float angle = Vector2.Angle(cursorToTarget, cellToTarget);
+            if (angle < smallestAngle)
+            {
+                smallestAngle = angle;
+                closestCell = cell;
+            }
+        }
+        return closestCell;
+    }
+
+    private void SetCurrentCell(Vector2 position)
+    {
+        if (IsTargettingOtherCharacter() && _minimap.Contains(position))
+            return;
+
+        SetCurrentCell(_battle.WorldToCell(position));
+    }
+
+    private void SetCurrentCell(Vector2Int cell)
+    {
+        if (_currentCell == cell) return;
+
+        _currentCell = cell;
+        SetCharacterAtCurrentCell(_battle.GetOccupant(_currentCell));
+
+        Vector2 worldPosition = _battle.CellToWorld(_currentCell);
+        _gridReticle.MoveToPosition(worldPosition);
+        if (_isInputAllowed)
+        {
+            _cellHoverAudio.Play();
+        }
+        RefreshHoveredCharacter();
+        RefreshMovePreview();
+        CurrentCellChanged.Invoke();
+    }
+
+    private void SetCharacterAtCurrentCell(Character character)
+    {
+        if (character == _characterAtCurrentCell) 
+            return;
+
+        _characterAtCurrentCell = character;
+        if (IsTargettingOtherCharacter())
+        {
+            _activeCharacter.GetInteractionStayableCells(_characterAtCurrentCell, _interactionStayableCells);
+        }
+        CharacterAtCurrentCellChanged.Invoke();
+    }
+
+    private void RefreshHoveredCharacter()
+    {
+        if (!_activeCharacter && _isInputAllowed)
+        {
+            SetHoveredCharacter(_characterAtCurrentCell);
+        }
+    }
+
     private void SetHoveredCharacter(Character hoveredCharacter)
     {
-        if (hoveredCharacter == _hoveredCharacter) return;
-        if (_hoveredCharacter)
-        {
-            _hoveredCharacter.HideRange();
-        }
+        if (hoveredCharacter == _hoveredCharacter) 
+            return;
+
         _hoveredCharacter = hoveredCharacter;
         if (_hoveredCharacter)
         {
             _hoveredCharacter.RefreshRange();
-            _hoveredCharacter.ShowTransparentRange();
         }
         RefreshWarningSystem();
         RefreshDetailPanel();
+        HoveredCharacterChanged.Invoke();
     }
 
     private void SetActiveCharacter(Character activeCharacter)
     {
         if (activeCharacter == _activeCharacter) return;
-        if (_activeCharacter)
-        {
-            _activeCharacter.HideRange();
-        }        
         _activeCharacter = activeCharacter;
-        _actionDirectionIndicator.SetTargeter(_activeCharacter);
         RefreshWarningSystem();
         RefreshDetailPanel();
         if (_activeCharacter)
@@ -300,8 +381,8 @@ public class Player : MonoBehaviour
             SetHoveredCharacter(null);
             _activeCharacter.Position = _cursor.Position;
             _activeCharacter.SetIsRunning(true);
-            _activeCharacter.ShowOpaqueRange();
         }
+        ActiveCharacterChanged.Invoke();
     }
 
     private void RefreshWarningSystem()
@@ -339,38 +420,6 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void SetCurrentCell(Vector2 position)
-    {
-        Vector2Int cell = _battle.WorldToCell(position);
-        SetCurrentCell(cell);
-    }
-
-    private void SetCurrentCell(Vector2Int cell)
-    {
-        if (_currentCell == cell) return;
-
-        _currentCell = cell;
-        _characterAtCurrentCell = _battle.GetOccupant(_currentCell);
-
-        Vector2 worldPosition = _battle.CellToWorld(_currentCell);
-        _gridReticle.MoveToPosition(worldPosition);
-        _actionDirectionIndicator.SetTarget(_characterAtCurrentCell);
-        if (_isInputAllowed)
-        {
-            _cellHoverAudio.Play();
-        }
-        RefreshHoveredCharacter();
-        RefreshMovePreview();
-    }
-
-    private void RefreshHoveredCharacter()
-    {
-        if (!_activeCharacter && _isInputAllowed)
-        {
-            SetHoveredCharacter(_characterAtCurrentCell);
-        }
-    }
-
     private void RefreshMovePreview()
     {
         if (!_activeCharacter) 
@@ -394,7 +443,7 @@ public class Player : MonoBehaviour
 
     public bool IsTargettingOtherCharacter()
     {
-        return _activeCharacter && _characterAtCurrentCell && _characterAtCurrentCell != _activeCharacter;
+        return _activeCharacter && _characterAtCurrentCell && _characterAtCurrentCell != _activeCharacter && _activeCharacter.IsReachable(_currentCell);
     }
 
     private void ClearPreview()
@@ -429,7 +478,8 @@ public class Player : MonoBehaviour
 
     private void SetIsInputAllowed(bool isInputAllowed)
     {
-        if (isInputAllowed == _isInputAllowed) return;
+        if (isInputAllowed == _isInputAllowed) 
+            return;
 
         _isInputAllowed = isInputAllowed;
         if (isInputAllowed)
@@ -441,5 +491,6 @@ public class Player : MonoBehaviour
             _detailPanel.Hide();
             Deselect();
         }
+        IsInputAllowedChanged.Invoke();
     }
 }

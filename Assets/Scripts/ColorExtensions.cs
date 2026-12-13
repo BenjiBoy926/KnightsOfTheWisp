@@ -6,4 +6,9 @@ public static class ColorExtensions
     {
         return new(color.r, color.g, color.b, a);
     }
+
+    public static Color SetRGB(this Color color, Color other)
+    {
+        return new(other.r, other.g, other.b, color.a);
+    }
 }

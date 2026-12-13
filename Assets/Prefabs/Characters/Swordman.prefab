@@ -627,7 +627,6 @@ GameObject:
   - component: {fileID: 8912661773358370159}
   - component: {fileID: 2940260544673848408}
   - component: {fileID: 8511498810787689882}
-  - component: {fileID: 1418184813022317413}
   - component: {fileID: 6207368685314870910}
   - component: {fileID: 8749608898271360545}
   - component: {fileID: 7748070075994083017}
@@ -861,25 +860,6 @@ MonoBehaviour:
   _basePower: 3
   _baseEnergy: 1
   _traversalRange: 5
---- !u!114 &1418184813022317413
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1881692635917527445}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eb103f9a0b120eb478c0fb9a02e635a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _cellPrefab: {fileID: 3139986383999355374, guid: 93b7b2b8d61b9824cabff424a66716e7, type: 3}
-  _stayableCellColor: {r: 0, g: 0, b: 1, a: 1}
-  _attackableCellColor: {r: 1, g: 0, b: 0, a: 1}
-  _allyInteractionCellColor: {r: 0, g: 1, b: 0, a: 1}
-  _transparentAlpha: 0.2
-  _opaqueAlpha: 0.5
-  _nearInvisibleAlpha: 0.1
 --- !u!114 &6207368685314870910
 MonoBehaviour:
   m_ObjectHideFlags: 0

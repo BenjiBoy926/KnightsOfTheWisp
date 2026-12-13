@@ -55,7 +55,7 @@ public readonly struct InteractionResult
 
     public static bool ShouldOtherCounter(Character interactor, Character target, int targetHealthAfterHit)
     {
-        return !interactor.IsRanged && !target.IsRanged && targetHealthAfterHit > 0;
+        return interactor.IsRanged == target.IsRanged && targetHealthAfterHit > 0;
     }
 
     private  static int CalculateHealthAfterHit(int health, int power)

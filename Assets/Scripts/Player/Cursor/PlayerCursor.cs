@@ -41,9 +41,38 @@ public class PlayerCursor : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void OnEnable()
     {
-        SetCurrentMode(CalculateCurrentMode());
+        _player.IsInputAllowedChanged += OnIsInputAllowedChanged;
+        _player.PositionChanged += OnPlayerPositionChanged;
+        _player.ActiveCharacterChanged += OnActiveCharacterChanged;
+    }
+
+    private void OnDisable()
+    {
+        _player.IsInputAllowedChanged -= OnIsInputAllowedChanged;
+        _player.PositionChanged -= OnPlayerPositionChanged;
+        _player.ActiveCharacterChanged -= OnActiveCharacterChanged;
+    }
+
+    private void OnIsInputAllowedChanged()
+    {
+        RefreshCurrentMode();
+    }
+
+    private void OnPlayerPositionChanged()
+    {
+        RefreshCurrentMode();
+        RefreshPointerDirection();
+    }
+
+    private void OnActiveCharacterChanged()
+    {
+        RefreshCurrentMode();
+    }
+
+    private void RefreshPointerDirection()
+    {
         if (_currentMode == Mode.Pointer)
         {
             Vector2 direction = _player.CharacterAtCurrentCell.CurrentCellCenter - _player.ActiveCharacter.CurrentCellCenter;
@@ -54,16 +83,23 @@ public class PlayerCursor : MonoBehaviour
     public void Override(Mode mode)
     {
         _overrideMode = mode;
+        RefreshCurrentMode();
     }
 
     public void ClearOverride()
     {
         _overrideMode = null;
+        RefreshCurrentMode();
     }
 
     public void Burst()
     {
         _fire.Burst();
+    }
+
+    private void RefreshCurrentMode()
+    {
+        SetCurrentMode(CalculateCurrentMode());
     }
 
     private Mode CalculateCurrentMode()

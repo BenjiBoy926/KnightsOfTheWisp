@@ -39,7 +39,9 @@ public class CharacterAttackBehaviour : MonoBehaviour
     {
         yield return GetMeleeSwipeSequence(other);
 
+        transform.DORotateQuaternion(Quaternion.identity, _character.MoveToCellCenterDuration);
         _character.MoveToCellCenter();
+
         Coroutine otherHurtRoutine = CoroutineRunner.Run(this, other.GetHurtSequence(_character));
         while (_character.IsOneShotAnimationPlaying)
         {
@@ -76,6 +78,15 @@ public class CharacterAttackBehaviour : MonoBehaviour
         _character.PlayWindUp();
         int frameCount = _character.IsRanged ? RangedFrames : MeleeFrames;
         float totalChargeDuration = frameCount * ApproxFrameDuration;
+
+        bool isDiagonal = !Mathf.Approximately(towardsTarget.x, 0) && !Mathf.Approximately(towardsTarget.y, 0);
+        if (isDiagonal)
+        {
+            Vector2 currentDirection = _character.GetDirection();
+            Quaternion rotation = Quaternion.FromToRotation(currentDirection, towardsTarget);
+            transform.DORotateQuaternion(rotation, totalChargeDuration);
+        }
+
         return transform.DOMove(chargePosition, totalChargeDuration)
             .SetEase(_chargeEase)
             .WaitForCompletion();

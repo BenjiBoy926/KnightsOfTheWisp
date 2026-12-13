@@ -28,6 +28,8 @@ public class Character : MonoBehaviour
     public Sprite Icon => _icon;
     public bool IsInBattle => gameObject.activeSelf;
     public bool IsRanged => _isRanged;
+    public float MoveToCellCenterDuration => _moveToCellCenterDuration;
+    public int InteractionRange => _isRanged ? 2 : 1;
     public Vector2 Position
     {
         get => transform.position;
@@ -65,6 +67,8 @@ public class Character : MonoBehaviour
 
     // Range
     public HashSet<Vector2Int> AllCellsInRange => _range.AllCells;
+    public HashSet<Vector2Int> StayableCells => _range.StayableCells;
+    public HashSet<Vector2Int> SelectableCells => _range.SelectableCells;
 
     // Battle
     public float CellWidth => _battle.CellWidth;
@@ -277,6 +281,11 @@ public class Character : MonoBehaviour
             return;
 
         direction = GetHorizontalDirectionAwayFromPreviousCell();
+        if (Mathf.Approximately(direction.x, 0))
+        {
+            direction = GetLastRecordedState().Direction;
+        }
+
         if (IsAlive)
         {
             SetDirection(direction);
@@ -532,34 +541,14 @@ public class Character : MonoBehaviour
         _range.Refresh();
     }
 
-    public void ShowTransparentRange()
+    public void GetInteractionStayableCells(Character other, HashSet<Vector2Int> result)
     {
-        _range.ShowTransparentRange();
+        _range.GetInteractionStayableCells(other, result);
     }
 
-    public void ShowOpaqueRange()
+    public Vector2 ClampToCells(Vector2 position, HashSet<Vector2Int> cells)
     {
-        _range.ShowOpaqueRange();
-    }
-
-    public void HideRange()
-    {
-        _range.Hide();
-    }
-
-    public Vector2Int ClosestStayableCell(Vector2 position)
-    {
-        return _range.ClosestCell(position, _range.StayableCells);
-    }
-
-    public Vector2 ClampToStayableCells(Vector2 position)
-    {
-        return _range.ClampToStayableCells(position);
-    }
-
-    public Vector2 ClampToReachableCells(Vector2 input)
-    {
-        return _range.ClampToReachableCells(input);
+        return _range.ClampToCells(position, cells);
     }
 
     public bool CouldWalkThroughCell(Vector2Int cell)
@@ -601,13 +590,11 @@ public class Character : MonoBehaviour
     public void PreviewInteraction(Character other)
     {
         _preview.PreviewMove(other);
-        _range.ShowNearInvisibleRange();
     }
 
     public void ClearInteractionPreview()
     {
         _preview.Clear();
-        _range.ShowOpaqueRange();
     }
 
     // ── Attack Behaviour ─────────────────────────────────────────────────

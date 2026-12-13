@@ -16,6 +16,7 @@ public class CharacterHealthbarPreview : MonoBehaviour
 
     private void OnEnable()
     {
+        _renderer.DOKill();
         _renderer.color = Color.white;
         _renderer.DOFade(0, _fadeDuration).SetLoops(-1, LoopType.Yoyo);
     }

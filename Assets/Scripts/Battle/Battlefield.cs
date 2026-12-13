@@ -8,6 +8,7 @@ public class Battlefield : MonoBehaviour
 {
     public float CellWidth => _tilemap.cellSize.x;
     public float CellHeight => _tilemap.cellSize.y;
+    public Vector2 CellSize => _tilemap.cellSize;
 
     private Rect _area;
     private Tilemap _tilemap;

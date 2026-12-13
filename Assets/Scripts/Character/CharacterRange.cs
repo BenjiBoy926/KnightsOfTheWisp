@@ -1,42 +1,36 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 [RequireComponent(typeof(Character))]
-[RequireComponent(typeof(CharacterRangeDisplay))]
 public class CharacterRange : MonoBehaviour
 {
     private const float ClampMargin = 1e-3f;
 
     public HashSet<Vector2Int> AllCells => _allCells;
     public HashSet<Vector2Int> StayableCells => _stayableCells;
+    public HashSet<Vector2Int> SelectableCells => _selectableCells;
 
     [SerializeField] private List<TileBase> _wallTiles = new();
     private Character _character;
-    private CharacterRangeDisplay _display;
     private HashSet<TileBase> _wallTilesSet;
-    private readonly HashSet<Vector2Int> _traversibleCells = new();
     private readonly HashSet<Vector2Int> _stayableCells = new();
     private readonly HashSet<Vector2Int> _reachableCells = new();
     private readonly HashSet<Vector2Int> _allCells = new();
+    private readonly HashSet<Vector2Int> _selectableCells = new();
 
     private void Awake()
     {
         _character = GetComponent<Character>();
-        _display = GetComponent<CharacterRangeDisplay>();
         _wallTilesSet = new(_wallTiles);
     }
 
-    // TODO: this method has become very expensive, need to reduce GC alloc here and in SearchGrid
     public void Refresh()
     {
         GridSearchResult result = _character.SearchGrid(new GridSearchStrategy.FindAllCellsInRange());
-        _traversibleCells.Clear();
-        _traversibleCells.UnionWith(result.VisitedCells);
 
         _stayableCells.Clear();
-        foreach (var traversibleCell in _traversibleCells)
+        foreach (var traversibleCell in result.VisitedCells)
         {
             if (_character.CouldStayInCell(traversibleCell))
             {
@@ -44,54 +38,43 @@ public class CharacterRange : MonoBehaviour
             }
         }
 
-        ExtendToNeighbors(_stayableCells, _reachableCells);
-        ExtendToNeighbors(_traversibleCells, _allCells);
-    }
+        _reachableCells.Clear();
+        Expand(_stayableCells, _reachableCells, _character.InteractionRange);
 
-    private void ExtendToNeighbors(HashSet<Vector2Int> source, HashSet<Vector2Int> destination)
-    {
-        destination.Clear();
-        foreach (var sourceCell in source)
+        _allCells.Clear();
+        _allCells.UnionWith(result.VisitedCells);
+        _allCells.UnionWith(_reachableCells);
+
+        _selectableCells.Clear();
+        _selectableCells.UnionWith(_allCells);
+        // To cover special case where ranged character has holes that the player cursor needs to be able to move through
+        if (_character.IsRanged)
         {
-            destination.Add(sourceCell);
-
-            CellNeighbors neighbors = CellNeighbors.Get(sourceCell);
-            for (int i = 0; i < CellNeighbors.Count; i++)
-            {
-                Vector2Int cell = neighbors[i];
-                destination.Add(cell);
-            }
+            Expand(_stayableCells, _selectableCells, 1);
         }
     }
 
-    public void ShowTransparentRange()
+    public static void Expand(HashSet<Vector2Int> source, HashSet<Vector2Int> destination, int range)
     {
-        _display.ShowTransparent();
+        foreach (var sourceCell in source)
+        {
+            Expand(sourceCell, range, destination);
+        }
     }
 
-    public void ShowOpaqueRange()
+    public static void Expand(Vector2Int cell, int range, HashSet<Vector2Int> destination)
     {
-        _display.ShowOpaque();
-    }
-
-    public void ShowNearInvisibleRange()
-    {
-        _display.ShowNearInvisible();
-    }
-
-    public void Hide()
-    {
-        _display.Hide();
-    }
-
-    public Vector2 ClampToStayableCells(Vector2 position)
-    {
-        return ClampToCells(position, _stayableCells);
-    }
-
-    public Vector2 ClampToReachableCells(Vector2 position)
-    {
-        return ClampToCells(position, _reachableCells);
+        for (int x = -range; x <= range; x++)
+        {
+            for (int y = -range; y <= range; y++)
+            {
+                if (Mathf.Abs(x) + Mathf.Abs(y) == range)
+                {
+                    Vector2Int newCell = cell + new Vector2Int(x, y);
+                    destination.Add(newCell);
+                }
+            }
+        }
     }
 
     public bool CouldWalkThroughCell(Vector2Int cell)
@@ -115,7 +98,7 @@ public class CharacterRange : MonoBehaviour
         return _stayableCells.Contains(cell);
     }
 
-    private Vector2 ClampToCells(Vector2 position, HashSet<Vector2Int> cells)
+    public Vector2 ClampToCells(Vector2 position, HashSet<Vector2Int> cells)
     {
         Vector2Int currentCell = _character.WorldToCell(position);
         if (cells.Contains(currentCell)) return position;
@@ -156,6 +139,26 @@ public class CharacterRange : MonoBehaviour
             }
         }
         return closestCell;
+    }
+
+    public void GetInteractionStayableCells(Character other, HashSet<Vector2Int> result)
+    {
+        // NOTE: this means that ranged characters attack AND heal from a distance.
+        // From a gameplay standpoint it feels like a they should heal up close and only be able to attack far away.
+        // But from a code standpoint it would be harder to implement.
+        // So we will leave this in for now unless we become convinced that ranged characters really should heal up close.
+        int targetDistance = _character.InteractionRange;
+        Vector2Int targetCell = other.CurrentCell;
+
+        result.Clear();
+        foreach (var cell in _stayableCells)
+        {
+            int distance = RectangularDistance(cell, targetCell);
+            if (distance == targetDistance)
+            {
+                result.Add(cell);
+            }
+        }
     }
 
     private float SqrDistance(Vector2 position, Vector2Int cell)
