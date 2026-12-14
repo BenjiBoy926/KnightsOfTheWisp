@@ -40,7 +40,7 @@ public class CharacterAttackBehaviour : MonoBehaviour
         yield return GetMeleeSwipeSequence(other);
 
         transform.DORotateQuaternion(Quaternion.identity, _character.MoveToCellCenterDuration);
-        _character.MoveToCellCenter();
+        _character.MoveToCellPivot(other);
 
         Coroutine otherHurtRoutine = CoroutineRunner.Run(this, other.GetHurtSequence(_character));
         while (_character.IsOneShotAnimationPlaying)

@@ -88,6 +88,7 @@ public class Character : MonoBehaviour
     [SerializeField] private WeaponAudio _weaponAudio;
     [SerializeField] private bool _isRanged;
     [SerializeField] private float _moveToCellCenterDuration = .2f;
+    [SerializeField] private float _verticalInteractionOffset = .4f;
 
     private CharacterAnimator _animator;
     private CharacterAppearance _appearance;
@@ -213,18 +214,17 @@ public class Character : MonoBehaviour
         RefreshCell();
 
         LookAtHorizontal(other);
-        if (other.IsAlive && CurrentCell.x != other.CurrentCell.x)
+        if (other && other.IsAlive && CurrentCell.x != other.CurrentCell.x)
         {
             other.LookAtHorizontal(this);
         }
 
-        yield return MoveToCellCenter();
+        if (other && other.IsAlive)
+        {
+            other.MoveToCellPivot(this);
+        }
+        yield return MoveToCellPivot(other);
         yield return SendEvent(BattleEvent.MoveStart(this, other));
-    }
-
-    public YieldInstruction MoveToCellCenter()
-    {
-        return transform.DOMove(CurrentCellCenter, _moveToCellCenterDuration).WaitForCompletion();
     }
 
     public IEnumerator EndMoveSequence(Character other)
@@ -232,6 +232,15 @@ public class Character : MonoBehaviour
         yield return SendEvent(BattleEvent.BeforeMoveEnd(this, other));
 
         ChangeEnergy(-1);
+
+        if (other && other.CurrentCell.x == CurrentCell.x)
+        {
+            if (other.IsAlive)
+            {
+                other.MoveToCellCenter();
+            }
+            yield return MoveToCellCenter();
+        }
 
         if (other)
         {
@@ -252,6 +261,39 @@ public class Character : MonoBehaviour
         _battle.NotifyCharacterMoveFinished(this, other);
     }
 
+    public YieldInstruction MoveToCellPivot(Character other)
+    {
+        return MoveTo(GetInteractionPivot(other));
+    }
+
+    public Vector2 GetInteractionPivot(Character other)
+    {
+        if (!other)
+            return CurrentCellCenter;
+
+        Vector2Int myCell = CurrentCell;
+        Vector2Int otherCell = other.CurrentCell;
+        if (myCell.x != otherCell.x)
+        {
+            return CurrentCellCenter;
+        }
+
+        Vector2 directon = GetDirection();
+        float horizontalOffset = -directon.x * _verticalInteractionOffset;
+        float verticalOffset = Mathf.Sign(otherCell.y - myCell.y) * _verticalInteractionOffset;
+        return CurrentCellCenter + new Vector2(horizontalOffset, verticalOffset);
+    }
+
+    public YieldInstruction MoveToCellCenter()
+    {
+        return MoveTo(CurrentCellCenter);
+    }
+
+    private YieldInstruction MoveTo(Vector2 position)
+    {
+        return transform.DOMove(position, _moveToCellCenterDuration).WaitForCompletion();
+    }
+
     public IEnumerator SendEvent(BattleEvent e)
     {
         yield return ReceiveEvent(e);
@@ -270,6 +312,9 @@ public class Character : MonoBehaviour
 
     public void LookAtHorizontal(Character character)
     {
+        if (!character)
+            return;
+
         if (CurrentCell.x == character.CurrentCell.x)
         {
             SetDirection(-character.GetDirection());
