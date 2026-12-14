@@ -75,8 +75,8 @@ public class Character : MonoBehaviour
     public float CellWidth => _battle.CellWidth;
     public float CellHeight => _battle.CellHeight;
     public Vector2 CellSize => new(_battle.CellWidth, _battle.CellHeight);
-    public Vector2 CurrentCellCenter => _battle.SnapToGrid(Position);
-    public Vector2Int CurrentCell => _battle.WorldToCell(Position);
+    public Vector2 CurrentCellCenter => _battle.CellToWorld(CurrentCell);
+    public Vector2Int CurrentCell => _battle.GetCell(this);
     public HashSet<Character> AllCharactersInBattle => _battle.AllCharacters;
 
     // ── Fields ───────────────────────────────────────────────────────────

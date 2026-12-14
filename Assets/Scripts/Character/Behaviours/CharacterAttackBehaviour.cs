@@ -2,6 +2,7 @@ using DG.Tweening;
 using Hellmade.Sound;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [RequireComponent(typeof(Character))]
 public class CharacterAttackBehaviour : MonoBehaviour
@@ -11,8 +12,8 @@ public class CharacterAttackBehaviour : MonoBehaviour
     private const int RangedFrames = 3;
 
     [SerializeField] private Ease _chargeEase = Ease.InBack;
-    [SerializeField] private float _chargeAloneOffset = .49f;
-    [SerializeField] private float _chargeClashOffset = 0.3f;
+    [FormerlySerializedAs("_chargeAloneOffset")]
+    [SerializeField] private float _chargeDistance = .49f;
 
     private Character _character;
     private ArrowBlur _arrowBlur;
@@ -74,18 +75,18 @@ public class CharacterAttackBehaviour : MonoBehaviour
 
     private YieldInstruction ChargeSequence(Character other)
     {
-        Vector2 cellPosition = _character.CurrentCellCenter;
-        Vector2 towardsTarget = (other.Position - cellPosition).normalized;
-        float chargeMagnitude = _character.IsRanged || other.IsRanged ? _chargeAloneOffset : _chargeClashOffset;
+        Vector2 currentPosition = _character.Position;
+        Vector2 towardsTarget = (other.Position - currentPosition).normalized;
         float chargeDirection = _character.IsRanged ? -1 : 1;
-        Vector2 chargeOffset = chargeDirection * chargeMagnitude * _character.CellSize * towardsTarget;
-        Vector2 chargePosition = cellPosition + chargeOffset;
+        Vector2 chargeOffset = chargeDirection * _chargeDistance * _character.CellSize * towardsTarget;
+        Vector2 chargePosition = currentPosition + chargeOffset;
 
         _character.PlayWindUp();
         int frameCount = _character.IsRanged ? RangedFrames : MeleeFrames;
         float totalChargeDuration = frameCount * ApproxFrameDuration;
 
-        bool isDiagonal = !Mathf.Approximately(towardsTarget.x, 0) && !Mathf.Approximately(towardsTarget.y, 0);
+        Vector2Int cellDiff = other.CurrentCell - _character.CurrentCell;
+        bool isDiagonal = cellDiff.x != 0 && cellDiff.y != 0;
         if (isDiagonal)
         {
             Vector2 currentDirection = _character.GetDirection();
