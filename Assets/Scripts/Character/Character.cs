@@ -278,8 +278,8 @@ public class Character : MonoBehaviour
             return CurrentCellCenter;
         }
 
-        Vector2 directon = GetDirection();
-        float horizontalOffset = -directon.x * _verticalInteractionOffset;
+        Vector2 otherDirection = other.GetDirection();
+        float horizontalOffset = otherDirection.x * _verticalInteractionOffset;
         float verticalOffset = Mathf.Sign(otherCell.y - myCell.y) * _verticalInteractionOffset;
         return CurrentCellCenter + new Vector2(horizontalOffset, verticalOffset);
     }

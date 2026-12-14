@@ -94,6 +94,11 @@ public class CharacterAttackBehaviour : MonoBehaviour
             transform.DORotateQuaternion(rotation, totalChargeDuration);
         }
 
+        if (_character.IsRanged)
+        {
+            Debug.Log("Break");
+        }
+
         return transform.DOMove(chargePosition, totalChargeDuration)
             .SetEase(_chargeEase)
             .WaitForCompletion();
