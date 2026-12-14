@@ -24,12 +24,6 @@ public class CharacterHealBehaviour : MonoBehaviour
     {
         yield return _character.BeginMoveSequence(other);
 
-        _character.LookAt(other.Position);
-        if (!other.IsDead)
-        {
-            other.LookAt(_character.Position);
-        }
-
         EazySoundManager.PlaySound(_healSound);
         yield return DanceSequence();
         yield return other.BeHealed(_character);

@@ -36,7 +36,7 @@ public class CharacterWalker : MonoBehaviour
     private YieldInstruction WalkDirectlyToCell(Vector2Int cell)
     {
         Vector2 nextPosition = _character.CellToWorld(cell);
-        _character.LookAt(nextPosition);
+        _character.LookAtHorizontal(nextPosition);
         return _character.transform.DOMove(nextPosition, _speed)
             .SetSpeedBased()
             .SetEase(Ease.Linear)
