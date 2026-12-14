@@ -387,6 +387,11 @@ public class Character : MonoBehaviour
         _animator.SetSpeed(speed);
     }
 
+    public Coroutine PlayAttackAnimation(Vector2 direction)
+    {
+        return _animator.Attack(direction);
+    }
+
     public Coroutine PlayAttackAnimation()
     {
         return _animator.Attack();

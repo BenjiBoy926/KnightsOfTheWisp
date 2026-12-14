@@ -50,14 +50,20 @@ public class CharacterAttackBehaviour : MonoBehaviour
 
         _character.PlayIdleAnimation();
         yield return otherHurtRoutine;
-
-        // Note: does this mean you should activate attack abilities on counter attack?
         yield return _character.SendEvent(BattleEvent.AfterInteraction(_character, other));
     }
 
     public IEnumerator GetMeleeSwipeSequence(Character other)
     {
-        _character.PlayAttackAnimation();
+        if (_character.IsRanged)
+        {
+            _character.PlayAttackAnimation(other.Position - _character.Position);
+        }
+        else
+        {
+            _character.PlayAttackAnimation();
+        }
+
         yield return ChargeSequence(other);
         if (_character.IsRanged)
         {

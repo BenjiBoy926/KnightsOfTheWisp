@@ -33,6 +33,7 @@ public class CharacterAnimator : MonoBehaviour
     private Animator _animator;
     private SpriteRenderer _spriteRenderer;
     private Coroutine _oneShotRoutine;
+    private Vector2? _oneShotReturnDirection;
 
     private void Awake()
     {
@@ -46,19 +47,23 @@ public class CharacterAnimator : MonoBehaviour
         _animator.speed = speed;
     }
 
-    [Button]
+    public Coroutine Attack(Vector2 direction)
+    {
+        _oneShotReturnDirection = GetDirection();
+        SetDirection(direction);
+        return PlayOneShot(Actions.Attack);
+    }
+
     public Coroutine Attack()
     {
         return PlayOneShot(Actions.Attack);
     }
 
-    [Button]
     public Coroutine Hurt()
     {
         return PlayOneShot(Actions.Hurt);
     }
 
-    [Button]
     public Coroutine Die()
     {
         return PlayOneShot(Actions.Death);
@@ -161,6 +166,11 @@ public class CharacterAnimator : MonoBehaviour
         int loopCount = action == Actions.Hurt ? _hurtAnimationLoopCount : 1;
         yield return WaitForAnimationLoopCount(action, loopCount);
         _oneShotRoutine = null;
+        if (_oneShotReturnDirection.HasValue)
+        {
+            SetDirection(_oneShotReturnDirection.Value);
+            _oneShotReturnDirection = null;
+        }
     }
 
     private IEnumerator WaitForAnimationLoopCount(Actions action, int loops)
