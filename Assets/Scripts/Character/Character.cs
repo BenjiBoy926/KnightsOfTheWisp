@@ -268,18 +268,6 @@ public class Character : MonoBehaviour
         yield return _statuses.ReceiveEvent(e);
     }
 
-    public void LookAt(Character character)
-    {
-        if (_isRanged)
-        {
-            LookAt(character.Position);
-        }
-        else
-        {
-            LookAtHorizontal(character);
-        }
-    }
-
     public void LookAtHorizontal(Character character)
     {
         if (CurrentCell.x == character.CurrentCell.x)
@@ -290,12 +278,6 @@ public class Character : MonoBehaviour
         {
             LookAtHorizontal(character.Position);
         }
-    }
-
-    public void LookAt(Vector2 position)
-    {
-        Vector2 direction = position - Position;
-        SetDirection(direction);
     }
 
     public void LookAtHorizontal(Vector2 position)
