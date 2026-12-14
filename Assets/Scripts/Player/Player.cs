@@ -485,7 +485,7 @@ public class Player : MonoBehaviour
         _isInputAllowed = isInputAllowed;
         if (isInputAllowed)
         {
-            RefreshHoveredCharacter();
+            SetPosition(CursorPosition);
         }
         else
         {
