@@ -211,18 +211,12 @@ public class Character : MonoBehaviour
         SetIsActing(true);
         RefreshCell();
 
-        if (other)
+        LookAt(other);
+        if (CurrentCell.x != other.CurrentCell.x)
         {
-            LookAt(other.Position);
+            other.LookAt(this);
         }
-        else
-        {
-            SetDirection(GetHorizontalDirectionAwayFromPreviousCell());
-        }
-        if (other && other.IsAlive)
-        {
-            other.LookAt(Position);
-        }
+
         yield return MoveToCellCenter();
         yield return SendEvent(BattleEvent.MoveStart(this, other));
     }
@@ -305,22 +299,6 @@ public class Character : MonoBehaviour
         return direction;
     }
 
-    public void LookAt(Vector2 position)
-    {
-        Vector2 direction = position - Position;
-        SetDirection(direction);
-    }
-
-    public void LookAtHorizontal(Vector2 position)
-    {
-        Vector2 direction = position - Position;
-        direction.y = 0;
-        if (!Mathf.Approximately(direction.x, 0))
-        {
-            SetDirection(direction);
-        }
-    }
-
     public void LookAt(Character character)
     {
         if (_isRanged)
@@ -342,6 +320,22 @@ public class Character : MonoBehaviour
         else
         {
             LookAtHorizontal(character.Position);
+        }
+    }
+
+    public void LookAt(Vector2 position)
+    {
+        Vector2 direction = position - Position;
+        SetDirection(direction);
+    }
+
+    public void LookAtHorizontal(Vector2 position)
+    {
+        Vector2 direction = position - Position;
+        direction.y = 0;
+        if (!Mathf.Approximately(direction.x, 0))
+        {
+            SetDirection(direction);
         }
     }
 
