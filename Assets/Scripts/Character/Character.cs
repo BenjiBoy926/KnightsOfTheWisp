@@ -321,6 +321,30 @@ public class Character : MonoBehaviour
         }
     }
 
+    public void LookAt(Character character)
+    {
+        if (_isRanged)
+        {
+            LookAt(character.Position);
+        }
+        else
+        {
+            LookAtHorizontal(character);
+        }
+    }
+
+    private void LookAtHorizontal(Character character)
+    {
+        if (CurrentCell.x == character.CurrentCell.x)
+        {
+            SetDirection(-character.GetDirection());
+        }
+        else
+        {
+            LookAtHorizontal(character.Position);
+        }
+    }
+
     public void PlayIdleAnimation()
     {
         SetIsRunning(false);
