@@ -25,7 +25,7 @@ public class CharacterHealBehaviour : MonoBehaviour
         yield return _character.BeginMoveSequence(other);
 
         EazySoundManager.PlaySound(_healSound);
-        yield return DanceSequence();
+        yield return DanceSequence(other);
         yield return other.BeHealed(_character);
         yield return _character.SendEvent(BattleEvent.AfterInteraction(_character, other));
         yield return _character.EndMoveSequence(other);
@@ -36,24 +36,25 @@ public class CharacterHealBehaviour : MonoBehaviour
         _character = GetComponent<Character>();
     }
 
-    private IEnumerator DanceSequence()
+    private IEnumerator DanceSequence(Character other)
     {
-        Vector2 spiralStart = GetSpiralPosition(0);
+        Vector2 pivot = _character.GetInteractionPivot(other);
+        Vector2 spiralStart = GetSpiralPosition(pivot, 0);
 
         _character.SetIsRunning(true);
 
         yield return transform.DOMove(spiralStart, _moveToSpiralStartDuration)
             .SetEase(_moveToSpiralStartEase)
             .WaitForCompletion();
-        yield return SpiralSequence();
-        yield return transform.DOMove(_character.CurrentCellCenter, _moveToSpiralStartDuration)
+        yield return SpiralSequence(pivot);
+        yield return transform.DOMove(pivot, _moveToSpiralStartDuration)
             .SetEase(_moveToSpiralStartEase)
             .WaitForCompletion();
 
         _character.SetIsRunning(false);
     }
 
-    private IEnumerator SpiralSequence()
+    private IEnumerator SpiralSequence(Vector2 pivot)
     {
         float startTime = Time.time;
         float elapsedTime = Time.time - startTime;
@@ -65,7 +66,7 @@ public class CharacterHealBehaviour : MonoBehaviour
             float turnsCompleted = percentComplete * _spiralTurns;
             float currentTurnPercent = Mathf.Repeat(turnsCompleted, 1);
             
-            _character.Position = GetSpiralPosition(currentTurnPercent);
+            _character.Position = GetSpiralPosition(pivot, currentTurnPercent);
 
             yield return null;
 
@@ -73,9 +74,9 @@ public class CharacterHealBehaviour : MonoBehaviour
         }
     }
 
-    private Vector2 GetSpiralPosition(float currentTurnPercent)
+    private Vector2 GetSpiralPosition(Vector2 pivot, float currentTurnPercent)
     {
-        return _character.CurrentCellCenter + GetSpiralOffset(currentTurnPercent);
+        return pivot + GetSpiralOffset(currentTurnPercent);
     }
 
     private Vector2 GetSpiralOffset(float currentTurnPercent)
