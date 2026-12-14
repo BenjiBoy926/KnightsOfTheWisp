@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 using UnityEngine.Tilemaps;
@@ -212,7 +213,7 @@ public class Character : MonoBehaviour
         RefreshCell();
 
         LookAt(other);
-        if (CurrentCell.x != other.CurrentCell.x)
+        if (other.IsAlive && CurrentCell.x != other.CurrentCell.x)
         {
             other.LookAt(this);
         }
@@ -230,7 +231,6 @@ public class Character : MonoBehaviour
     {
         yield return SendEvent(BattleEvent.BeforeMoveEnd(this, other));
 
-        WaitInProfile(other);
         ChangeEnergy(-1);
 
         if (other)
@@ -266,37 +266,6 @@ public class Character : MonoBehaviour
     {
         yield return _abilities.GetActivationSequence(e);
         yield return _statuses.ReceiveEvent(e);
-    }
-
-    private void WaitInProfile(Character other)
-    {
-        Vector2 direction = GetDirection();
-        if (Mathf.Approximately(direction.y, 0))
-            return;
-
-        direction = GetHorizontalDirectionAwayFromPreviousCell();
-        if (Mathf.Approximately(direction.x, 0))
-        {
-            direction = GetLastRecordedState().Direction;
-        }
-
-        if (IsAlive)
-        {
-            SetDirection(direction);
-        }
-        if (other && other.IsAlive)
-        {
-            other.SetDirection(-direction);
-        }
-    }
-
-    private Vector2 GetHorizontalDirectionAwayFromPreviousCell()
-    {
-        Vector2Int previousCell = GetLastRecordedState().Cell;
-        Vector2Int currentCell = CurrentCell;
-        Vector2 direction = currentCell - previousCell;
-        direction.y = 0;
-        return direction;
     }
 
     public void LookAt(Character character)
