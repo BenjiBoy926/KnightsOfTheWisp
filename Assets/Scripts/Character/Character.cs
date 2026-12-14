@@ -212,9 +212,12 @@ public class Character : MonoBehaviour
         SetIsActing(true);
         RefreshCell();
 
+        // NOTE: only an attacking ranged character should look directly at the other character,
+        // even while healing the ranged character should look at the other character horizontally, not vertically
         LookAt(other);
         if (other.IsAlive && CurrentCell.x != other.CurrentCell.x)
         {
+            // ranged counterattack breaks here
             other.LookAt(this);
         }
 
@@ -280,7 +283,7 @@ public class Character : MonoBehaviour
         }
     }
 
-    private void LookAtHorizontal(Character character)
+    public void LookAtHorizontal(Character character)
     {
         if (CurrentCell.x == character.CurrentCell.x)
         {

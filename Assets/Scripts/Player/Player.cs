@@ -278,7 +278,7 @@ public class Player : MonoBehaviour
         {
             Vector2Int cell = SelectInteractionStayableCell(newPosition);
             _activeCharacter.Position = _battle.CellToWorld(cell);
-            _activeCharacter.LookAt(_characterAtCurrentCell);
+            _activeCharacter.LookAtHorizontal(_characterAtCurrentCell);
         }
         else
         {

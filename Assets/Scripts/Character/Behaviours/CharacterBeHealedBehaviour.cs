@@ -58,6 +58,6 @@ public class CharacterBeHealedBehaviour : MonoBehaviour
         yield return wait;
 
         _character.PlayIdleAnimation();
-        _character.LookAt(other);
+        _character.LookAtHorizontal(other);
     }
 }
