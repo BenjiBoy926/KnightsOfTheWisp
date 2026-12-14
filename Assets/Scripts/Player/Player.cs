@@ -274,14 +274,15 @@ public class Player : MonoBehaviour
         if (!_activeCharacter)
             return;
 
-        _activeCharacter.LookAt(newPosition);
         if (IsTargettingOtherCharacter())
         {
             Vector2Int cell = SelectInteractionStayableCell(newPosition);
             _activeCharacter.Position = _battle.CellToWorld(cell);
+            // Look at character
         }
         else
         {
+            _activeCharacter.LookAtHorizontal(newPosition);
             _activeCharacter.Position = _activeCharacter.ClampToCells(newPosition, _activeCharacter.StayableCells);
         }
         _activeCharacter.RefreshCell();
