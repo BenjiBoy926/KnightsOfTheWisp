@@ -707,6 +707,7 @@ MonoBehaviour:
   _weaponAudio: {fileID: 11400000, guid: f92dbe1f29463024990612d9ae00e4c2, type: 2}
   _isRanged: 0
   _moveToCellCenterDuration: 0.1
+  _verticalInteractionOffset: 0.3
 --- !u!114 &1842308150095877901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -735,8 +736,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _chargeEase: 26
-  _chargeAloneOffset: 0.49
-  _chargeClashOffset: 0.3
+  _chargeDistance: 0.49
 --- !u!114 &9138772102123916440
 MonoBehaviour:
   m_ObjectHideFlags: 0
