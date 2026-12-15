@@ -75,11 +75,12 @@ public class CharacterAttackBehaviour : MonoBehaviour
 
     private YieldInstruction ChargeSequence(Character other)
     {
-        Vector2 currentPosition = _character.Position;
-        Vector2 towardsTarget = (other.Position - currentPosition).normalized;
+        Vector2 myPivot = _character.GetInteractionPivot(other);
+        Vector2 theirPivot = other.GetInteractionPivot(_character);
+        Vector2 toTarget = (theirPivot - myPivot).normalized;
         float chargeDirection = _character.IsRanged ? -1 : 1;
-        Vector2 chargeOffset = chargeDirection * _chargeDistance * _character.CellSize * towardsTarget;
-        Vector2 chargePosition = currentPosition + chargeOffset;
+        Vector2 chargeOffset =_chargeDistance * chargeDirection * toTarget * _character.CellSize;
+        Vector2 chargePosition = myPivot + chargeOffset;
 
         _character.PlayWindUp();
         int frameCount = _character.IsRanged ? RangedFrames : MeleeFrames;
@@ -90,13 +91,8 @@ public class CharacterAttackBehaviour : MonoBehaviour
         if (isDiagonal)
         {
             Vector2 currentDirection = _character.GetDirection();
-            Quaternion rotation = Quaternion.FromToRotation(currentDirection, towardsTarget);
+            Quaternion rotation = Quaternion.FromToRotation(currentDirection, toTarget);
             transform.DORotateQuaternion(rotation, totalChargeDuration);
-        }
-
-        if (_character.IsRanged)
-        {
-            Debug.Log("Break");
         }
 
         return transform.DOMove(chargePosition, totalChargeDuration)

@@ -270,6 +270,8 @@ public class Character : MonoBehaviour
     {
         if (!other)
             return CurrentCellCenter;
+        if (_isRanged && other.IsRanged && other.Faction != _faction)
+            return CurrentCellCenter;
 
         Vector2Int myCell = CurrentCell;
         Vector2Int otherCell = other.CurrentCell;
