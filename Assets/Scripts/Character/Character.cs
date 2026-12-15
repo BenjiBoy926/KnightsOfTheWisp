@@ -29,7 +29,7 @@ public class Character : MonoBehaviour
     public Sprite Icon => _icon;
     public bool IsInBattle => gameObject.activeSelf;
     public bool IsRanged => _isRanged;
-    public float MoveToCellCenterDuration => _moveToCellCenterDuration;
+    public float MoveToCellCenterDuration => _moveToCellPivotDuration;
     public int InteractionRange => _isRanged ? 2 : 1;
     public Vector2 Position
     {
@@ -87,7 +87,8 @@ public class Character : MonoBehaviour
     [SerializeField] private CharacterUIStyle _uiStyle;
     [SerializeField] private WeaponAudio _weaponAudio;
     [SerializeField] private bool _isRanged;
-    [SerializeField] private float _moveToCellCenterDuration = .2f;
+    [SerializeField] private float _moveToCellPivotDuration = .2f;
+    [SerializeField] private Ease _moveToCellPivotEase = Ease.OutQuint;
     [SerializeField] private float _verticalInteractionOffset = .4f;
 
     private CharacterAnimator _animator;
@@ -293,7 +294,16 @@ public class Character : MonoBehaviour
 
     private YieldInstruction MoveTo(Vector2 position)
     {
-        return transform.DOMove(position, _moveToCellCenterDuration).WaitForCompletion();
+        return CoroutineRunner.Run(this, GetMoveSequence(position));
+    }
+
+    private IEnumerator GetMoveSequence(Vector2 position)
+    {
+        SetIsRunning(true); 
+        yield return transform.DOMove(position, _moveToCellPivotDuration)
+            .SetEase(_moveToCellPivotEase)
+            .WaitForCompletion();
+        SetIsRunning(false);
     }
 
     public IEnumerator SendEvent(BattleEvent e)
