@@ -17,8 +17,6 @@ public readonly struct InteractionPivot
             return new();
         if (!target)
             return new(interactor.CurrentCellCenter, Vector2.zero);
-        if (interactor.IsRanged && interactor.Faction != target.Faction)
-            return NoOffsets(interactor, target);
 
         Vector2Int interactorCell = interactor.CurrentCell;
         Vector2Int targetCell = target.CurrentCell;
