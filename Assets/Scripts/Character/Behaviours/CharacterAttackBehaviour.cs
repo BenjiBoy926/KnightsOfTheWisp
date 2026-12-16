@@ -38,10 +38,11 @@ public class CharacterAttackBehaviour : MonoBehaviour
     
     public IEnumerator GetAttackAloneSequence(Character other)
     {
+        Vector2 returnPosition = _character.Position;
         yield return GetMeleeSwipeSequence(other);
 
         transform.DORotateQuaternion(Quaternion.identity, CalculateChargeDuration());
-        _character.WalkToInteractionPivot(other);
+        _character.WalkToPosition(returnPosition);
 
         Coroutine otherHurtRoutine = CoroutineRunner.Run(this, other.GetHurtSequence(_character));
         while (_character.IsOneShotAnimationPlaying)
@@ -75,12 +76,12 @@ public class CharacterAttackBehaviour : MonoBehaviour
 
     private YieldInstruction ChargeSequence(Character other)
     {
-        Vector2 myPivot = _character.GetInteractionPivot(other);
-        Vector2 theirPivot = other.GetInteractionPivot(_character);
-        Vector2 toTarget = (theirPivot - myPivot).normalized;
+        Vector2 myPosition = _character.Position;
+        Vector2 theirPosition = other.Position;
+        Vector2 toTarget = (theirPosition - myPosition).normalized;
         float chargeDirection = _character.IsRanged ? -1 : 1;
         Vector2 chargeOffset =_chargeDistance * chargeDirection * toTarget * _character.CellSize;
-        Vector2 chargePosition = myPivot + chargeOffset;
+        Vector2 chargePosition = myPosition + chargeOffset;
 
         _character.PlayWindUp();
 

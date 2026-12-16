@@ -38,16 +38,17 @@ public class CharacterHealBehaviour : MonoBehaviour
 
     private IEnumerator DanceSequence(Character other)
     {
-        Vector2 pivot = _character.GetInteractionPivot(other);
-        Vector2 spiralStart = GetSpiralPosition(pivot, 0);
+        InteractionPivot pivot = InteractionPivot.Calculate(_character, other);
+        Vector2 center = pivot.Interactor;
+        Vector2 spiralStart = GetSpiralPosition(center, 0);
 
         _character.SetIsRunning(true);
 
         yield return transform.DOMove(spiralStart, _moveToSpiralStartDuration)
             .SetEase(_moveToSpiralStartEase)
             .WaitForCompletion();
-        yield return SpiralSequence(pivot);
-        yield return transform.DOMove(pivot, _moveToSpiralStartDuration)
+        yield return SpiralSequence(center);
+        yield return transform.DOMove(center, _moveToSpiralStartDuration)
             .SetEase(_moveToSpiralStartEase)
             .WaitForCompletion();
 

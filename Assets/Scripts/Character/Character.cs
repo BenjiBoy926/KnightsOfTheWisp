@@ -38,6 +38,7 @@ public class Character : MonoBehaviour
     public static bool IsAnyCharacterActing => _actingCharacters.Count > 0;
     public bool IsAbleToMove => !IsDead && _stats.CurrentEnergy > 0;
     public bool IsMyTurn => _battle.CurrentFactionTurn == _faction;
+    public float VerticalInteractionOffset => _verticalInteractionOffset;
 
     // Faction
     public Faction Faction => _faction;
@@ -217,8 +218,9 @@ public class Character : MonoBehaviour
             other.LookAtHorizontal(this);
         }
 
-        Coroutine myWalk = WalkToInteractionPivot(other);
-        Coroutine otherWalk = other && other.IsAlive ? other.WalkToInteractionPivot(this) : null;
+        InteractionPivot pivot = InteractionPivot.Calculate(this, other);
+        Coroutine myWalk = WalkToPosition(pivot.Interactor);
+        Coroutine otherWalk = other && other.IsAlive ? other.WalkToPosition(pivot.Target) : null;
         yield return myWalk;
         yield return otherWalk;
 
@@ -253,36 +255,6 @@ public class Character : MonoBehaviour
         }
         SetIsActing(false);
         _battle.NotifyCharacterMoveFinished(this, other);
-    }
-
-    public Coroutine WalkToInteractionPivot(Character other)
-    {
-        return _walker.WalkToPosition(GetInteractionPivot(other));
-    }
-
-    public Vector2 GetInteractionPivot(Character other)
-    {
-        if (!other)
-            return CurrentCellCenter;
-        if (_isRanged && other.IsRanged && other.Faction != _faction)
-            return CurrentCellCenter;
-
-        Vector2Int myCell = CurrentCell;
-        Vector2Int otherCell = other.CurrentCell;
-        if (myCell.x != otherCell.x)
-        {
-            return CurrentCellCenter;
-        }
-
-        Vector2 otherDirection = other.GetDirection();
-        float horizontalOffset = otherDirection.x * _verticalInteractionOffset;
-        float verticalOffset = Mathf.Sign(otherCell.y - myCell.y) * _verticalInteractionOffset;
-        return CurrentCellCenter + new Vector2(horizontalOffset, verticalOffset);
-    }
-
-    public Coroutine WalkToCellCenter()
-    {
-        return _walker.WalkToPosition(CurrentCellCenter);
     }
 
     public IEnumerator SendEvent(BattleEvent e)
@@ -603,6 +575,16 @@ public class Character : MonoBehaviour
     public Coroutine WalkToNodeClamped(Node node)
     {
         return _walker.WalkToNodeClamped(node);
+    }
+
+    public Coroutine WalkToPosition(Vector2 position)
+    {
+        return _walker.WalkToPosition(position);
+    }
+
+    public Coroutine WalkToCellCenter()
+    {
+        return _walker.WalkToPosition(CurrentCellCenter);
     }
 
     // ── Move Preview ─────────────────────────────────────────────────────

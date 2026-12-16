@@ -62,17 +62,9 @@ public class CharacterHurtBehaviour : MonoBehaviour
 
     private IEnumerator GetRecoilSequence(Character attacker)
     {
-        Vector2 myPivot = _character.GetInteractionPivot(attacker);
-        Vector2 theirPivot = attacker.GetInteractionPivot(_character);
-        yield return transform.DOMove(myPivot, _returnToCellBeforeRecoilDuration).WaitForCompletion();
-
-        Vector2 recoilDirection = (myPivot - theirPivot).normalized;
+        Vector2 recoilDirection = (_character.Position - attacker.Position).normalized;
         Vector2 recoilOffset = recoilDirection * _character.CellSize * _recoilDistance;
         yield return transform.DOPunchPosition(recoilOffset, _recoilDuration, 0, 0)
             .WaitForCompletion();
-
-        // To guarantee accuracy of the character's position after the recoil,
-        // in case of any floating point errors during the tweening.
-        _character.Position = myPivot;
     }
 }
