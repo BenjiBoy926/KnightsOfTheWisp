@@ -706,9 +706,7 @@ MonoBehaviour:
   _uiStyle: {fileID: 11400000, guid: cbb1bfc2b1a0cb84f893aed12b9167e8, type: 2}
   _weaponAudio: {fileID: 11400000, guid: f92dbe1f29463024990612d9ae00e4c2, type: 2}
   _isRanged: 0
-  _moveToCellPivotDuration: 0.2
-  _moveToCellPivotEase: 15
-  _verticalInteractionOffset: 0.3
+  _verticalInteractionOffset: 0.5
 --- !u!114 &1842308150095877901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -756,7 +754,6 @@ MonoBehaviour:
   _shakeRandomness: 90
   _shakeFadeOut: 0
   _shakeRandomnessMode: 0
-  _returnToCellBeforeRecoilDuration: 0.05
   _recoilDuration: 0.3
   _recoilDistance: 0.49
   _deathClip: {fileID: 8300000, guid: 566d2ea6240b489479a6e9fd608c2621, type: 3}

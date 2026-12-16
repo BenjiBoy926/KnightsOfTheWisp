@@ -14,7 +14,6 @@ public class CharacterHurtBehaviour : MonoBehaviour
     [SerializeField] private ShakeRandomnessMode _shakeRandomnessMode = ShakeRandomnessMode.Full;
 
     [Space]
-    [SerializeField] private float _returnToCellBeforeRecoilDuration = 0.05f;
     [SerializeField] private float _recoilDuration = 0.1f;
     [SerializeField] private float _recoilDistance = 0.49f;
 
