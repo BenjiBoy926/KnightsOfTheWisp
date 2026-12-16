@@ -217,11 +217,11 @@ public class Character : MonoBehaviour
             other.LookAtHorizontal(this);
         }
 
-        if (other && other.IsAlive)
-        {
-            other.WalkToInteractionPivot(this);
-        }
-        yield return WalkToInteractionPivot(other);
+        Coroutine myWalk = WalkToInteractionPivot(other);
+        Coroutine otherWalk = other && other.IsAlive ? other.WalkToInteractionPivot(this) : null;
+        yield return myWalk;
+        yield return otherWalk;
+
         yield return SendEvent(BattleEvent.MoveStart(this, other));
     }
 
@@ -231,11 +231,10 @@ public class Character : MonoBehaviour
 
         ChangeEnergy(-1);
 
-        if (other && other.IsAlive)
-        {
-            other.WalkToCellCenter();
-        }
-        yield return WalkToCellCenter();
+        Coroutine myWalk = WalkToCellCenter();
+        Coroutine otherWalk = other && other.IsAlive ? other.WalkToCellCenter() : null;
+        yield return myWalk;
+        yield return otherWalk;
 
         if (other)
         {
@@ -281,7 +280,7 @@ public class Character : MonoBehaviour
         return CurrentCellCenter + new Vector2(horizontalOffset, verticalOffset);
     }
 
-    public YieldInstruction WalkToCellCenter()
+    public Coroutine WalkToCellCenter()
     {
         return _walker.WalkToPosition(CurrentCellCenter);
     }
