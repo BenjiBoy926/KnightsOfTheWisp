@@ -76,12 +76,7 @@ public class CharacterAttackBehaviour : MonoBehaviour
 
     private YieldInstruction ChargeSequence(Character other)
     {
-        Vector2 myPosition = _character.Position;
-        Vector2 theirPosition = other.Position;
-        Vector2 toTarget = (theirPosition - myPosition).normalized;
-        float chargeDirection = _character.IsRanged ? -1 : 1;
-        Vector2 chargeOffset =_chargeDistance * chargeDirection * toTarget * _character.CellSize;
-        Vector2 chargePosition = myPosition + chargeOffset;
+        Vector2 chargePosition = CalculateChargePosition(other);
 
         _character.PlayWindUp();
 
@@ -90,6 +85,7 @@ public class CharacterAttackBehaviour : MonoBehaviour
         bool isDiagonal = cellDiff.x != 0 && cellDiff.y != 0;
         if (isDiagonal)
         {
+            Vector2 toTarget = (other.Position - _character.Position).normalized;
             Vector2 currentDirection = _character.GetDirection();
             Quaternion rotation = Quaternion.FromToRotation(currentDirection, toTarget);
             transform.DORotateQuaternion(rotation, totalChargeDuration);
@@ -98,6 +94,33 @@ public class CharacterAttackBehaviour : MonoBehaviour
         return transform.DOMove(chargePosition, totalChargeDuration)
             .SetEase(_chargeEase)
             .WaitForCompletion();
+    }
+
+    private Vector2 CalculateChargePosition(Character other)
+    {
+        if (_character.IsRanged)
+        {
+            return CalculateRangedChargePosition(other);
+        }
+        else
+        {
+            return CalculateMeleeChargePosition(other);
+        }
+    }
+
+    private Vector2 CalculateRangedChargePosition(Character other)
+    {
+        Vector2 direction = (_character.CurrentCellCenter - other.CurrentCellCenter).normalized;
+        Vector2 offset = direction * _chargeDistance;
+        return _character.Position + offset;
+    }
+
+    private Vector2 CalculateMeleeChargePosition(Character other)
+    {
+        Vector2 otherDirection = other.GetDirection();
+        float horizontalOffset = otherDirection.x * _chargeDistance;
+        Vector2 offset = new(horizontalOffset, 0);
+        return other.Position + offset;
     }
 
     private float CalculateChargeDuration()
