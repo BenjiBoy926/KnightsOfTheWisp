@@ -29,7 +29,6 @@ public class Character : MonoBehaviour
     public Sprite Icon => _icon;
     public bool IsInBattle => gameObject.activeSelf;
     public bool IsRanged => _isRanged;
-    public float MoveToCellCenterDuration => _moveToCellPivotDuration;
     public int InteractionRange => _isRanged ? 2 : 1;
     public Vector2 Position
     {
@@ -87,8 +86,6 @@ public class Character : MonoBehaviour
     [SerializeField] private CharacterUIStyle _uiStyle;
     [SerializeField] private WeaponAudio _weaponAudio;
     [SerializeField] private bool _isRanged;
-    [SerializeField] private float _moveToCellPivotDuration = .2f;
-    [SerializeField] private Ease _moveToCellPivotEase = Ease.OutQuint;
     [SerializeField] private float _verticalInteractionOffset = .4f;
 
     private CharacterAnimator _animator;
@@ -222,9 +219,9 @@ public class Character : MonoBehaviour
 
         if (other && other.IsAlive)
         {
-            other.MoveToCellPivot(this);
+            other.WalkToInteractionPivot(this);
         }
-        yield return MoveToCellPivot(other);
+        yield return WalkToInteractionPivot(other);
         yield return SendEvent(BattleEvent.MoveStart(this, other));
     }
 
@@ -234,14 +231,11 @@ public class Character : MonoBehaviour
 
         ChangeEnergy(-1);
 
-        if (other && other.CurrentCell.x == CurrentCell.x)
+        if (other && other.IsAlive)
         {
-            if (other.IsAlive)
-            {
-                other.MoveToCellCenter();
-            }
-            yield return MoveToCellCenter();
+            other.WalkToCellCenter();
         }
+        yield return WalkToCellCenter();
 
         if (other)
         {
@@ -262,9 +256,9 @@ public class Character : MonoBehaviour
         _battle.NotifyCharacterMoveFinished(this, other);
     }
 
-    public YieldInstruction MoveToCellPivot(Character other)
+    public Coroutine WalkToInteractionPivot(Character other)
     {
-        return MoveTo(GetInteractionPivot(other));
+        return _walker.WalkToPosition(GetInteractionPivot(other));
     }
 
     public Vector2 GetInteractionPivot(Character other)
@@ -287,23 +281,9 @@ public class Character : MonoBehaviour
         return CurrentCellCenter + new Vector2(horizontalOffset, verticalOffset);
     }
 
-    public YieldInstruction MoveToCellCenter()
+    public YieldInstruction WalkToCellCenter()
     {
-        return MoveTo(CurrentCellCenter);
-    }
-
-    private YieldInstruction MoveTo(Vector2 position)
-    {
-        return CoroutineRunner.Run(this, GetMoveSequence(position));
-    }
-
-    private IEnumerator GetMoveSequence(Vector2 position)
-    {
-        SetIsRunning(true); 
-        yield return transform.DOMove(position, _moveToCellPivotDuration)
-            .SetEase(_moveToCellPivotEase)
-            .WaitForCompletion();
-        SetIsRunning(false);
+        return _walker.WalkToPosition(CurrentCellCenter);
     }
 
     public IEnumerator SendEvent(BattleEvent e)

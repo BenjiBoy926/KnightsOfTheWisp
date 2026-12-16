@@ -40,8 +40,8 @@ public class CharacterAttackBehaviour : MonoBehaviour
     {
         yield return GetMeleeSwipeSequence(other);
 
-        transform.DORotateQuaternion(Quaternion.identity, _character.MoveToCellCenterDuration);
-        _character.MoveToCellPivot(other);
+        transform.DORotateQuaternion(Quaternion.identity, CalculateChargeDuration());
+        _character.WalkToInteractionPivot(other);
 
         Coroutine otherHurtRoutine = CoroutineRunner.Run(this, other.GetHurtSequence(_character));
         while (_character.IsOneShotAnimationPlaying)
@@ -83,9 +83,8 @@ public class CharacterAttackBehaviour : MonoBehaviour
         Vector2 chargePosition = myPivot + chargeOffset;
 
         _character.PlayWindUp();
-        int frameCount = _character.IsRanged ? RangedFrames : MeleeFrames;
-        float totalChargeDuration = frameCount * ApproxFrameDuration;
 
+        float totalChargeDuration = CalculateChargeDuration();
         Vector2Int cellDiff = other.CurrentCell - _character.CurrentCell;
         bool isDiagonal = cellDiff.x != 0 && cellDiff.y != 0;
         if (isDiagonal)
@@ -98,6 +97,12 @@ public class CharacterAttackBehaviour : MonoBehaviour
         return transform.DOMove(chargePosition, totalChargeDuration)
             .SetEase(_chargeEase)
             .WaitForCompletion();
+    }
+
+    private float CalculateChargeDuration()
+    {
+        int frameCount = _character.IsRanged ? RangedFrames : MeleeFrames;
+        return frameCount * ApproxFrameDuration;
     }
 
     private IEnumerator AttackConnectSequence(Character other)

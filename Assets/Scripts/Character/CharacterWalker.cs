@@ -19,25 +19,43 @@ public class CharacterWalker : MonoBehaviour
     {
         BuildPathClamped(node, _path);
         CoroutineRunner.StopAll(this);
-        return CoroutineRunner.Run(this, WalkOnPath(_path));
+        return CoroutineRunner.Run(this, GetWalkOnPathSequence(_path));
     }
 
-    private IEnumerator WalkOnPath(List<Vector2Int> path)
+    public Coroutine WalkToPosition(Vector2 position)
+    {
+        CoroutineRunner.StopAll(this);
+        return CoroutineRunner.Run(this, GetWalkToPositionSequence(position));
+    }
+
+    private IEnumerator GetWalkOnPathSequence(List<Vector2Int> path)
     {
         _character.SetIsRunning(true);
         for (int i = 0; i < path.Count; i++)
         {
             Vector2Int nextCell = path[i];
-            yield return WalkDirectlyToCell(nextCell);
+            yield return WalkToCellInPath(nextCell);
         }
         _character.SetIsRunning(false);
     }
 
-    private YieldInstruction WalkDirectlyToCell(Vector2Int cell)
+    private YieldInstruction WalkToCellInPath(Vector2Int cell)
     {
         Vector2 nextPosition = _character.CellToWorld(cell);
         _character.LookAtHorizontal(nextPosition);
-        return _character.transform.DOMove(nextPosition, _speed)
+        return MoveToPosition(nextPosition);
+    }
+
+    private IEnumerator GetWalkToPositionSequence(Vector2 position)
+    {
+        _character.SetIsRunning(true);
+        yield return MoveToPosition(position);
+        _character.SetIsRunning(false);
+    }
+
+    private YieldInstruction MoveToPosition(Vector2 position)
+    {
+        return _character.transform.DOMove(position, _speed)
             .SetSpeedBased()
             .SetEase(Ease.Linear)
             .WaitForCompletion();
