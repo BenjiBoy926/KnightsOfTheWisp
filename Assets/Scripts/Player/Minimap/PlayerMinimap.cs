@@ -66,6 +66,27 @@ public class PlayerMinimap : MonoBehaviour
         return Rect.Contains(position);
     }
 
+    public Vector2Int SelectInteractionStayableCell(Vector2 position)
+    {
+        Vector2 targetCellCenter = _player.CharacterAtCurrentCell.CurrentCellCenter;
+        Vector2 cursorToTarget = targetCellCenter - position;
+
+        Vector2Int closestCell = _player.ActiveCharacter.CurrentCell;
+        float smallestAngle = float.MaxValue;
+
+        foreach (var cell in _player.InteractionStayableCells)
+        {
+            Vector2 cellToTarget = targetCellCenter - _player.CellToWorld(cell);
+            float angle = Vector2.Angle(cursorToTarget, cellToTarget);
+            if (angle < smallestAngle)
+            {
+                smallestAngle = angle;
+                closestCell = cell;
+            }
+        }
+        return closestCell;
+    }
+
     private void Refresh()
     {
         bool isActive = _player.IsTargettingOtherCharacter();
