@@ -38,7 +38,7 @@ public class Character : MonoBehaviour
     public static bool IsAnyCharacterActing => _actingCharacters.Count > 0;
     public bool IsAbleToMove => !IsDead && _stats.CurrentEnergy > 0;
     public bool IsMyTurn => _battle.CurrentFactionTurn == _faction;
-    public float VerticalInteractionOffset => _verticalInteractionOffset;
+    public Vector2 VerticalInteractionOffset => _verticalInteractionOffset;
 
     // Faction
     public Faction Faction => _faction;
@@ -87,7 +87,7 @@ public class Character : MonoBehaviour
     [SerializeField] private CharacterUIStyle _uiStyle;
     [SerializeField] private WeaponAudio _weaponAudio;
     [SerializeField] private bool _isRanged;
-    [SerializeField] private float _verticalInteractionOffset = .4f;
+    [SerializeField] private Vector2 _verticalInteractionOffset = new(.4f, .4f);
 
     private CharacterAnimator _animator;
     private CharacterAppearance _appearance;

@@ -28,8 +28,8 @@ public readonly struct InteractionPivot
         }
 
         Vector2 targetDirection = target.GetDirection();
-        float horizontalOffset = targetDirection.x * interactor.VerticalInteractionOffset;
-        float verticalOffset = Mathf.Sign(targetCell.y - interactorCell.y) * interactor.VerticalInteractionOffset;
+        float horizontalOffset = targetDirection.x * interactor.VerticalInteractionOffset.x;
+        float verticalOffset = Mathf.Sign(targetCell.y - interactorCell.y) * interactor.VerticalInteractionOffset.y;
         Vector2 interactorOffset = new(horizontalOffset, verticalOffset);
         Vector2 interactorPosition = interactor.CurrentCellCenter + interactorOffset;
         return new(interactorPosition, target.CurrentCellCenter);
