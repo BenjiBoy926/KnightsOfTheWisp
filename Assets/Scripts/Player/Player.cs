@@ -278,14 +278,19 @@ public class Player : MonoBehaviour
         {
             Vector2Int cell = SelectInteractionStayableCell(newPosition);
             _activeCharacter.Position = _battle.CellToWorld(cell);
+            _activeCharacter.RefreshCell();
+
+            InteractionPivot pivot = InteractionPivot.Calculate(_activeCharacter, _characterAtCurrentCell);
+            _activeCharacter.Position = pivot.Interactor;
+
             _activeCharacter.LookAtHorizontal(_characterAtCurrentCell);
         }
         else
         {
             _activeCharacter.LookAtHorizontal(newPosition);
             _activeCharacter.Position = _activeCharacter.ClampToCells(newPosition, _activeCharacter.StayableCells);
+            _activeCharacter.RefreshCell();
         }
-        _activeCharacter.RefreshCell();
     }
 
     private Vector2Int SelectInteractionStayableCell(Vector2 position)
