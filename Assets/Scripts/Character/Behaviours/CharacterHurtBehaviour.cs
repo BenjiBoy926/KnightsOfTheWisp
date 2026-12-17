@@ -51,6 +51,7 @@ public class CharacterHurtBehaviour : MonoBehaviour
         if (_character.IsDead)
         {
             EazySoundManager.PlaySound(_deathClip);
+            transform.DOMove(_character.CurrentCellCenter, .35f);
             yield return _character.PlayDieAnimation();
         }
         else

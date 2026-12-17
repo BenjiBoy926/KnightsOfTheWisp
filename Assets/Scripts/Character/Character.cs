@@ -233,7 +233,7 @@ public class Character : MonoBehaviour
 
         ChangeEnergy(-1);
 
-        Coroutine myWalk = WalkToCellCenter();
+        Coroutine myWalk = IsAlive ? WalkToCellCenter() : null;
         Coroutine otherWalk = other && other.IsAlive ? other.WalkToCellCenter() : null;
         yield return myWalk;
         yield return otherWalk;
