@@ -706,7 +706,7 @@ MonoBehaviour:
   _uiStyle: {fileID: 11400000, guid: cbb1bfc2b1a0cb84f893aed12b9167e8, type: 2}
   _weaponAudio: {fileID: 11400000, guid: f92dbe1f29463024990612d9ae00e4c2, type: 2}
   _isRanged: 0
-  _verticalInteractionOffset: {x: 0.4, y: 0}
+  _verticalInteractionOffset: {x: 0.35, y: 0.25}
 --- !u!114 &1842308150095877901
 MonoBehaviour:
   m_ObjectHideFlags: 0
