@@ -10,7 +10,7 @@ public class BattleHistory : MonoBehaviour
     public int LatestStateIndex => _states.Count - 1;
     public int CurrentStateIndex => _currentStateIndex;
     public int StateCount => _states.Count;
-    public static bool IsAnySequencePlaying => _playingHistories.Count > 0;
+    public bool IsUndoRedoPlaying => _isUndoRedoPlaying;
 
     [SerializeField] private AudioClip _undoSound;
     [SerializeField] private AudioClip _redoSound;
@@ -18,7 +18,7 @@ public class BattleHistory : MonoBehaviour
     [SerializeField, ReadOnly] private int _currentStateIndex = 0;
     private Battle _battle;
     private Overlay _overlay;
-    private static readonly HashSet<BattleHistory> _playingHistories = new();
+    private bool _isUndoRedoPlaying;
     private static readonly List<Coroutine> _undoRedoRoutines = new();
 
     private void Awake()
@@ -165,7 +165,7 @@ public class BattleHistory : MonoBehaviour
 
     private IEnumerator SequenceStart()
     {
-        _playingHistories.Add(this);
+        _isUndoRedoPlaying = true;
         yield return _overlay.FadeIn();
     }
 
@@ -173,7 +173,7 @@ public class BattleHistory : MonoBehaviour
     {
         yield return _overlay.FadeOut();
         yield return _battle.SendEvent(BattleEvent.UndoRedoEnd());
-        _playingHistories.Remove(this);
+        _isUndoRedoPlaying = false;
     }   
 
     private void SetCurrentTurn()

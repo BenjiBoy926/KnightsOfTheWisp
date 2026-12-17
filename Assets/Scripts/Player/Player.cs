@@ -456,9 +456,9 @@ public class Player : MonoBehaviour
         return _battle.IsInProgress && 
             !_battle.IsTurnChangeAnimationPlaying && 
             !Character.IsAnyCharacterActing && 
-            !BattleHistory.IsAnySequencePlaying && 
+            !_battle.IsUndoRedoPlaying && 
             _battle.CurrentFactionTurn == _faction &&
-            !_battle.IsDialoguePlaying;
+            !_battle.IsSequencePlaying;
     }
 
     private void SetIsInputAllowed(bool isInputAllowed)

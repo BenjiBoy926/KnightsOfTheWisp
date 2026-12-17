@@ -17,9 +17,9 @@ public class TutorialPlayer_Undo : TutorialPlayer
 
         AnimateInputPress();
         Player.BeginUndo();
-        yield return new WaitUntil(() => BattleHistory.IsAnySequencePlaying);
+        yield return new WaitUntil(() => Battle.IsUndoRedoPlaying);
         AnimateInputRelease();
-        yield return new WaitUntil(() => !BattleHistory.IsAnySequencePlaying);
+        yield return new WaitUntil(() => !Battle.IsUndoRedoPlaying);
         yield return Wait1;
     }
 }

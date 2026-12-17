@@ -31,7 +31,8 @@ public class Battle : MonoBehaviour
         get => _camera.Position;
         set => _camera.Position = value;
     }
-    public bool IsDialoguePlaying => _sequencer.IsPlaying;
+    public bool IsSequencePlaying => _isSequencePlaying;
+    public bool IsUndoRedoPlaying => _history.IsUndoRedoPlaying;
     public int CurrentStateIndex => _history.CurrentStateIndex;
     public int StateCount => _history.StateCount;
     public int LatestStateIndex => _history.LatestStateIndex;
@@ -50,6 +51,7 @@ public class Battle : MonoBehaviour
     private readonly HashSet<Squad> _allSquads = new();
     private readonly List<Character> _characterListScratch = new();
     private bool _isInProgress;
+    private bool _isSequencePlaying;
     [SerializeField] private List<Character> _allCharactersDebugList = new();
 
     private void Awake()
@@ -380,11 +382,13 @@ public class Battle : MonoBehaviour
 
     public IEnumerator SendEvent(BattleEvent e)
     {
+        _isSequencePlaying = true;
         foreach (var c in _allCharacters)
         {
             yield return c.ReceiveEvent(e);
         }
         yield return ReceiveEvent(e);
+        _isSequencePlaying = false;
     }
 
     public IEnumerator ReceiveEvent(BattleEvent e)

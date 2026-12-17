@@ -63,7 +63,7 @@ public class ComputerPlayer : MonoBehaviour
         {
             yield return null;
         }
-        while (_battle.IsDialoguePlaying)
+        while (_battle.IsSequencePlaying)
         {
             yield return null;
         }
