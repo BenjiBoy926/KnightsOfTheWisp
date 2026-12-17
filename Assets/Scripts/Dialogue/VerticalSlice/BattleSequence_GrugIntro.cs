@@ -32,16 +32,22 @@ namespace VerticalSlice
                 new(Robin, "Uh-oh"),
                 new(Hayden, "...No! It can't be. Is that...?"));
 
-            yield return Dialogue.FirstLiveCharacterSay(
-                new(Hayden, "What? What is it?"),
-                new(Gregory, "What is it?"),
-                new(Alfred, "Huh? What's the matter?"));
+            if (Robin.IsAlive)
+            {
+                yield return Hayden.Say("What? What is it?");
+            }
+            else
+            {
+                yield return Dialogue.FirstLiveCharacterSay(
+                    new(Gregory, "What is it?"),
+                    new(Alfred, "Huh? What's the matter?"));
+            }
 
             yield return Dialogue.FirstLiveCharacterSay(
                 new(Robin, "Their leader. The brute in the center. He's not a goblin. He's an orc."),
                 new(Hayden, "It's hard to see in this light but... I don't think their leader is a goblin. I think he's an orc."));
 
-            if (Hayden.IsAlive)
+            if (Robin.IsAlive)
             {
                 yield return Hayden.Say("WHAT?! How can that be?!");
             }
@@ -69,7 +75,7 @@ namespace VerticalSlice
 
             yield return Dialogue.FirstLiveCharacterSay(
                 new(Gregory, "Brace yourselves. Here they come!"),
-                new(Alfred, "Here they come, let's give them hell!"));
+                new(Alfred, "Here they come, let's give 'em hell!"));
         }
 
         private Vector2 GetAveragePlayerPosition()

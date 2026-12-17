@@ -35,10 +35,10 @@ public class Character : MonoBehaviour
         get => transform.position;
         set => transform.position = value;
     }
-    public static bool IsAnyCharacterActing => _actingCharacters.Count > 0;
     public bool IsAbleToMove => !IsDead && _stats.CurrentEnergy > 0;
     public bool IsMyTurn => _battle.CurrentFactionTurn == _faction;
     public Vector2 VerticalInteractionOffset => _verticalInteractionOffset;
+    public bool IsActing => _isActing;
 
     // Faction
     public Faction Faction => _faction;
@@ -109,7 +109,7 @@ public class Character : MonoBehaviour
     private CharacterAbilities _abilities;
     private CharacterStatuses _statuses;
     private Battle _battle;
-    private static readonly HashSet<Character> _actingCharacters = new();
+    private bool _isActing;
 
     // ── Unity Lifecycle ──────────────────────────────────────────────────
 
@@ -150,7 +150,6 @@ public class Character : MonoBehaviour
         {
             _battle.Unregister(this);
         }
-        _actingCharacters.Remove(this);
     }
 
     // ── Self ─────────────────────────────────────────────────────────────
@@ -162,14 +161,7 @@ public class Character : MonoBehaviour
 
     public void SetIsActing(bool isActing)
     {
-        if (isActing)
-        {
-            _actingCharacters.Add(this);
-        }
-        else
-        {
-            _actingCharacters.Remove(this);
-        }
+        _isActing = isActing;
     }
 
     public Coroutine Attack(Character other)

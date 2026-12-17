@@ -59,11 +59,7 @@ public class ComputerPlayer : MonoBehaviour
 
     private IEnumerator Move()
     {
-        while (_battle.IsTurnChangeAnimationPlaying)
-        {
-            yield return null;
-        }
-        while (_battle.IsSequencePlaying)
+        while (!_battle.IsInputAllowed())
         {
             yield return null;
         }

@@ -2,6 +2,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -31,11 +32,9 @@ public class Battle : MonoBehaviour
         get => _camera.Position;
         set => _camera.Position = value;
     }
-    public bool IsSequencePlaying => _isSequencePlaying;
     public bool IsUndoRedoPlaying => _history.IsUndoRedoPlaying;
     public int CurrentStateIndex => _history.CurrentStateIndex;
     public int StateCount => _history.StateCount;
-    public int LatestStateIndex => _history.LatestStateIndex;
 
     private BattleSetup _setup;
     private Battlefield _field;
@@ -158,6 +157,27 @@ public class Battle : MonoBehaviour
             }
         }
         return null;
+    }
+
+    public bool IsInputAllowed()
+    {
+        return _isInProgress &&
+            !_turn.IsAnimationPlaying &&
+            !IsAnyCharacterActing() &&
+            !_history.IsUndoRedoPlaying &&
+            !_isSequencePlaying;
+    }
+
+    public bool IsAnyCharacterActing()
+    {
+        foreach (var character in _allCharacters)
+        {
+            if (character.IsActing)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     // Player ===

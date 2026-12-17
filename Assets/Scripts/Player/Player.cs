@@ -453,12 +453,7 @@ public class Player : MonoBehaviour
 
     private bool ShouldInputBeAllowed()
     {
-        return _battle.IsInProgress && 
-            !_battle.IsTurnChangeAnimationPlaying && 
-            !Character.IsAnyCharacterActing && 
-            !_battle.IsUndoRedoPlaying && 
-            _battle.CurrentFactionTurn == _faction &&
-            !_battle.IsSequencePlaying;
+        return _battle.IsInputAllowed() && _battle.CurrentFactionTurn == _faction;
     }
 
     private void SetIsInputAllowed(bool isInputAllowed)
