@@ -14,6 +14,7 @@ public class CharacterAttackBehaviour : MonoBehaviour
     [SerializeField] private Ease _chargeEase = Ease.InBack;
     [FormerlySerializedAs("_chargeAloneOffset")]
     [SerializeField] private float _chargeDistance = .49f;
+    [SerializeField] private float _chargeVerticalOffset = .15f;
 
     private Character _character;
     private ArrowBlur _arrowBlur;
@@ -119,7 +120,17 @@ public class CharacterAttackBehaviour : MonoBehaviour
     {
         Vector2 otherDirection = other.GetDirection();
         float horizontalOffset = otherDirection.x * _chargeDistance;
-        Vector2 offset = new(horizontalOffset, 0);
+
+        Vector2Int myCell = _character.CurrentCell;
+        Vector2Int theirCell = other.CurrentCell;
+        float verticalOffset = 0;
+        if (myCell.y != theirCell.y)
+        {
+            float cellDirection = Mathf.Sign(myCell.y - theirCell.y);
+            verticalOffset = cellDirection * _chargeVerticalOffset;
+        }
+
+        Vector2 offset = new(horizontalOffset, verticalOffset);
         return other.Position + offset;
     }
 

@@ -19,6 +19,7 @@ public class CharacterHurtBehaviour : MonoBehaviour
 
     [Space]
     [SerializeField] private AudioClip _deathClip;
+    [SerializeField] private float _deathMoveToCellCenterDuration = .35f;
 
     private Character _character;
 
@@ -51,7 +52,7 @@ public class CharacterHurtBehaviour : MonoBehaviour
         if (_character.IsDead)
         {
             EazySoundManager.PlaySound(_deathClip);
-            transform.DOMove(_character.CurrentCellCenter, .35f);
+            transform.DOMove(_character.CurrentCellCenter, _deathMoveToCellCenterDuration);
             yield return _character.PlayDieAnimation();
         }
         else
