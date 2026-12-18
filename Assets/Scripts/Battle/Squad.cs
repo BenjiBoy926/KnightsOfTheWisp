@@ -46,6 +46,11 @@ public class Squad : MonoBehaviour
 
     private bool IsEnemyInRange(Character member)
     {
+        if (member.IsDead)
+        {
+            return false;
+        }
+
         member.RefreshRange();
         foreach (var cell in member.AllCellsInRange)
         {
