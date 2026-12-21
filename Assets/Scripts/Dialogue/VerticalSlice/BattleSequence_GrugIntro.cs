@@ -6,6 +6,9 @@ namespace VerticalSlice
 {
     public class BattleSequence_GrugIntro : BattleSequence
     {
+        [SerializeField] private Character _goblin1;
+        [SerializeField] private Character _goblin2;
+
         public override bool ShouldPlay(BattleEvent e)
         {
             if (e.Type != BattleEvent.EventType.TurnStart)
@@ -25,6 +28,8 @@ namespace VerticalSlice
             yield return Grug.Say("Tsk. They're a tenacious lot, I'll give them that.");
             yield return Grug.Say("No matter. They'll be no match for me.");
             yield return Grug.Say("Onward, worms! Show yourselves worthy of Ha'all!");
+            yield return _goblin1.Say("Glory to Ha'all!");
+            yield return _goblin2.Say("The Sunland Treasure is ours! For Ha'all!");
 
             yield return Battle.CameraGlide(GetAveragePlayerPosition());
 
