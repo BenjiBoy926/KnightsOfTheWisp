@@ -1709,11 +1709,11 @@ PrefabInstance:
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[10].m_Data
       value: 
-      objectReference: {fileID: 520134307, guid: 4d627694e1c87de4ba96915006713bf5, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[11].m_Data
       value: 
-      objectReference: {fileID: -917990448, guid: 4d627694e1c87de4ba96915006713bf5, type: 3}
+      objectReference: {fileID: 520134307, guid: 4d627694e1c87de4ba96915006713bf5, type: 3}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[16].m_Data
       value: 
@@ -2436,7 +2436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[10].m_RefCount
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[11].m_RefCount
@@ -2448,7 +2448,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[15].m_RefCount
-      value: 59
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[16].m_RefCount
@@ -2480,11 +2480,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[23].m_RefCount
-      value: 27
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[24].m_RefCount
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[25].m_RefCount
@@ -2492,7 +2492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[26].m_RefCount
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[27].m_RefCount
@@ -2500,7 +2500,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_TileSpriteArray.Array.data[28].m_RefCount
-      value: 27
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[175].second.m_AllTileFlags
@@ -2784,7 +2784,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[47].second.m_TileSpriteIndex
-      value: 11
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[49].second.m_TileSpriteIndex
@@ -2900,7 +2900,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[78].second.m_TileSpriteIndex
-      value: 26
+      value: 23
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[79].second.m_TileSpriteIndex
@@ -2908,7 +2908,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[80].second.m_TileSpriteIndex
-      value: 24
+      value: 23
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[81].second.m_TileSpriteIndex
@@ -3032,7 +3032,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[111].second.m_TileSpriteIndex
-      value: 23
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[112].second.m_TileSpriteIndex
@@ -3356,7 +3356,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[192].second.m_TileSpriteIndex
-      value: 10
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 910147524790934439, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_Tiles.Array.data[193].second.m_TileSpriteIndex
@@ -3841,6 +3841,10 @@ PrefabInstance:
     - target: {fileID: 6932497850253630674, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7132608680599472450, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
+      propertyPath: _nextScene
+      value: VerticalSlice
       objectReference: {fileID: 0}
     - target: {fileID: 7842760720029090142, guid: 2de9621aac76e2a428071b272f3e2f8c, type: 3}
       propertyPath: m_AnchorMax.y

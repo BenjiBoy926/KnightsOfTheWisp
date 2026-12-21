@@ -31,7 +31,7 @@ namespace VerticalSlice
             yield return _goblin2.Say("It's not that kind of treasure.");
             yield return _goblin2.Say("Besides, we're not capturing anything until we deal with these interlopers.");
             yield return _goblin1.Say("How did they get so far into our caves, anyway?");
-            yield return _goblin2.Say("Some reports say a ghost has led them here.");
+            yield return _goblin2.Say("Some reports say that a ghost led them here.");
             yield return _goblin1.Say("Idiot! Everyone knows that there's no such thing!");
 
             string line1 = "Quiet, you two!";

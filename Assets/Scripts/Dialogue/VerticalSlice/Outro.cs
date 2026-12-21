@@ -57,25 +57,34 @@ namespace VerticalSlice
             yield return Alfred.Say("But then the Wisp would just rewind time so we could change strategies, right?");
             yield return Gregory.Say("I wouldn't be too sure...");
             yield return Gregory.Say("Hayden, what do you think?");
+
             yield return new WaitForSeconds(_haydenPause);
+
             yield return Gregory.Say("Hayden?");
             yield return Hayden.Say("Huh? Oh, sorry, I wasn't listening. What were you saying?");
             yield return Gregory.Say("Are you alright? You haven't said a word since we started marching.");
             yield return Hayden.Say("Oh, yes. I'm alright.");
             yield return Hayden.Say("Hey, who do you think 'Ha'all' is?");
             yield return Gregory.Say("Ha'all?");
-            yield return Robin.Say("The name the goblins were repeating during the battle.");
-            yield return Alfred.Say("You can understand their language?!");
-            yield return Robin.Say("They're speaking OUR language you know, just through obnoxious grunts.");
-            yield return Robin.Say("Kind of like someone else I know...");
-            yield return Alfred.Say("What's that supposed to mean?!");
-            yield return Hayden.Say("Aaaaaaanyways!");
-            yield return Hayden.Say("Ha'all? I'm not familiar with the name from any ancient lore.");
+            yield return Hayden.Say("The name the goblins were repeating during the battle.");
             yield return Robin.Say("Today marks the first Orc sighting in a thousand years.");
             yield return Robin.Say("Perhaps Ha'all is some great Orc leading them out of hiding.");
-            yield return Hayden.Say("How strange...");
+            yield return Hayden.Say("It sounds like they're after the Sunland Treasure hidden beneath the castle.");
+            yield return Hayden.Say("But from what I've read, scholars can't agree on what the treasure actually is...");
+            yield return Robin.Say("That's because it's a myth.");
+            yield return Robin.Say("A mere metaphor for the power of the monarchy.");
+            yield return Hayden.Say("The goblins wouldn't fight and die for mere metaphor.");
+            yield return Robin.Say("Obviously THEY don't think it's a metaphor.");
+            yield return Robin.Say("They probably think it's something crude like infinite gold or food.");
+            yield return Hayden.Say("But why now?");
+            yield return Hayden.Say("Why are they suddenly so organized and fervent over some gold?");
+            yield return Alfred.Say("Does it matter?");
+            yield return Alfred.Say("We have to stop them, whatever the reason!");
+            yield return Hayden.Say("Yes... Yes! Of course...");
+
             yield return new WaitForSeconds(_haydenPause2);
-            yield return Hayden.Say("(Who is Ha'all? And where could the Wisp be leading us?)");
+
+            yield return Hayden.Say("(Ha'all, the Wisp, the Sunland Treasure...)");
             yield return Hayden.Say("(What could it all mean...?)");
 
             yield return FadeOut();

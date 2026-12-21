@@ -29,14 +29,14 @@ namespace VerticalSlice
                 _haydenLinePlayed = true;
                 yield return Grug.Say("Puny human. You are lucky to be crushed under the yoke of Ha'all!");
                 yield return Hayden.Say("Is this 'Ha'all' the same one that drove your kind to raze our towns and slaughter our women and children?!");
-                yield return Grug.Say("Ha'all leads us to take the land that is ours by right!");
+                yield return Grug.Say("Ha'all leads us to take the Sunland Treasure that is ours by right!");
                 yield return Hayden.Say("Not if I can help it!");
             }
             else if (!_genericLinePlayed)
             {
                 _genericLinePlayed = true;
                 yield return Grug.Say("Arrogant human.");
-                yield return Grug.Say("We'll kill you and take your lands for our own! For Ha'all!");
+                yield return Grug.Say("We'll kill you and take the Sunland Treasure for our own! For Ha'all!");
             }
         }
 

@@ -48,8 +48,8 @@ MonoBehaviour:
   _footstepWait: 1
   _footstepStagger: 0.05
   _walkSpeed: 2
-  _haydenPause: 2
-  _haydenPause2: 2
+  _haydenPause: 1
+  _haydenPause2: 1
   _toBeContinued: {fileID: 9000126750270936038}
   _toBeContinuedDelay: 2
   _toBeContinuedFadeIn: 3
