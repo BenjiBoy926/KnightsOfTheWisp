@@ -25,6 +25,7 @@ namespace VerticalSlice
 
         protected override IEnumerator GetSequence(BattleEvent e)
         {
+            yield return Battle.CameraGlide(_goblin1.transform.position);
             yield return _goblin1.Say("Hey, if we help capture Sunland Castle, do you think we'll get a share of the Treasure hidden beneath it?");
             yield return _goblin2.Say("Idiot!");
             yield return _goblin2.Say("It's not that kind of treasure.");
