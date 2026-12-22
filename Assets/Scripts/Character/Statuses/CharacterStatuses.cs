@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class CharacterStatuses
 {
+    public IReadOnlyCollection<CharacterStatus> All => _statuses.Values;
+
     private readonly Dictionary<Type, CharacterStatus> _statuses = new();
 
     public TStatus Stack<TStatus>(int value) where TStatus : CharacterStatus, new()
