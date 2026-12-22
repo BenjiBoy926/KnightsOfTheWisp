@@ -72,8 +72,8 @@ public class RangeWarningSystem : MonoBehaviour
     private static bool IsWithinPossibleRange(Character a, Character b)
     {
         int distance = CharacterRange.RectangularDistance(a.CurrentCell, b.CurrentCell);
-        int range = a.TraversalRange + b.TraversalRange;
-        return range >= (distance - 1);
+        int range = a.TraversalRange + a.InteractionRange + b.TraversalRange + b.InteractionRange;
+        return range >= distance;
     }
 
     private void AddNewWarning(Character attacker)
