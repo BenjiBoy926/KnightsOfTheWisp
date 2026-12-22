@@ -133,7 +133,7 @@ public class Character : MonoBehaviour
         _speech = GetComponent<CharacterSpeech>();
         _footfallAudio = GetComponent<CharacterFootfallAudio>();
         _abilities = GetComponentInChildren<CharacterAbilities>();
-        _statuses = GetComponentInChildren<CharacterStatuses>();
+        _statuses = new();
     }
 
     private void OnEnable()
