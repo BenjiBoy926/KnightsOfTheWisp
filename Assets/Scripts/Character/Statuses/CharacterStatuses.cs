@@ -38,6 +38,11 @@ public class CharacterStatuses
         return Mathf.RoundToInt(finalDamage);
     }
 
+    public CharacterStatuses Clone()
+    {
+        return this; // TODO: deep copy
+    }
+
     private int GetIncomingDamageOffset()
     {
         int offset = 0;

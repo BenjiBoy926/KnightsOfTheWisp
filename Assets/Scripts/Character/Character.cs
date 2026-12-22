@@ -39,6 +39,7 @@ public class Character : MonoBehaviour
     public bool IsMyTurn => _battle.CurrentFactionTurn == _faction;
     public Vector2 VerticalInteractionOffset => _verticalInteractionOffset;
     public bool IsActing => _isActing;
+    public CharacterStatuses Statuses => _statuses;
 
     // Faction
     public Faction Faction => _faction;
@@ -321,7 +322,7 @@ public class Character : MonoBehaviour
 
     public CharacterState ReadState()
     {
-        return new(_animator.GetDirection(), CurrentCell, new(_stats.CurrentHealth, _stats.CurrentEnergy));
+        return new(_animator.GetDirection(), CurrentCell, new(CurrentHealth, CurrentEnergy, _statuses));
     }
 
     // ── Faction ──────────────────────────────────────────────────────────

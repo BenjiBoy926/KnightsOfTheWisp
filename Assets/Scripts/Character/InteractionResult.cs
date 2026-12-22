@@ -25,11 +25,11 @@ public readonly struct InteractionResult
 
     private static InteractionResult CalculateHealResult(Character interactor, Character target)
     {
-        CharacterInfo selfInfo = new(interactor.CurrentHealth, interactor.CurrentEnergy - 1);
+        CharacterInfo selfInfo = new(interactor.CurrentHealth, interactor.CurrentEnergy - 1, interactor.Statuses);
 
         int otherHealth = target.BaseHealth;
         int otherEnergy = target.IsDead ? target.CurrentEnergy - 1 : target.CurrentEnergy;
-        CharacterInfo otherInfo = new(otherHealth, otherEnergy);
+        CharacterInfo otherInfo = new(otherHealth, otherEnergy, target.Statuses);
 
         return new(selfInfo, otherInfo);
     }
@@ -37,7 +37,7 @@ public readonly struct InteractionResult
     private static InteractionResult CalculateAttackResult(Character interactor, Character target)
     {
         int otherHealth = CalculateHealthAfterHit(target.CurrentHealth, interactor.CurrentPower);
-        CharacterInfo targetInfo = new(otherHealth, target.CurrentEnergy);
+        CharacterInfo targetInfo = new(otherHealth, target.CurrentEnergy, target.Statuses);
 
         int selfHealth;
         if (ShouldOtherCounter(interactor, target, otherHealth))
@@ -48,7 +48,7 @@ public readonly struct InteractionResult
         {
             selfHealth = interactor.CurrentHealth;
         }
-        CharacterInfo selfInfo = new(selfHealth, interactor.CurrentEnergy - 1);
+        CharacterInfo selfInfo = new(selfHealth, interactor.CurrentEnergy - 1, interactor.Statuses);
 
         return new(selfInfo, targetInfo);
     }
