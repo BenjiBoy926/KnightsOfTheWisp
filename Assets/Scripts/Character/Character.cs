@@ -633,9 +633,9 @@ public class Character : MonoBehaviour
 
     // -- Statuses -------------------------------------------------------------
 
-    public TStatus AddStatus<TStatus>() where TStatus : CharacterStatus
+    public TStatus StackStatus<TStatus>(int value) where TStatus : CharacterStatus, new()
     {
-        return _statuses.AddStatus<TStatus>();
+        return _statuses.Stack<TStatus>(value);
     }
 
     // ── Battle ───────────────────────────────────────────────────────────

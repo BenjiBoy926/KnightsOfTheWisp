@@ -1,8 +1,16 @@
 using System.Collections;
-using UnityEngine;
 
-public abstract class CharacterStatus : MonoBehaviour
+public abstract class CharacterStatus
 {
+    public int Value => _value;
+
+    private int _value = 0;
+
+    public virtual void Stack(int value)
+    {
+        _value += value;
+    }
+
     public virtual int GetIncomingDamageOffset()
     {
         return 0;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class CharacterAbility_Judgement : CharacterAbility
 {
-    [SerializeField] private int _strength = 1;
+    [SerializeField] private int _potency = -1;
 
     public override bool ShouldTrigger(BattleEvent e)
     {
@@ -12,12 +12,8 @@ public class CharacterAbility_Judgement : CharacterAbility
 
     public override IEnumerator Trigger(BattleEvent e)
     {
-        var strength = e.Target.AddStatus<CharacterStatus_StrengthThisTurn>();
-        var defense = e.Target.AddStatus<CharacterStatus_DefenseThisTurn>();
-
-        strength.Stack(-_strength);
-        defense.Stack(-_strength);
-
+        e.Target.StackStatus<CharacterStatus_StrengthThisTurn>(_potency);
+        e.Target.StackStatus<CharacterStatus_DefenseThisTurn>(_potency);
         yield break;
     }
 }

@@ -1,18 +1,10 @@
-using NaughtyAttributes;
 using System.Collections;
 
 public class CharacterStatus_DefenseThisTurn : CharacterStatus
 {
-    [ShowNonSerializedField] private int _defense = 0;
-
-    public void Stack(int value)
-    {
-        _defense += value;
-    }
-
     public override int GetIncomingDamageOffset()
     {
-        return -_defense;
+        return -Value;
     }
 
     public override IEnumerator ReceiveEvent(BattleEvent e)

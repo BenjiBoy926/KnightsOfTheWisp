@@ -7,13 +7,14 @@ public class CharacterStatuses : MonoBehaviour
 {
     private readonly Dictionary<Type, CharacterStatus> _statuses = new();
 
-    public TStatus AddStatus<TStatus>() where TStatus : CharacterStatus
+    public TStatus Stack<TStatus>(int value) where TStatus : CharacterStatus, new()
     {
         Type type = typeof(TStatus);
         if (!_statuses.ContainsKey(type))
         {
-            _statuses[type] = gameObject.AddComponent<TStatus>();
+            _statuses[type] = new TStatus();
         }
+        _statuses[type].Stack(value);
         return _statuses[type] as TStatus;
     }
 
