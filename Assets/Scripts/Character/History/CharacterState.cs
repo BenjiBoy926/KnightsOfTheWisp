@@ -8,6 +8,7 @@ public struct CharacterState
     public readonly Vector2Int Cell => _cell;
     public readonly int Health => _info.Health;
     public readonly int Energy => _info.Energy;
+    public readonly CharacterInfo Info => _info;
 
     [SerializeField] private Vector2 _direction;
     [SerializeField] private Vector2Int _cell;

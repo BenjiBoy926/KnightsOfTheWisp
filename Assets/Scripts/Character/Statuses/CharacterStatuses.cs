@@ -57,7 +57,12 @@ public class CharacterStatuses
 
     public CharacterStatuses Clone()
     {
-        return this; // TODO: deep copy
+        CharacterStatuses clone = new();
+        foreach (var kvp in _statuses)
+        {
+            clone._statuses.Add(kvp.Key, kvp.Value.Clone());
+        }
+        return clone;
     }
 
     private int GetIncomingDamageOffset()

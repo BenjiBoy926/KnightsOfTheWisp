@@ -342,6 +342,14 @@ public class Character : MonoBehaviour
         return new(_animator.GetDirection(), CurrentCell, new(CurrentHealth, CurrentEnergy, _statuses));
     }
 
+    public void ApplyState(CharacterInfo info)
+    {
+        SetHealth(info.Health);
+        SetEnergy(info.Energy);
+        _statuses = info.Statuses.Clone();
+        // NOTE: update status UI
+    }
+
     // ── Faction ──────────────────────────────────────────────────────────
 
     public void RegisterAsCommander()
