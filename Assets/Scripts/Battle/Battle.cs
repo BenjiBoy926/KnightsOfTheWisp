@@ -405,10 +405,21 @@ public class Battle : MonoBehaviour
         _isSequencePlaying = true;
         foreach (var c in _allCharacters)
         {
-            yield return c.ReceiveEvent(e);
+            if (c.ShouldRespondTo(e))
+            {
+                yield return c.ReceiveEvent(e);
+            }
         }
-        yield return ReceiveEvent(e);
+        if (ShouldRespondTo(e))
+        {
+            yield return ReceiveEvent(e);
+        }
         _isSequencePlaying = false;
+    }
+
+    public bool ShouldRespondTo(BattleEvent e)
+    {
+        return _sequencer.ShouldRespondTo(e);
     }
 
     public IEnumerator ReceiveEvent(BattleEvent e)

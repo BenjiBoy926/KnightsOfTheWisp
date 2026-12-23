@@ -12,6 +12,18 @@ public class BattleSequencer : MonoBehaviour
         Array.Sort(_sequences, BattleSequence.Comparison);
     }
 
+    public bool ShouldRespondTo(BattleEvent e)
+    {
+        foreach (var sequence in _sequences)
+        {
+            if (sequence.ShouldPlay(e))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public IEnumerator GetSequence(BattleEvent e)
     {
         foreach (var sequence in _sequences)

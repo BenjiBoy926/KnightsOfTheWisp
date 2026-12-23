@@ -12,6 +12,6 @@ public abstract class CharacterAbility : MonoBehaviour
         _character = GetComponentInParent<Character>();
     }
 
-    public abstract bool ShouldTrigger(BattleEvent e);
-    public abstract IEnumerator Trigger(BattleEvent e);
+    public abstract bool ShouldRespondTo(BattleEvent e);
+    public abstract IEnumerator RespondTo(BattleEvent e);
 }

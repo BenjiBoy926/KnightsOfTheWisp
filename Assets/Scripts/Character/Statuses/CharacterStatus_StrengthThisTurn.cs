@@ -7,7 +7,12 @@ public class CharacterStatus_StrengthThisTurn : CharacterStatus
         return Value;
     }
 
-    public override IEnumerator ReceiveEvent(BattleEvent e)
+    public override bool ShouldRespondTo(BattleEvent e)
+    {
+        return false;
+    }
+
+    public override IEnumerator RespondTo(BattleEvent e)
     {
         // End of my turn, remove this status
         yield break;

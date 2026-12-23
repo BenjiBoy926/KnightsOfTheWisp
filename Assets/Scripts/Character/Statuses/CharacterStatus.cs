@@ -31,5 +31,6 @@ public abstract class CharacterStatus
         return 1;
     }
 
-    public abstract IEnumerator ReceiveEvent(BattleEvent e);
+    public abstract bool ShouldRespondTo(BattleEvent e);
+    public abstract IEnumerator RespondTo(BattleEvent e);
 }

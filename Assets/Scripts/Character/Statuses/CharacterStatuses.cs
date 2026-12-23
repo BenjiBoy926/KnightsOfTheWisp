@@ -20,11 +20,26 @@ public class CharacterStatuses
         return _statuses[type] as TStatus;
     }
 
-    public IEnumerator ReceiveEvent(BattleEvent e)
+    public bool ShouldRespondTo(BattleEvent e)
     {
         foreach (var status in _statuses.Values)
         {
-            yield return status.ReceiveEvent(e);
+            if (status.ShouldRespondTo(e))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public IEnumerator RespondTo(BattleEvent e)
+    {
+        foreach (var status in _statuses.Values)
+        {
+            if (status.ShouldRespondTo(e))
+            {
+                yield return status.RespondTo(e);
+            }
         }
     }
 
