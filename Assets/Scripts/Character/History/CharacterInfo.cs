@@ -14,7 +14,7 @@ public struct CharacterInfo
             Health = character.CurrentHealth;
             BasePower = character.BasePower;
             Energy = character.CurrentEnergy;
-            Statuses = character.Statuses;
+            Statuses = character.Statuses.Clone();
         }
         else
         {

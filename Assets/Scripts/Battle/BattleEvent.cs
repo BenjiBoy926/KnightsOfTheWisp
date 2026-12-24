@@ -10,6 +10,7 @@ public class BattleEvent
         UndoRedoEnd
     }
 
+    public bool IsInteraction => Interactor;
     public bool IsAttack => Interactor && Target && Interactor.Faction != Target.Faction;
     public bool IsHeal => Interactor && Target && Interactor.Faction == Target.Faction;
     public bool IsRevive => IsHeal && Target.GetLastRecordedState().Health <= 0;

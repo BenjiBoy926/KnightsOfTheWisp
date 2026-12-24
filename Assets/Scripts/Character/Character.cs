@@ -262,20 +262,20 @@ public class Character : MonoBehaviour
 
     public void ReceiveEvent(BattleEvent e)
     {
-        CharacterInfo interactor = new(e.Interactor);
-        CharacterInfo target = new(e.Target);
+        Character interactor = e.IsInteraction ? e.Interactor : this;
+        CharacterInfo interactorInfo = new(interactor);
+        CharacterInfo targetInfo = new(e.Target);
         
-        _abilities.Activate(e, ref interactor, ref target);
+        _abilities.Activate(e, ref interactorInfo, ref targetInfo);
         _statuses.Activate(e);
 
-        // PERF NOTE: ApplyState clones the statuses but we don't actually need to do that here
-        if (e.Interactor)
+        if (interactor)
         {
-            e.Interactor.ApplyState(interactor);
+            interactor.ApplyState(interactorInfo);
         }
         if (e.Target)
         {
-            e.Target.ApplyState(target);
+            e.Target.ApplyState(targetInfo);
         }
     }
 
@@ -335,9 +335,7 @@ public class Character : MonoBehaviour
 
     public CharacterState ReadState()
     {
-        CharacterInfo info = new(this);
-        info.Statuses = info.Statuses.Clone();
-        return new(_animator.GetDirection(), CurrentCell, info);
+        return new(_animator.GetDirection(), CurrentCell, new(this));
     }
 
     public void ApplyState(CharacterInfo info)
