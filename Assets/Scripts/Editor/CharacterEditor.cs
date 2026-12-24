@@ -5,11 +5,12 @@ using UnityEngine;
 [CustomEditor(typeof(Character))]
 public class CharacterEditor : Editor
 {
+    private Character _character;
     private bool _showStatuses = true;
 
-    public override bool RequiresConstantRepaint()
+    private void OnEnable()
     {
-        return Application.isPlaying;
+        _character = target as Character;
     }
 
     public override void OnInspectorGUI()
@@ -24,8 +25,7 @@ public class CharacterEditor : Editor
             return;
         }
 
-        Character character = (Character)target;
-        CharacterStatuses statuses = character.Statuses;
+        CharacterStatuses statuses = _character.Statuses;
         int count = statuses?.All.Count ?? 0;
 
         _showStatuses = EditorGUILayout.Foldout(_showStatuses, $"Statuses ({count})", true);
