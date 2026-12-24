@@ -34,14 +34,19 @@ public abstract class CharacterStatus
         return 1;
     }
 
-    public virtual CharacterStatus Clone()
+    public CharacterStatus Clone()
     {
         Type type = GetType();
         ConstructorInfo constructor = type.GetConstructor(_noParameters);
         object instance = constructor.Invoke(null);
-        CharacterStatus status = instance as CharacterStatus;
-        status._value = _value;
-        return status;
+        CharacterStatus clone = instance as CharacterStatus;
+        CopyTo(clone);
+        return clone;
+    }
+
+    public virtual void CopyTo(CharacterStatus other)
+    {
+        other._value = _value;
     }
 
     public abstract bool ShouldRespondTo(BattleEvent e);
