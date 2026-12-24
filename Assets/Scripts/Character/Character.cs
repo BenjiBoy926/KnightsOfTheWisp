@@ -267,7 +267,7 @@ public class Character : MonoBehaviour
         CharacterInfo targetInfo = new(e.Target);
         
         _abilities.Activate(e, ref interactorInfo, ref targetInfo);
-        _statuses.Activate(e);
+        _statuses.Process(e, ref interactorInfo, ref targetInfo);
 
         if (interactor)
         {

@@ -7,8 +7,8 @@ public class CharacterStatus_DefenseThisTurn : CharacterStatus
         return -Value;
     }
 
-    public override void Activate(BattleEvent e)
+    public override void Process(BattleEvent e, ref CharacterInfo interactor, ref CharacterInfo target)
     {
-        // At the end of my turn, remove this status
+        // At the end of my turn remove this status
     }
 }

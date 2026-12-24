@@ -20,11 +20,11 @@ public class CharacterStatuses
         return _statuses[type] as TStatus;
     }
 
-    public void Activate(BattleEvent e)
+    public void Process(BattleEvent e, ref CharacterInfo interactor, ref CharacterInfo target)
     {
         foreach (var status in _statuses.Values)
         {
-            status.Activate(e);
+            status.Process(e, ref interactor, ref target);
         }
     }
 

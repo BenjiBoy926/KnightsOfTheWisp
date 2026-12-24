@@ -49,5 +49,5 @@ public abstract class CharacterStatus
         other._value = _value;
     }
 
-    public abstract void Activate(BattleEvent e);
+    public abstract void Process(BattleEvent e, ref CharacterInfo interactor, ref CharacterInfo target);
 }
