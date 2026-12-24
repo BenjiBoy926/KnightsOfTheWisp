@@ -39,17 +39,28 @@ public readonly struct InteractionResult
 
     private static InteractionResult CalculateAttackResult(Character interactor, Character target)
     {
-        CharacterInfo targetInfo = new(target)
-        {
-            Health = CalculateHealthAfterHit(target.CurrentHealth, interactor.CurrentPower)
-        };
-        CharacterInfo interactorInfo = new(interactor)
-        {
-            Health = ShouldOtherCounter(interactor, target, targetInfo.Health) ?
-                CalculateHealthAfterHit(interactor.CurrentHealth, target.CurrentPower) :
-                interactor.CurrentHealth
-        };
+        CharacterInfo interactorInfo = new(interactor);
+        CharacterInfo targetInfo = new(target);
+
+        BattleEvent e = BattleEvent.MoveStart(interactor, target);
+        // make abilities and statuses modify these infos with this event
+
+        targetInfo.Health = CalculateHealthAfterHit(target.CurrentHealth, interactor.CurrentPower);
+        e = BattleEvent.AfterInteraction(interactor, target);
+        // make abilities and statuses modify these infos with this event
+
         interactorInfo.Energy--;
+        interactorInfo.Health = ShouldOtherCounter(interactor, target, targetInfo.Health) ?
+                CalculateHealthAfterHit(interactor.CurrentHealth, target.CurrentPower) :
+                interactor.CurrentHealth;
+        e = BattleEvent.AfterInteraction(interactor, target);
+        // make abilities and statuses modify these infos with this event
+
+        e = BattleEvent.BeforeMoveEnd(interactor, target);
+        // make abilities and statuses modify these infos with this event
+
+        e = BattleEvent.AfterMoveEnd(interactor, target);
+        // make abilities and statuses modify these infos with this event
 
         return new(interactorInfo, targetInfo);
     }
