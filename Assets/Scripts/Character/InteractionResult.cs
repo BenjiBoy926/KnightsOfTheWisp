@@ -25,32 +25,33 @@ public readonly struct InteractionResult
 
     private static InteractionResult CalculateHealResult(Character interactor, Character target)
     {
-        CharacterInfo selfInfo = new(interactor.CurrentHealth, interactor.CurrentEnergy - 1, interactor.Statuses);
+        CharacterInfo interactorInfo = new(interactor);
+        interactorInfo.Energy--;
 
-        int otherHealth = target.BaseHealth;
-        int otherEnergy = target.IsDead ? target.CurrentEnergy - 1 : target.CurrentEnergy;
-        CharacterInfo otherInfo = new(otherHealth, otherEnergy, target.Statuses);
+        CharacterInfo targetInfo = new(target)
+        {
+            Health = target.BaseHealth,
+            Energy = target.IsDead ? target.CurrentEnergy - 1 : target.CurrentEnergy
+        };
 
-        return new(selfInfo, otherInfo);
+        return new(interactorInfo, targetInfo);
     }
 
     private static InteractionResult CalculateAttackResult(Character interactor, Character target)
     {
-        int otherHealth = CalculateHealthAfterHit(target.CurrentHealth, interactor.CurrentPower);
-        CharacterInfo targetInfo = new(otherHealth, target.CurrentEnergy, target.Statuses);
-
-        int selfHealth;
-        if (ShouldOtherCounter(interactor, target, otherHealth))
+        CharacterInfo targetInfo = new(target)
         {
-            selfHealth = CalculateHealthAfterHit(interactor.CurrentHealth, target.CurrentPower);
-        }
-        else
+            Health = CalculateHealthAfterHit(target.CurrentHealth, interactor.CurrentPower)
+        };
+        CharacterInfo interactorInfo = new(interactor)
         {
-            selfHealth = interactor.CurrentHealth;
-        }
-        CharacterInfo selfInfo = new(selfHealth, interactor.CurrentEnergy - 1, interactor.Statuses);
+            Health = ShouldOtherCounter(interactor, target, targetInfo.Health) ?
+                CalculateHealthAfterHit(interactor.CurrentHealth, target.CurrentPower) :
+                interactor.CurrentHealth
+        };
+        interactorInfo.Energy--;
 
-        return new(selfInfo, targetInfo);
+        return new(interactorInfo, targetInfo);
     }
 
     public static bool ShouldOtherCounter(Character interactor, Character target, int targetHealthAfterHit)
@@ -58,7 +59,7 @@ public readonly struct InteractionResult
         return interactor.IsRanged == target.IsRanged && targetHealthAfterHit > 0;
     }
 
-    private  static int CalculateHealthAfterHit(int health, int power)
+    private static int CalculateHealthAfterHit(int health, int power)
     {
         return Mathf.Max(0, health - power);
     }

@@ -1,9 +1,6 @@
-using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 using UnityEngine.Tilemaps;
 
 [RequireComponent(typeof(CharacterStats))]
@@ -325,7 +322,9 @@ public class Character : MonoBehaviour
 
     public CharacterState ReadState()
     {
-        return new(_animator.GetDirection(), CurrentCell, new(CurrentHealth, CurrentEnergy, _statuses));
+        CharacterInfo info = new(this);
+        info.Statuses = info.Statuses.Clone();
+        return new(_animator.GetDirection(), CurrentCell, info);
     }
 
     public void ApplyState(CharacterInfo info)
