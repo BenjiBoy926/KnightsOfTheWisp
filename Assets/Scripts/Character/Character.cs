@@ -252,13 +252,10 @@ public class Character : MonoBehaviour
 
     public IEnumerator SendEvent(BattleEvent e)
     {
-        if (ShouldRespondTo(e))
+        ReceiveEvent(e);
+        if (e.Target)
         {
-            yield return ReceiveEvent(e);
-        }
-        if (e.Target && e.Target.ShouldRespondTo(e))
-        {
-            yield return e.Target.ReceiveEvent(e);
+            e.Target.ReceiveEvent(e);
         }
         if (_battle.ShouldRespondTo(e))
         {
@@ -266,21 +263,10 @@ public class Character : MonoBehaviour
         }
     }
 
-    public bool ShouldRespondTo(BattleEvent e)
+    public void ReceiveEvent(BattleEvent e)
     {
-        return _abilities.ShouldRespondTo(e) || _statuses.ShouldRespondTo(e);
-    }
-
-    public IEnumerator ReceiveEvent(BattleEvent e)
-    {
-        if (_abilities.ShouldRespondTo(e))
-        {
-            yield return _abilities.RespondTo(e);
-        }
-        if (_statuses.ShouldRespondTo(e))
-        {
-            yield return _statuses.RespondTo(e);
-        }
+        _abilities.Activate(e);
+        _statuses.Activate(e);
     }
 
     public void LookAtHorizontal(Character character)

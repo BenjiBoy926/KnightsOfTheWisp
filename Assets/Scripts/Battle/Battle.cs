@@ -405,10 +405,7 @@ public class Battle : MonoBehaviour
         _isSequencePlaying = true;
         foreach (var c in _allCharacters)
         {
-            if (c.ShouldRespondTo(e))
-            {
-                yield return c.ReceiveEvent(e);
-            }
+            c.ReceiveEvent(e);
         }
         if (ShouldRespondTo(e))
         {

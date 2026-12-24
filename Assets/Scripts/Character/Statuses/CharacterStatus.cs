@@ -49,6 +49,5 @@ public abstract class CharacterStatus
         other._value = _value;
     }
 
-    public abstract bool ShouldRespondTo(BattleEvent e);
-    public abstract IEnumerator RespondTo(BattleEvent e);
+    public abstract void Activate(BattleEvent e);
 }

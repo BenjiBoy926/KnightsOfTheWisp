@@ -10,25 +10,13 @@ public class CharacterAbilities : MonoBehaviour
         _abilities = GetComponents<CharacterAbility>();
     }
 
-    public bool ShouldRespondTo(BattleEvent e)
+    public void Activate(BattleEvent e)
     {
         foreach (var ability in _abilities)
         {
-            if (ability.ShouldRespondTo(e))
+            if (ability.ShouldActivate(e))
             {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public IEnumerator RespondTo(BattleEvent e)
-    {
-        foreach (var ability in _abilities)
-        {
-            if (ability.ShouldRespondTo(e))
-            {
-                yield return ability.RespondTo(e);
+                ability.Activate(e);
             }
         }
     }
