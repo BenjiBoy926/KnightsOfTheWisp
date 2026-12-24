@@ -262,8 +262,21 @@ public class Character : MonoBehaviour
 
     public void ReceiveEvent(BattleEvent e)
     {
-        _abilities.Activate(e);
+        CharacterInfo interactor = new(e.Interactor);
+        CharacterInfo target = new(e.Target);
+        
+        _abilities.Activate(e, ref interactor, ref target);
         _statuses.Activate(e);
+
+        // PERF NOTE: ApplyState clones the statuses but we don't actually need to do that here
+        if (e.Interactor)
+        {
+            e.Interactor.ApplyState(interactor);
+        }
+        if (e.Target)
+        {
+            e.Target.ApplyState(target);
+        }
     }
 
     public void LookAtHorizontal(Character character)

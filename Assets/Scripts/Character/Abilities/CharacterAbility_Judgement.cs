@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class CharacterAbility_Judgement : CharacterAbility
@@ -10,9 +9,9 @@ public class CharacterAbility_Judgement : CharacterAbility
         return e.Type == BattleEvent.EventType.AfterInteraction && e.IsAttack && e.Interactor.IsMyTurn;
     }
 
-    public override void Activate(BattleEvent e)
+    public override void Activate(BattleEvent e, ref CharacterInfo interactor, ref CharacterInfo target)
     {
-        e.Target.StackStatus<CharacterStatus_StrengthThisTurn>(_potency);
-        e.Target.StackStatus<CharacterStatus_DefenseThisTurn>(_potency);
+        target.Statuses.Stack<CharacterStatus_StrengthThisTurn>(_potency);
+        target.Statuses.Stack<CharacterStatus_DefenseThisTurn>(_potency);
     }
 }

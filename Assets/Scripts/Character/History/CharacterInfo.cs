@@ -9,9 +9,17 @@ public struct CharacterInfo
 
     public CharacterInfo(Character character)
     {
-        Health = character.CurrentHealth;
-        BasePower = character.BasePower;
-        Energy = character.CurrentEnergy;
-        Statuses = character.Statuses;
+        if (character)
+        {
+            Health = character.CurrentHealth;
+            BasePower = character.BasePower;
+            Energy = character.CurrentEnergy;
+            Statuses = character.Statuses;
+        }
+        else
+        {
+            Health = BasePower = Energy = 0;
+            Statuses = null;
+        }
     }
 }

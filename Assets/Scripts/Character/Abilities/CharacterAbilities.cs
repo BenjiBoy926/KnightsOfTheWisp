@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class CharacterAbilities : MonoBehaviour
@@ -10,13 +9,13 @@ public class CharacterAbilities : MonoBehaviour
         _abilities = GetComponents<CharacterAbility>();
     }
 
-    public void Activate(BattleEvent e)
+    public void Activate(BattleEvent e, ref CharacterInfo interactor, ref CharacterInfo target)
     {
         foreach (var ability in _abilities)
         {
             if (ability.ShouldActivate(e))
             {
-                ability.Activate(e);
+                ability.Activate(e, ref interactor, ref target);
             }
         }
     }
