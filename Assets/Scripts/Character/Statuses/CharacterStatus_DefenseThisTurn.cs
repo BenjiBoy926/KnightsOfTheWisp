@@ -9,9 +9,9 @@ public class CharacterStatus_DefenseThisTurn : CharacterStatus
 
     public override void Process(CharacterEventContext context)
     {
-        if (context.Event.Type == BattleEvent.EventType.TurnStart && !context.InteractorState.Character.IsMyTurn)
+        if (context.DidPlayerTurnStart())
         {
-            context.InteractorState.Statuses.Remove(GetType());
+            context.Self.Statuses.Remove(GetType());
         }
     }
 }

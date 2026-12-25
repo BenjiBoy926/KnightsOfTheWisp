@@ -76,6 +76,8 @@ public class Character : MonoBehaviour
     public Vector2 CellSize => new(_battle.CellWidth, _battle.CellHeight);
     public Vector2 CurrentCellCenter => _battle.CellToWorld(CurrentCell);
     public Vector2Int CurrentCell => _battle.GetCell(this);
+    public Faction CurrentFactionTurn => _battle.CurrentFactionTurn;
+    public Faction PlayerFaction => _battle.PlayerFaction;
     public HashSet<Character> AllCharactersInBattle => _battle.AllCharacters;
 
     // ── Fields ───────────────────────────────────────────────────────────
