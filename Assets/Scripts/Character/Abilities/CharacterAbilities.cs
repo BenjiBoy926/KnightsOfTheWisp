@@ -9,13 +9,13 @@ public class CharacterAbilities : MonoBehaviour
         _abilities = GetComponents<CharacterAbility>();
     }
 
-    public void Activate(BattleEvent e, ref CharacterInfo interactor, ref CharacterInfo target)
+    public void Activate(CharacterEventContext context)
     {
         foreach (var ability in _abilities)
         {
-            if (ability.ShouldActivate(e))
+            if (ability.ShouldActivate(context.Event))
             {
-                ability.Activate(e, ref interactor, ref target);
+                ability.Activate(context);
             }
         }
     }

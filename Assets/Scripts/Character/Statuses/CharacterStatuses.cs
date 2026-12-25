@@ -21,14 +21,14 @@ public class CharacterStatuses
         return _statuses[type] as TStatus;
     }
 
-    public void Process(BattleEvent e, ref CharacterInfo interactor, ref CharacterInfo target)
+    public void Process(CharacterEventContext context)
     {
         // Status might modify the collection so need to operate on a copy for the iteration
         _statusScratch.Clear();
         _statusScratch.AddRange(_statuses.Values);
         foreach (var status in _statusScratch)
         {
-            status.Process(e, ref interactor, ref target);
+            status.Process(context);
         }
     }
 

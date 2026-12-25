@@ -267,7 +267,7 @@ public class Character : MonoBehaviour
         CharacterInfo interactorInfo = new(interactor);
         CharacterInfo targetInfo = new(e.Target);
 
-        ApplyEvent(e, ref interactorInfo, ref targetInfo);
+        ApplyEvent(new CharacterEventContext(e, interactorInfo, targetInfo));
 
         if (interactor)
         {
@@ -279,10 +279,10 @@ public class Character : MonoBehaviour
         }
     }
 
-    public void ApplyEvent(BattleEvent e, ref CharacterInfo interactorInfo, ref CharacterInfo targetInfo)
+    public void ApplyEvent(CharacterEventContext context)
     {
-        _abilities.Activate(e, ref interactorInfo, ref targetInfo);
-        _statuses.Process(e, ref interactorInfo, ref targetInfo);
+        _abilities.Activate(context);
+        _statuses.Process(context);
     }
 
     public void LookAtHorizontal(Character character)

@@ -1,6 +1,6 @@
-public struct CharacterInfo
+public class CharacterInfo
 {
-    public readonly int Power => Statuses.ModifyBasePower(BasePower);
+    public int Power => Statuses.ModifyBasePower(BasePower);
 
     public int Health;
     public readonly int BasePower;
@@ -17,12 +17,6 @@ public struct CharacterInfo
             Energy = character.CurrentEnergy;
             Abilities = character.Abilities;
             Statuses = character.Statuses.Clone();
-        }
-        else
-        {
-            Health = BasePower = Energy = 0;
-            Abilities = null;
-            Statuses = null;
         }
     }
 }

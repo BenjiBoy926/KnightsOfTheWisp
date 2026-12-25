@@ -7,7 +7,7 @@ public class CharacterStatus_StrengthThisTurn : CharacterStatus
         return Value;
     }
 
-    public override void Process(BattleEvent e, ref CharacterInfo interactor, ref CharacterInfo target)
+    public override void Process(CharacterEventContext context)
     {
         // At the end of my turn remove this status
     }
