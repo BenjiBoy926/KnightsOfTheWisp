@@ -1,3 +1,6 @@
+using System.Collections;
+using UnityEngine;
+
 public class CharacterInfo
 {
     public int Power => Statuses.ModifyBasePower(BasePower);
@@ -7,6 +10,8 @@ public class CharacterInfo
     public readonly int BasePower;
     public int Energy;
     public readonly CharacterStatuses Statuses;
+    public readonly Vector2 Direction;
+    public readonly Vector2Int Cell;
 
     public CharacterInfo(Character character)
     {
@@ -17,6 +22,13 @@ public class CharacterInfo
             BasePower = character.BasePower;
             Energy = character.CurrentEnergy;
             Statuses = character.Statuses.Clone();
+            Direction = character.GetDirection();
+            Cell = character.CurrentCell;
         }
+    }
+
+    public IEnumerator GetApplySequence()
+    {
+        return Character.GetApplyStateSequence(this);
     }
 }

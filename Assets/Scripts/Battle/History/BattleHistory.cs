@@ -27,11 +27,10 @@ public class BattleHistory : MonoBehaviour
         _overlay = GetComponentInChildren<Overlay>(true);
     }
 
-    public void RecordInitialState()
+    public void Clear()
     {
         _states.Clear();
-        RecordTurnChange(_battle.AllCharacters, _battle.PlayerFaction);
-        _currentStateIndex = 0;
+        _currentStateIndex = -1;
     }
 
     public void RecordTurnChange(HashSet<Character> characters, Faction faction)
@@ -125,8 +124,8 @@ public class BattleHistory : MonoBehaviour
         _undoRedoRoutines.Clear();
         for (int i = 0; i < previousState.RecordCount; i++)
         {
-            CharacterRecord recordToUndo = previousState.GetRecord(i);
-            CharacterRecord olderRecord = GetLastRecordedState(recordToUndo.Character);
+            CharacterInfo recordToUndo = previousState.GetRecord(i);
+            CharacterInfo olderRecord = GetLastRecordedState(recordToUndo.Character);
             Coroutine undoRoutine = CoroutineRunner.Run(this, olderRecord.GetApplySequence());
             _undoRedoRoutines.Add(undoRoutine);
         }
@@ -197,7 +196,7 @@ public class BattleHistory : MonoBehaviour
         return i >= 0 && i < _states.Count ? _states[i] : null;
     }
 
-    public CharacterRecord GetLastRecordedState(Character character)
+    public CharacterInfo GetLastRecordedState(Character character)
     {
         for (int i = _currentStateIndex; i >= 0; i--)
         {

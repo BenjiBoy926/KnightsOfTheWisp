@@ -8,15 +8,14 @@ public class BattleSetup : MonoBehaviour
     {
         _battle = battle;
         _battle.ClearFactions();
+        _battle.ClearHistory();
         RegisterAllCharacters();
         RegisterAllSquads();
     }
 
     public void Begin()
     {
-        // Clear history
         _battle.StartPlayerTurn();
-        RecordInitialState();
     }
 
     private void RegisterAllCharacters()
@@ -35,10 +34,5 @@ public class BattleSetup : MonoBehaviour
         {
             _battle.Register(squad);
         }
-    }
-
-    private void RecordInitialState()
-    {
-        _battle.RecordInitialState();
     }
 }

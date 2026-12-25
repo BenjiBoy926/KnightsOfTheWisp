@@ -339,11 +339,6 @@ public class Character : MonoBehaviour
         return IsDead && !_faction.CanBeRevived;
     }
 
-    public CharacterState ReadState()
-    {
-        return new(_animator.GetDirection(), CurrentCell, new(this));
-    }
-
     public void ApplyState(CharacterInfo info)
     {
         SetHealth(info.Health);
@@ -640,9 +635,9 @@ public class Character : MonoBehaviour
 
     // ── Undo Redo Behaviour ──────────────────────────────────────────────
 
-    public IEnumerator GetApplyStateSequence(CharacterState state)
+    public IEnumerator GetApplyStateSequence(CharacterInfo info)
     {
-        return _undoRedoBehaviour.GetApplyStateSequence(state);
+        return _undoRedoBehaviour.GetApplyStateSequence(info);
     }
 
     // -- Speech -------------------------------------------------------
@@ -703,9 +698,9 @@ public class Character : MonoBehaviour
         _battle.Record(this);
     }
 
-    public CharacterState GetLastRecordedState()
+    public CharacterInfo GetLastRecordedState()
     {
-        return _battle.GetLastRecordedState(this).State;
+        return _battle.GetLastRecordedState(this);
     }
 
     public Vector2 WorldToScreen(Vector2 worldPosition)

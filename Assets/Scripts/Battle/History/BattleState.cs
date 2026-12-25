@@ -11,7 +11,7 @@ public class BattleState
     public virtual bool IsTurnChange => false;
 
     [SerializeField] private Faction _currentTurn;
-    [SerializeField] private List<CharacterRecord> _records = new();
+    private readonly List<CharacterInfo> _records = new();
 
     public void SetCurrentTurn(Faction currentTurn)
     {
@@ -20,11 +20,11 @@ public class BattleState
 
     public void AddRecord(Character character)
     {
-        CharacterRecord record = CharacterRecord.Read(character);
+        CharacterInfo record = new(character);
         _records.Add(record);
     }
 
-    public CharacterRecord GetRecord(int i)
+    public CharacterInfo GetRecord(int i)
     {
         return _records[i];
     }
@@ -37,18 +37,18 @@ public class BattleState
         }
     }
 
-    public bool TryGetRecord(Character character, out CharacterRecord outRecord)
+    public bool TryGetRecord(Character character, out CharacterInfo outRecord)
     {
         for (int i = 0; i < _records.Count; i++)
         {
-            CharacterRecord record = _records[i];
+            CharacterInfo record = _records[i];
             if (record.Character == character)
             {
                 outRecord = record;
                 return true;
             }
         }
-        outRecord = default;
+        outRecord = null;
         return false;
     }
 }

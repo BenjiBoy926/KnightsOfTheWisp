@@ -1,4 +1,4 @@
-﻿using NaughtyAttributes.Test;
+using NaughtyAttributes.Test;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -258,9 +258,9 @@ public class Battle : MonoBehaviour
 
     // History ===
 
-    public void RecordInitialState()
+    public void ClearHistory()
     {
-        _history.RecordInitialState();
+        _history.Clear();
     }
 
     public void RecordTurnChange(HashSet<Character> characters, Faction faction)
@@ -299,7 +299,7 @@ public class Battle : MonoBehaviour
         return _history.IsRedoAvailable();
     }
 
-    public CharacterRecord GetLastRecordedState(Character character)
+    public CharacterInfo GetLastRecordedState(Character character)
     {
         return _history.GetLastRecordedState(character);
     }
@@ -406,6 +406,10 @@ public class Battle : MonoBehaviour
         foreach (var c in _allCharacters)
         {
             c.ReceiveEvent(e);
+        }
+        if (e.Type == BattleEvent.EventType.TurnStart)
+        {
+            RecordTurnChange(_allCharacters, CurrentFactionTurn);
         }
         if (ShouldRespondTo(e))
         {

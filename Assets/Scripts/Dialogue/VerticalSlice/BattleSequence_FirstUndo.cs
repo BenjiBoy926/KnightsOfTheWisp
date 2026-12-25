@@ -217,10 +217,10 @@ namespace VerticalSlice
 
         private Character GetPlayerWhoWasDead(BattleState state)
         {
-            CharacterRecord playerCharacterRecord = GetPlayerRecord(state);
-            if (playerCharacterRecord.Character && playerCharacterRecord.Character.IsAlive && playerCharacterRecord.State.Health <= 0)
+            CharacterInfo playerInfo = GetPlayerRecord(state);
+            if (playerInfo != null && playerInfo.Character && playerInfo.Character.IsAlive && playerInfo.Health <= 0)
             {
-                return playerCharacterRecord.Character;
+                return playerInfo.Character;
             }
             return null;
         }
@@ -241,24 +241,28 @@ namespace VerticalSlice
         private Character GetMovedPlayer()
         {
             BattleState undoneState = Battle.GetState(Battle.CurrentStateIndex + 1);
-            CharacterRecord record = GetPlayerRecord(undoneState);
-            bool didCellChange = record.Character.CurrentCell != record.State.Cell;
-            bool didHealthChange = record.Character.CurrentHealth != record.State.Health;
+            CharacterInfo record = GetPlayerRecord(undoneState);
+            if (record == null)
+            {
+                return null;
+            }
+            bool didCellChange = record.Character.CurrentCell != record.Cell;
+            bool didHealthChange = record.Character.CurrentHealth != record.Health;
             bool didAnythingChange = didCellChange || didHealthChange;
             return didAnythingChange ? record.Character : null;
         }
 
-        private CharacterRecord GetPlayerRecord(BattleState state)
+        private CharacterInfo GetPlayerRecord(BattleState state)
         {
             for (int i = 0; i < state.RecordCount; i++)
             {
-                CharacterRecord record = state.GetRecord(i);
+                CharacterInfo record = state.GetRecord(i);
                 if (record.Character.Faction == Battle.PlayerFaction)
                 {
                     return record;
                 }
             }
-            return default;
+            return null;
         }
 
         private int CountLiveMainCharacters()

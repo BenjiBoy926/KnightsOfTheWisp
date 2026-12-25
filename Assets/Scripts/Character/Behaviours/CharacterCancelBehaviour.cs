@@ -16,7 +16,7 @@ public class CharacterCancelBehaviour : MonoBehaviour
         _character.SetIsActing(true);
         EazySoundManager.PlaySound(_clip);
 
-        CharacterState lastState = _character.GetLastRecordedState();
+        CharacterInfo lastState = _character.GetLastRecordedState();
         Vector2Int lastCell = lastState.Cell;
         Vector2 lastDirection = lastState.Direction;
         Vector2 targetPosition = _character.CellToWorld(lastCell);
