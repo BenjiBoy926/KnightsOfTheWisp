@@ -43,26 +43,37 @@ public readonly struct InteractionResult
         CharacterInfo targetInfo = new(target);
 
         BattleEvent e = BattleEvent.MoveStart(interactor, target);
-        // make abilities and statuses modify these infos with this event
+        Simulate(e, ref interactorInfo, ref targetInfo);
 
         targetInfo.Health = CalculateHealthAfterHit(target.CurrentHealth, interactor.CurrentPower);
         e = BattleEvent.AfterInteraction(interactor, target);
-        // make abilities and statuses modify these infos with this event
+        Simulate(e, ref interactorInfo, ref targetInfo);
 
-        interactorInfo.Energy--;
-        interactorInfo.Health = ShouldOtherCounter(interactor, target, targetInfo.Health) ?
-                CalculateHealthAfterHit(interactor.CurrentHealth, target.CurrentPower) :
-                interactor.CurrentHealth;
-        e = BattleEvent.AfterInteraction(interactor, target);
-        // make abilities and statuses modify these infos with this event
+        if (ShouldOtherCounter(interactor, target, targetInfo.Health))
+        {
+            interactorInfo.Health = CalculateHealthAfterHit(interactorInfo.Health, targetInfo.Power);
+            e = BattleEvent.AfterInteraction(target, interactor);
+            Simulate(e, ref targetInfo, ref interactorInfo);
+        }
 
         e = BattleEvent.BeforeMoveEnd(interactor, target);
-        // make abilities and statuses modify these infos with this event
+        Simulate(e, ref interactorInfo, ref targetInfo);
 
         e = BattleEvent.AfterMoveEnd(interactor, target);
-        // make abilities and statuses modify these infos with this event
+        Simulate(e, ref interactorInfo, ref targetInfo);
+
+        interactorInfo.Energy--;
 
         return new(interactorInfo, targetInfo);
+    }
+
+    private static void Simulate(BattleEvent e, ref CharacterInfo interactorInfo, ref CharacterInfo targetInfo)
+    {
+        interactorInfo.Abilities.Activate(e, ref interactorInfo, ref targetInfo);
+        interactorInfo.Statuses.Process(e, ref interactorInfo, ref targetInfo);
+
+        targetInfo.Abilities.Activate(e, ref interactorInfo, ref targetInfo);
+        targetInfo.Statuses.Process(e, ref interactorInfo, ref targetInfo);
     }
 
     public static bool ShouldOtherCounter(Character interactor, Character target, int targetHealthAfterHit)

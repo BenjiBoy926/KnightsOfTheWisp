@@ -36,6 +36,7 @@ public class Character : MonoBehaviour
     public bool IsMyTurn => _battle.CurrentFactionTurn == _faction;
     public Vector2 VerticalInteractionOffset => _verticalInteractionOffset;
     public bool IsActing => _isActing;
+    public CharacterAbilities Abilities => _abilities;
     public CharacterStatuses Statuses => _statuses;
 
     // Faction
@@ -265,9 +266,8 @@ public class Character : MonoBehaviour
         Character interactor = e.IsInteraction ? e.Interactor : this;
         CharacterInfo interactorInfo = new(interactor);
         CharacterInfo targetInfo = new(e.Target);
-        
-        _abilities.Activate(e, ref interactorInfo, ref targetInfo);
-        _statuses.Process(e, ref interactorInfo, ref targetInfo);
+
+        ApplyEvent(e, ref interactorInfo, ref targetInfo);
 
         if (interactor)
         {
@@ -277,6 +277,12 @@ public class Character : MonoBehaviour
         {
             e.Target.ApplyState(targetInfo);
         }
+    }
+
+    public void ApplyEvent(BattleEvent e, ref CharacterInfo interactorInfo, ref CharacterInfo targetInfo)
+    {
+        _abilities.Activate(e, ref interactorInfo, ref targetInfo);
+        _statuses.Process(e, ref interactorInfo, ref targetInfo);
     }
 
     public void LookAtHorizontal(Character character)

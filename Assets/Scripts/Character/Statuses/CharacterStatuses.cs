@@ -8,6 +8,7 @@ public class CharacterStatuses
     public IReadOnlyCollection<CharacterStatus> All => _statuses.Values;
 
     private readonly Dictionary<Type, CharacterStatus> _statuses = new();
+    private readonly List<CharacterStatus> _statusScratch = new();
 
     public TStatus Stack<TStatus>(int value) where TStatus : CharacterStatus, new()
     {
@@ -22,7 +23,10 @@ public class CharacterStatuses
 
     public void Process(BattleEvent e, ref CharacterInfo interactor, ref CharacterInfo target)
     {
-        foreach (var status in _statuses.Values)
+        // Status might modify the collection so need to operate on a copy for the iteration
+        _statusScratch.Clear();
+        _statusScratch.AddRange(_statuses.Values);
+        foreach (var status in _statusScratch)
         {
             status.Process(e, ref interactor, ref target);
         }
