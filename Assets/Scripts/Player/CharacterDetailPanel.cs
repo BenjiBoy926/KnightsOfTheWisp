@@ -58,20 +58,28 @@ public class CharacterDetailPanel : MonoBehaviour
     public void Preview(CharacterInfo info)
     {
         ShowHealth(info.Health);
+        ShowPower(info.Power);
         ShowEnergy(info.Energy);
 
         if (info.Health != _target.CurrentHealth)
         {
-            _healthLabel.DOKill();
-            _healthLabel.color = _healthLabel.color.SetAlpha(1);
-            _healthLabel.DOFade(0, _previewFadeDuration).SetLoops(-1, LoopType.Yoyo);
+            PlayLabelPreviewFlash(_healthLabel);
+        }
+        if (info.Power != _target.CurrentPower)
+        {
+            PlayLabelPreviewFlash(_powerLabel);
         }
         if (info.Energy != _target.CurrentEnergy)
         {
-            _energyLabel.DOKill();
-            _energyLabel.color = _energyLabel.color.SetAlpha(1);
-            _energyLabel.DOFade(0, _previewFadeDuration).SetLoops(-1, LoopType.Yoyo);
+            PlayLabelPreviewFlash(_energyLabel);
         }
+    }
+
+    private void PlayLabelPreviewFlash(TMP_Text label)
+    {
+        label.DOKill();
+        label.color = label.color.SetAlpha(1);
+        label.DOFade(0, _previewFadeDuration).SetLoops(-1, LoopType.Yoyo);
     }
 
     public void ClearPreview()
@@ -88,6 +96,7 @@ public class CharacterDetailPanel : MonoBehaviour
     private void Refresh()
     {
         _healthLabel.DOKill();
+        _powerLabel.DOKill();
         _energyLabel.DOKill();
         _allElements.SetActive(_target);
 
@@ -97,17 +106,20 @@ public class CharacterDetailPanel : MonoBehaviour
             _iconImage.sprite = _target.Icon;
 
             ShowHealth(_target.CurrentHealth);
-
-            _powerImage.sprite = _target.GetPowerIcon();
-            _powerLabel.text = _target.CurrentPower.ToString();
-            _powerLabel.color = _target.GetPowerColor(_target.CurrentPower);
-
+            ShowPower(_target.CurrentPower);
             ShowEnergy(_target.CurrentEnergy);
         }
         else
         {
             _nameLabel.text = string.Empty;
         }
+    }
+
+    private void ShowPower(int power)
+    {
+        _powerImage.sprite = _target.GetPowerIcon();
+        _powerLabel.text = power.ToString();
+        _powerLabel.color = _target.GetPowerColor(power);
     }
 
     private void ShowHealth(int health)
