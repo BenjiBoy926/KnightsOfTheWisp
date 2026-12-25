@@ -26,12 +26,12 @@ public class CharacterEnergyUI : MonoBehaviour
         }
     }
 
-    public void Preview(CharacterInfo info)
+    public void Preview(CharacterState state)
     {
         for (int i = 0; i < _energyNotches.Length; i++)
         {
             CharacterEnergyNotch notch = _energyNotches[i];
-            CharacterEnergyNotch.State targetState = GetTargetState(info.Energy, i);
+            CharacterEnergyNotch.State targetState = GetTargetState(state.Energy, i);
             notch.Preview(targetState);
         }
     }

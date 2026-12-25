@@ -40,10 +40,10 @@ public class CharacterUI : MonoBehaviour
         transform.DOScaleX(0, _showHideTweenDuration);
     }
 
-    public void Preview(CharacterInfo info)
+    public void Preview(CharacterState state)
     {
-        _healthUI.Preview(info);
-        _energyUI.Preview(info);
+        _healthUI.Preview(state);
+        _energyUI.Preview(state);
         _sortingGroup.sortingLayerID = _previewSortingLayer;
     }
 

@@ -2,10 +2,10 @@ using UnityEngine;
 
 public readonly struct InteractionResult
 {
-    public readonly CharacterInfo Interactor;
-    public readonly CharacterInfo Target;
+    public readonly CharacterState Interactor;
+    public readonly CharacterState Target;
 
-    public InteractionResult(CharacterInfo interactor, CharacterInfo target)
+    public InteractionResult(CharacterState interactor, CharacterState target)
     {
         Interactor = interactor;
         Target = target;
@@ -25,66 +25,66 @@ public readonly struct InteractionResult
 
     private static InteractionResult CalculateHealResult(Character interactor, Character target)
     {
-        CharacterInfo interactorInfo = new(interactor);
-        CharacterInfo targetInfo = new(target);
+        CharacterState interactorState = new(interactor);
+        CharacterState targetState = new(target);
 
         BattleEvent e = BattleEvent.MoveStart(interactor, target);
-        Simulate(new(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorState, targetState));
 
-        targetInfo.Health = target.BaseHealth;
-        targetInfo.Energy = target.IsDead ? targetInfo.Energy - 1 : targetInfo.Energy;
+        targetState.Health = target.BaseHealth;
+        targetState.Energy = target.IsDead ? targetState.Energy - 1 : targetState.Energy;
 
         e = BattleEvent.AfterInteraction(interactor, target);
-        Simulate(new(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorState, targetState));
 
         e = BattleEvent.BeforeMoveEnd(interactor, target);
-        Simulate(new(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorState, targetState));
 
         e = BattleEvent.AfterMoveEnd(interactor, target);
-        Simulate(new(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorState, targetState));
 
-        interactorInfo.Energy--;
+        interactorState.Energy--;
 
-        return new(interactorInfo, targetInfo);
+        return new(interactorState, targetState);
     }
 
     private static InteractionResult CalculateAttackResult(Character interactor, Character target)
     {
-        CharacterInfo interactorInfo = new(interactor);
-        CharacterInfo targetInfo = new(target);
+        CharacterState interactorState = new(interactor);
+        CharacterState targetState = new(target);
 
         BattleEvent e = BattleEvent.MoveStart(interactor, target);
-        Simulate(new(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorState, targetState));
 
-        targetInfo.Health = CalculateHealthAfterHit(interactorInfo, targetInfo);
+        targetState.Health = CalculateHealthAfterHit(interactorState, targetState);
         e = BattleEvent.AfterInteraction(interactor, target);
-        Simulate(new(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorState, targetState));
 
-        if (ShouldOtherCounter(interactor, target, targetInfo.Health))
+        if (ShouldOtherCounter(interactor, target, targetState.Health))
         {
-            interactorInfo.Health = CalculateHealthAfterHit(targetInfo, interactorInfo);
+            interactorState.Health = CalculateHealthAfterHit(targetState, interactorState);
             e = BattleEvent.AfterInteraction(target, interactor);
-            Simulate(new(e, targetInfo, interactorInfo));
+            Simulate(new(e, targetState, interactorState));
         }
 
         e = BattleEvent.BeforeMoveEnd(interactor, target);
-        Simulate(new(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorState, targetState));
 
         e = BattleEvent.AfterMoveEnd(interactor, target);
-        Simulate(new(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorState, targetState));
 
-        interactorInfo.Energy--;
+        interactorState.Energy--;
 
-        return new(interactorInfo, targetInfo);
+        return new(interactorState, targetState);
     }
 
     private static void Simulate(CharacterEventContext context)
     {
-        context.InteractorInfo.Character.Abilities.Activate(context);
-        context.InteractorInfo.Statuses.Process(context);
+        context.InteractorState.Character.Abilities.Activate(context);
+        context.InteractorState.Statuses.Process(context);
 
-        context.TargetInfo.Character.Abilities.Activate(context);
-        context.TargetInfo.Statuses.Process(context);
+        context.TargetState.Character.Abilities.Activate(context);
+        context.TargetState.Statuses.Process(context);
     }
 
     public static bool ShouldOtherCounter(Character interactor, Character target, int targetHealthAfterHit)
@@ -92,7 +92,7 @@ public readonly struct InteractionResult
         return interactor.IsRanged == target.IsRanged && targetHealthAfterHit > 0;
     }
 
-    public static int CalculateHealthAfterHit(CharacterInfo attacker, CharacterInfo target)
+    public static int CalculateHealthAfterHit(CharacterState attacker, CharacterState target)
     {
         int damage = target.Statuses.ModifyIncomingDamage(attacker.Power);
         int health = target.Health - damage;

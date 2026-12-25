@@ -6,49 +6,49 @@ using UnityEngine;
 [Serializable]
 public class BattleState
 {
-    public int RecordCount => _records.Count;
+    public int CharacterStateCount => _characterStates.Count;
     public Faction CurrentTurn => _currentTurn;
     public virtual bool IsTurnChange => false;
 
     [SerializeField] private Faction _currentTurn;
-    private readonly List<CharacterInfo> _records = new();
+    private readonly List<CharacterState> _characterStates = new();
 
     public void SetCurrentTurn(Faction currentTurn)
     {
         _currentTurn = currentTurn;
     }
 
-    public void AddRecord(Character character)
+    public void AddCharacterState(Character character)
     {
-        CharacterInfo record = new(character);
-        _records.Add(record);
+        CharacterState state = new(character);
+        _characterStates.Add(state);
     }
 
-    public CharacterInfo GetRecord(int i)
+    public CharacterState GetCharacterState(int i)
     {
-        return _records[i];
+        return _characterStates[i];
     }
 
     public IEnumerable<IEnumerator> GetAllApplySequences()
     {
-        foreach (var record in _records)
+        foreach (var state in _characterStates)
         {
-            yield return record.GetApplySequence();
+            yield return state.GetApplySequence();
         }
     }
 
-    public bool TryGetRecord(Character character, out CharacterInfo outRecord)
+    public bool TryGetCharacterState(Character character, out CharacterState outState)
     {
-        for (int i = 0; i < _records.Count; i++)
+        for (int i = 0; i < _characterStates.Count; i++)
         {
-            CharacterInfo record = _records[i];
-            if (record.Character == character)
+            CharacterState state = _characterStates[i];
+            if (state.Character == character)
             {
-                outRecord = record;
+                outState = state;
                 return true;
             }
         }
-        outRecord = null;
+        outState = null;
         return false;
     }
 }

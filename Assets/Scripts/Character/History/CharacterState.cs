@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class CharacterInfo
+public class CharacterState
 {
     public int Power => Statuses.ModifyBasePower(BasePower);
 
@@ -13,7 +13,7 @@ public class CharacterInfo
     public readonly Vector2 Direction;
     public readonly Vector2Int Cell;
 
-    public CharacterInfo(Character character)
+    public CharacterState(Character character)
     {
         Character = character;
         if (character)

@@ -23,12 +23,12 @@ public class CharacterHealthUI : MonoBehaviour
         _heartIcon = GetComponentInChildren<CharacterHeartIcon>();
     }
 
-    public void Preview(CharacterInfo info)
+    public void Preview(CharacterState state)
     {
-        int higher = Mathf.Max(info.Health, _character.CurrentHealth);
-        int lower = Mathf.Min(info.Health, _character.CurrentHealth);
+        int higher = Mathf.Max(state.Health, _character.CurrentHealth);
+        int lower = Mathf.Min(state.Health, _character.CurrentHealth);
         
-        ShowHealth(info.Health);
+        ShowHealth(state.Health);
         _healthBar.ShowHealth(lower);
 
         _healthBarPreview.Show();

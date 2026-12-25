@@ -264,18 +264,18 @@ public class Character : MonoBehaviour
     public void ReceiveEvent(BattleEvent e)
     {
         Character interactor = e.IsInteraction ? e.Interactor : this;
-        CharacterInfo interactorInfo = new(interactor);
-        CharacterInfo targetInfo = new(e.Target);
+        CharacterState interactorState = new(interactor);
+        CharacterState targetState = new(e.Target);
 
-        ApplyEvent(new(e, interactorInfo, targetInfo));
+        ApplyEvent(new(e, interactorState, targetState));
 
         if (interactor)
         {
-            interactor.ApplyState(interactorInfo);
+            interactor.ApplyState(interactorState);
         }
         if (e.Target)
         {
-            e.Target.ApplyState(targetInfo);
+            e.Target.ApplyState(targetState);
         }
     }
 
@@ -339,11 +339,11 @@ public class Character : MonoBehaviour
         return IsDead && !_faction.CanBeRevived;
     }
 
-    public void ApplyState(CharacterInfo info)
+    public void ApplyState(CharacterState state)
     {
-        SetHealth(info.Health);
-        SetEnergy(info.Energy);
-        _statuses = info.Statuses.Clone();
+        SetHealth(state.Health);
+        SetEnergy(state.Energy);
+        _statuses = state.Statuses.Clone();
         // NOTE: update status UI
     }
 
@@ -469,9 +469,9 @@ public class Character : MonoBehaviour
         _ui.Hide();
     }
 
-    public void Preview(CharacterInfo info)
+    public void Preview(CharacterState state)
     {
-        _ui.Preview(info);
+        _ui.Preview(state);
     }
 
     public void ClearPreview()
@@ -635,9 +635,9 @@ public class Character : MonoBehaviour
 
     // ── Undo Redo Behaviour ──────────────────────────────────────────────
 
-    public IEnumerator GetApplyStateSequence(CharacterInfo info)
+    public IEnumerator GetApplyStateSequence(CharacterState state)
     {
-        return _undoRedoBehaviour.GetApplyStateSequence(info);
+        return _undoRedoBehaviour.GetApplyStateSequence(state);
     }
 
     // -- Speech -------------------------------------------------------
@@ -698,7 +698,7 @@ public class Character : MonoBehaviour
         _battle.Record(this);
     }
 
-    public CharacterInfo GetLastRecordedState()
+    public CharacterState GetLastRecordedState()
     {
         return _battle.GetLastRecordedState(this);
     }

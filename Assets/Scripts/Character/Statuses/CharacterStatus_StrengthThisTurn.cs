@@ -8,9 +8,9 @@ public class CharacterStatus_StrengthThisTurn : CharacterStatus
     public override void Process(CharacterEventContext context)
     {
         // Wait, we may need to change when the character states are recorded until after the event to get all these changes in
-        if (context.Event.Type == BattleEvent.EventType.TurnStart && !context.InteractorInfo.Character.IsMyTurn)
+        if (context.Event.Type == BattleEvent.EventType.TurnStart && !context.InteractorState.Character.IsMyTurn)
         {
-            context.InteractorInfo.Statuses.Remove(GetType());
+            context.InteractorState.Statuses.Remove(GetType());
         }
     }
 }

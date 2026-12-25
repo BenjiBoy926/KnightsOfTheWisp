@@ -299,7 +299,7 @@ public class Battle : MonoBehaviour
         return _history.IsRedoAvailable();
     }
 
-    public CharacterInfo GetLastRecordedState(Character character)
+    public CharacterState GetLastRecordedState(Character character)
     {
         return _history.GetLastRecordedState(character);
     }

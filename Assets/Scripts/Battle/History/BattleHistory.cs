@@ -41,7 +41,7 @@ public class BattleHistory : MonoBehaviour
         {
             if (character.IsInBattle)
             {
-                state.AddRecord(character);
+                state.AddCharacterState(character);
             }
         }
         InsertState(state);
@@ -51,8 +51,8 @@ public class BattleHistory : MonoBehaviour
     {
         BattleState state = new();
         state.SetCurrentTurn(_battle.CurrentFactionTurn);
-        state.AddRecord(a);
-        state.AddRecord(b);
+        state.AddCharacterState(a);
+        state.AddCharacterState(b);
         InsertState(state);
     }
 
@@ -60,7 +60,7 @@ public class BattleHistory : MonoBehaviour
     {
         BattleState state = new();
         state.SetCurrentTurn(_battle.CurrentFactionTurn);
-        state.AddRecord(character);
+        state.AddCharacterState(character);
         InsertState(state);
     }
 
@@ -122,11 +122,11 @@ public class BattleHistory : MonoBehaviour
         BattleState previousState = _states[previousStateIndex];
         
         _undoRedoRoutines.Clear();
-        for (int i = 0; i < previousState.RecordCount; i++)
+        for (int i = 0; i < previousState.CharacterStateCount; i++)
         {
-            CharacterInfo recordToUndo = previousState.GetRecord(i);
-            CharacterInfo olderRecord = GetLastRecordedState(recordToUndo.Character);
-            Coroutine undoRoutine = CoroutineRunner.Run(this, olderRecord.GetApplySequence());
+            CharacterState stateToUndo = previousState.GetCharacterState(i);
+            CharacterState olderState = GetLastRecordedState(stateToUndo.Character);
+            Coroutine undoRoutine = CoroutineRunner.Run(this, olderState.GetApplySequence());
             _undoRedoRoutines.Add(undoRoutine);
         }
         foreach (var routine in _undoRedoRoutines)
@@ -196,18 +196,18 @@ public class BattleHistory : MonoBehaviour
         return i >= 0 && i < _states.Count ? _states[i] : null;
     }
 
-    public CharacterInfo GetLastRecordedState(Character character)
+    public CharacterState GetLastRecordedState(Character character)
     {
         for (int i = _currentStateIndex; i >= 0; i--)
         {
             BattleState state = _states[i];
-            if (state.TryGetRecord(character, out var record))
+            if (state.TryGetCharacterState(character, out var characterState))
             {
-                return record;
+                return characterState;
             }
         }
-        throw new System.Exception($"Expected to find a record for {character} at or before index {_currentStateIndex}, " +
-            $"but no such record could be found. Are you sure that the initial state of the character was recorded " +
+        throw new System.Exception($"Expected to find a state for {character} at or before index {_currentStateIndex}, " +
+            $"but no such state could be found. Are you sure that the initial state of the character was recorded " +
             $"when they first entered the battle?");
     }
 }

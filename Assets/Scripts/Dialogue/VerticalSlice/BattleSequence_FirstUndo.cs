@@ -217,10 +217,10 @@ namespace VerticalSlice
 
         private Character GetPlayerWhoWasDead(BattleState state)
         {
-            CharacterInfo playerInfo = GetPlayerRecord(state);
-            if (playerInfo != null && playerInfo.Character && playerInfo.Character.IsAlive && playerInfo.Health <= 0)
+            CharacterState playerState = GetPlayerState(state);
+            if (playerState != null && playerState.Character && playerState.Character.IsAlive && playerState.Health <= 0)
             {
-                return playerInfo.Character;
+                return playerState.Character;
             }
             return null;
         }
@@ -241,25 +241,25 @@ namespace VerticalSlice
         private Character GetMovedPlayer()
         {
             BattleState undoneState = Battle.GetState(Battle.CurrentStateIndex + 1);
-            CharacterInfo record = GetPlayerRecord(undoneState);
-            if (record == null)
+            CharacterState playerState = GetPlayerState(undoneState);
+            if (playerState == null)
             {
                 return null;
             }
-            bool didCellChange = record.Character.CurrentCell != record.Cell;
-            bool didHealthChange = record.Character.CurrentHealth != record.Health;
+            bool didCellChange = playerState.Character.CurrentCell != playerState.Cell;
+            bool didHealthChange = playerState.Character.CurrentHealth != playerState.Health;
             bool didAnythingChange = didCellChange || didHealthChange;
-            return didAnythingChange ? record.Character : null;
+            return didAnythingChange ? playerState.Character : null;
         }
 
-        private CharacterInfo GetPlayerRecord(BattleState state)
+        private CharacterState GetPlayerState(BattleState state)
         {
-            for (int i = 0; i < state.RecordCount; i++)
+            for (int i = 0; i < state.CharacterStateCount; i++)
             {
-                CharacterInfo record = state.GetRecord(i);
-                if (record.Character.Faction == Battle.PlayerFaction)
+                CharacterState characterState = state.GetCharacterState(i);
+                if (characterState.Character.Faction == Battle.PlayerFaction)
                 {
-                    return record;
+                    return characterState;
                 }
             }
             return null;

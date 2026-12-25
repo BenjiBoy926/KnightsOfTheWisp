@@ -14,7 +14,7 @@ public class CharacterUndoRedoBehaviour : MonoBehaviour
         _character = GetComponent<Character>();
     }
 
-    public IEnumerator GetApplyStateSequence(CharacterInfo state)
+    public IEnumerator GetApplyStateSequence(CharacterState state)
     {
         bool wasDead = _character.IsDead;
         bool isDead = state.Health <= 0;
@@ -58,7 +58,7 @@ public class CharacterUndoRedoBehaviour : MonoBehaviour
         yield return transform.DOPunchPosition(Vector3.up * .49f, _stepDuration, 0, 0).WaitForCompletion();
     }
 
-    private IEnumerator ShowCellChange(CharacterInfo state)
+    private IEnumerator ShowCellChange(CharacterState state)
     {
         Vector2 position = _character.CellToWorld(state.Cell);
         yield return transform.DOMove(position, _stepDuration).WaitForCompletion();

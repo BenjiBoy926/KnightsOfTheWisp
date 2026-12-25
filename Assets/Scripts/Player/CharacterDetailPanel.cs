@@ -55,21 +55,21 @@ public class CharacterDetailPanel : MonoBehaviour
         SetTarget(character);
     }
 
-    public void Preview(CharacterInfo info)
+    public void Preview(CharacterState state)
     {
-        ShowHealth(info.Health);
-        ShowPower(info.Power);
-        ShowEnergy(info.Energy);
+        ShowHealth(state.Health);
+        ShowPower(state.Power);
+        ShowEnergy(state.Energy);
 
-        if (info.Health != _target.CurrentHealth)
+        if (state.Health != _target.CurrentHealth)
         {
             PlayLabelPreviewFlash(_healthLabel);
         }
-        if (info.Power != _target.CurrentPower)
+        if (state.Power != _target.CurrentPower)
         {
             PlayLabelPreviewFlash(_powerLabel);
         }
-        if (info.Energy != _target.CurrentEnergy)
+        if (state.Energy != _target.CurrentEnergy)
         {
             PlayLabelPreviewFlash(_energyLabel);
         }

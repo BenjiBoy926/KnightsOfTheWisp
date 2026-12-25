@@ -1,13 +1,13 @@
 public class CharacterEventContext
 {
     public readonly BattleEvent Event;
-    public readonly CharacterInfo InteractorInfo;
-    public readonly CharacterInfo TargetInfo;
+    public readonly CharacterState InteractorState;
+    public readonly CharacterState TargetState;
 
-    public CharacterEventContext(BattleEvent @event, CharacterInfo interactorInfo, CharacterInfo targetInfo)
+    public CharacterEventContext(BattleEvent @event, CharacterState interactorState, CharacterState targetState)
     {
         Event = @event;
-        InteractorInfo = interactorInfo;
-        TargetInfo = targetInfo;
+        InteractorState = interactorState;
+        TargetState = targetState;
     }
 }
