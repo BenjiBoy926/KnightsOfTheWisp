@@ -29,17 +29,22 @@ public class BattleTurnChangeAnimation : MonoBehaviour
 
     private IEnumerator GetPlaySequence(Faction faction)
     {
-        if (!enabled)
-            yield break;
-
-        _isPlaying = true;
-        yield return _overlay.FadeIn();
-        yield return _banner.AnimateIn(faction);
-        yield return _label.Animate(faction);
-        yield return _banner.AnimateOut();
-        yield return _overlay.FadeOut();
-        _isPlaying = false;
+        if (ShouldPlay())
+        {
+            _isPlaying = true;
+            yield return _overlay.FadeIn();
+            yield return _banner.AnimateIn(faction);
+            yield return _label.Animate(faction);
+            yield return _banner.AnimateOut();
+            yield return _overlay.FadeOut();
+            _isPlaying = false;
+        }
 
         yield return _battle.SendEvent(BattleEvent.TurnStart());
+    }
+
+    private bool ShouldPlay()
+    {
+        return enabled || !Application.isEditor;
     }
 }
