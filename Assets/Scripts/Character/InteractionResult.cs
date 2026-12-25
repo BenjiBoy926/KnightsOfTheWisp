@@ -80,11 +80,11 @@ public readonly struct InteractionResult
 
     private static void Simulate(CharacterEventContext context)
     {
-        context.Interactor.Abilities.Activate(context);
-        context.Interactor.Statuses.Process(context);
+        context.InteractorInfo.Character.Abilities.Activate(context);
+        context.InteractorInfo.Statuses.Process(context);
 
-        context.Target.Abilities.Activate(context);
-        context.Target.Statuses.Process(context);
+        context.TargetInfo.Character.Abilities.Activate(context);
+        context.TargetInfo.Statuses.Process(context);
     }
 
     public static bool ShouldOtherCounter(Character interactor, Character target, int targetHealthAfterHit)

@@ -30,12 +30,14 @@ public class Player : MonoBehaviour
     public Vector2 CursorPosition => _cursor.Position;
     public HashSet<Vector2Int> InteractionStayableCells => _interactionStayableCells;
     public Vector2 CellSize => _battle.CellSize;
+    public bool ControlsEnemies => _controlsEnemies && Application.isEditor;
 
     [SerializeField] private Faction _faction;
     [SerializeField] private AudioSource _cellHoverAudio;
     [SerializeField] private AudioClip _moveStartClip;
     [SerializeField] private CharacterDetailPanel _detailPanel;
     [SerializeField] private CharacterDetailPanel _previewDetailPanel;
+    [SerializeField] private bool _controlsEnemies = false;
 
     private Battle _battle;
     private PlayerCursor _cursor;
@@ -443,7 +445,7 @@ public class Player : MonoBehaviour
 
     private bool CanMoveCharacter(Character character)
     {
-        return character && character.IsAbleToMove && character.Faction == _faction;
+        return character && character.IsAbleToMove && (character.Faction == _faction || ControlsEnemies);
     }
 
     private void RefreshIsInputAllowed()
@@ -453,7 +455,7 @@ public class Player : MonoBehaviour
 
     private bool ShouldInputBeAllowed()
     {
-        return _battle.IsInputAllowed() && _battle.CurrentFactionTurn == _faction;
+        return _battle.IsInputAllowed() && (_battle.CurrentFactionTurn == _faction || ControlsEnemies);
     }
 
     private void SetIsInputAllowed(bool isInputAllowed)

@@ -1,5 +1,3 @@
-using System.Collections;
-
 public class CharacterStatus_StrengthThisTurn : CharacterStatus
 {
     public override int GetOutgoingDamageOffset()
@@ -9,6 +7,10 @@ public class CharacterStatus_StrengthThisTurn : CharacterStatus
 
     public override void Process(CharacterEventContext context)
     {
-        // At the end of my turn remove this status
+        // Wait, we may need to change when the character states are recorded until after the event to get all these changes in
+        if (context.Event.Type == BattleEvent.EventType.TurnStart && !context.InteractorInfo.Character.IsMyTurn)
+        {
+            context.InteractorInfo.Statuses.Remove(GetType());
+        }
     }
 }

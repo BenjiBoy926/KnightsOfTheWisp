@@ -45,7 +45,7 @@ public class ComputerPlayer : MonoBehaviour
 
     private void OnNextTurnStarted(Faction faction)
     {
-        if (faction != _player.Faction)
+        if (faction != _player.Faction && !_player.ControlsEnemies)
         {
             _faction = faction;
             CoroutineRunner.Run(this, Move());

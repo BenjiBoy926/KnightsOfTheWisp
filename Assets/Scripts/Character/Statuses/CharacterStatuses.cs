@@ -21,6 +21,17 @@ public class CharacterStatuses
         return _statuses[type] as TStatus;
     }
 
+    public void Remove<TStatus>() where TStatus : CharacterStatus
+    {
+        Type type = typeof(TStatus);
+        _statuses.Remove(type);
+    }
+
+    public void Remove(Type type)
+    {
+        _statuses.Remove(type);
+    }
+
     public void Process(CharacterEventContext context)
     {
         // Status might modify the collection so need to operate on a copy for the iteration

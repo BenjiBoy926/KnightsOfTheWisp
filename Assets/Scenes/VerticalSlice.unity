@@ -1453,6 +1453,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7245667630192242835, guid: deca4231a5d19d842a3436082adfad52, type: 3}
+      propertyPath: _controlsEnemies
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7649388802242260027, guid: deca4231a5d19d842a3436082adfad52, type: 3}
       propertyPath: m_Name
       value: Player
