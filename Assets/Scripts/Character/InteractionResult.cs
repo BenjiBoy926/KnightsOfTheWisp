@@ -56,13 +56,13 @@ public readonly struct InteractionResult
         BattleEvent e = BattleEvent.MoveStart(interactor, target);
         Simulate(new(e, interactorInfo, targetInfo));
 
-        targetInfo.Health = CalculateHealthAfterHit(target.CurrentHealth, interactor.CurrentPower);
+        targetInfo.Health = CalculateHealthAfterHit(interactorInfo, targetInfo);
         e = BattleEvent.AfterInteraction(interactor, target);
         Simulate(new(e, interactorInfo, targetInfo));
 
         if (ShouldOtherCounter(interactor, target, targetInfo.Health))
         {
-            interactorInfo.Health = CalculateHealthAfterHit(interactorInfo.Health, targetInfo.Power);
+            interactorInfo.Health = CalculateHealthAfterHit(targetInfo, interactorInfo);
             e = BattleEvent.AfterInteraction(target, interactor);
             Simulate(new(e, targetInfo, interactorInfo));
         }
@@ -92,8 +92,10 @@ public readonly struct InteractionResult
         return interactor.IsRanged == target.IsRanged && targetHealthAfterHit > 0;
     }
 
-    private static int CalculateHealthAfterHit(int health, int power)
+    public static int CalculateHealthAfterHit(CharacterInfo attacker, CharacterInfo target)
     {
-        return Mathf.Max(0, health - power);
+        int damage = target.Statuses.ModifyIncomingDamage(attacker.Power);
+        int health = target.Health - damage;
+        return Mathf.Max(0, health);
     }
 }

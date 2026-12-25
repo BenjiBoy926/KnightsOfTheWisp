@@ -35,9 +35,9 @@ public class CharacterStats : MonoBehaviour
         _character.ShowCurrentEnergy();
     }
 
-    public void TakeDamageFrom(Character other)
+    public void TakeDamageFrom(Character attacker)
     {
-        int newHealth = _currentHealth - other.CurrentPower;
+        int newHealth = InteractionResult.CalculateHealthAfterHit(new(attacker), new(_character));
         SetHealth(newHealth);
         _character.ShakeHealthUI();
     }
