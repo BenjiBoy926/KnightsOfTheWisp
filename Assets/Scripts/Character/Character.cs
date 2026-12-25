@@ -267,7 +267,7 @@ public class Character : MonoBehaviour
         CharacterInfo interactorInfo = new(interactor);
         CharacterInfo targetInfo = new(e.Target);
 
-        ApplyEvent(new CharacterEventContext(e, interactorInfo, targetInfo));
+        ApplyEvent(new(e, interactorInfo, targetInfo));
 
         if (interactor)
         {

@@ -43,24 +43,24 @@ public readonly struct InteractionResult
         CharacterInfo targetInfo = new(target);
 
         BattleEvent e = BattleEvent.MoveStart(interactor, target);
-        Simulate(new CharacterEventContext(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorInfo, targetInfo));
 
         targetInfo.Health = CalculateHealthAfterHit(target.CurrentHealth, interactor.CurrentPower);
         e = BattleEvent.AfterInteraction(interactor, target);
-        Simulate(new CharacterEventContext(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorInfo, targetInfo));
 
         if (ShouldOtherCounter(interactor, target, targetInfo.Health))
         {
             interactorInfo.Health = CalculateHealthAfterHit(interactorInfo.Health, targetInfo.Power);
             e = BattleEvent.AfterInteraction(target, interactor);
-            Simulate(new CharacterEventContext(e, targetInfo, interactorInfo));
+            Simulate(new(e, targetInfo, interactorInfo));
         }
 
         e = BattleEvent.BeforeMoveEnd(interactor, target);
-        Simulate(new CharacterEventContext(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorInfo, targetInfo));
 
         e = BattleEvent.AfterMoveEnd(interactor, target);
-        Simulate(new CharacterEventContext(e, interactorInfo, targetInfo));
+        Simulate(new(e, interactorInfo, targetInfo));
 
         interactorInfo.Energy--;
 
