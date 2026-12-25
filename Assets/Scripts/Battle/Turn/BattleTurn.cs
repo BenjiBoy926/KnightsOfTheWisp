@@ -22,7 +22,6 @@ public class BattleTurn : MonoBehaviour
         _animation = GetComponentInChildren<BattleTurnChangeAnimation>(true);
     }
 
-
     public void AddFaction(Character obj)
     {
         Faction faction = obj.Faction;
@@ -49,7 +48,6 @@ public class BattleTurn : MonoBehaviour
         {
             _battle.CameraGlide(_battle.PlayerCommanderTransform);
         }
-        _battle.RecordTurnChange(_battle.AllCharacters, CurrentFaction);
         NextTurnStarted.Invoke(CurrentFaction);
     }
 

@@ -1,8 +1,5 @@
-using NaughtyAttributes.Test;
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -178,6 +175,34 @@ public class Battle : MonoBehaviour
             }
         }
         return false;
+    }
+
+    public IEnumerator SendEvent(BattleEvent e)
+    {
+        _isSequencePlaying = true;
+        foreach (var c in _allCharacters)
+        {
+            c.ReceiveEvent(e);
+        }
+        if (e.Type == BattleEvent.EventType.TurnStart)
+        {
+            RecordTurnChange(_allCharacters, CurrentFactionTurn);
+        }
+        if (ShouldRespondTo(e))
+        {
+            yield return ReceiveEvent(e);
+        }
+        _isSequencePlaying = false;
+    }
+
+    public bool ShouldRespondTo(BattleEvent e)
+    {
+        return _sequencer.ShouldRespondTo(e);
+    }
+
+    public IEnumerator ReceiveEvent(BattleEvent e)
+    {
+        return _sequencer.GetSequence(e);
     }
 
     // Player ===
@@ -396,35 +421,5 @@ public class Battle : MonoBehaviour
     public bool AreAllPlayersAlive()
     {
         return _condition.AreAllPlayersAlive();
-    }
-
-    // Sequencer ===
-
-    public IEnumerator SendEvent(BattleEvent e)
-    {
-        _isSequencePlaying = true;
-        foreach (var c in _allCharacters)
-        {
-            c.ReceiveEvent(e);
-        }
-        if (e.Type == BattleEvent.EventType.TurnStart)
-        {
-            RecordTurnChange(_allCharacters, CurrentFactionTurn);
-        }
-        if (ShouldRespondTo(e))
-        {
-            yield return ReceiveEvent(e);
-        }
-        _isSequencePlaying = false;
-    }
-
-    public bool ShouldRespondTo(BattleEvent e)
-    {
-        return _sequencer.ShouldRespondTo(e);
-    }
-
-    public IEnumerator ReceiveEvent(BattleEvent e)
-    {
-        return _sequencer.GetSequence(e);
     }
 }
