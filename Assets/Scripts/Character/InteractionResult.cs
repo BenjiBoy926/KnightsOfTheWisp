@@ -26,13 +26,24 @@ public readonly struct InteractionResult
     private static InteractionResult CalculateHealResult(Character interactor, Character target)
     {
         CharacterInfo interactorInfo = new(interactor);
-        interactorInfo.Energy--;
+        CharacterInfo targetInfo = new(target);
 
-        CharacterInfo targetInfo = new(target)
-        {
-            Health = target.BaseHealth,
-            Energy = target.IsDead ? target.CurrentEnergy - 1 : target.CurrentEnergy
-        };
+        BattleEvent e = BattleEvent.MoveStart(interactor, target);
+        Simulate(new(e, interactorInfo, targetInfo));
+
+        targetInfo.Health = target.BaseHealth;
+        targetInfo.Energy = target.IsDead ? targetInfo.Energy - 1 : targetInfo.Energy;
+
+        e = BattleEvent.AfterInteraction(interactor, target);
+        Simulate(new(e, interactorInfo, targetInfo));
+
+        e = BattleEvent.BeforeMoveEnd(interactor, target);
+        Simulate(new(e, interactorInfo, targetInfo));
+
+        e = BattleEvent.AfterMoveEnd(interactor, target);
+        Simulate(new(e, interactorInfo, targetInfo));
+
+        interactorInfo.Energy--;
 
         return new(interactorInfo, targetInfo);
     }
