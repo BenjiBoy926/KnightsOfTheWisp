@@ -5,6 +5,10 @@ public class CharacterState
 {
     public int Power => Statuses.ModifyBasePower(BasePower);
     public bool IsPlayerTurn => Character.CurrentFactionTurn == Character.PlayerFaction;
+    public Faction Faction => Character ? Character.Faction : null;
+    public bool IsAlive => Character && Character.IsAlive;
+    public Vector2Int CurrentCell => Character ? Character.CurrentCell : default;
+    public int CurrentHealth => Character ? Character.CurrentHealth : default;
 
     public readonly Character Character;
     public int Health;

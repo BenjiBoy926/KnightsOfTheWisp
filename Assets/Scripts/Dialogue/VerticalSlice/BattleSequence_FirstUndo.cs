@@ -218,7 +218,7 @@ namespace VerticalSlice
         private Character GetPlayerWhoWasDead(BattleState state)
         {
             CharacterState playerState = GetPlayerState(state);
-            if (playerState != null && playerState.Character && playerState.Character.IsAlive && playerState.Health <= 0)
+            if (playerState != null && playerState.IsAlive && playerState.Health <= 0)
             {
                 return playerState.Character;
             }
@@ -246,8 +246,8 @@ namespace VerticalSlice
             {
                 return null;
             }
-            bool didCellChange = playerState.Character.CurrentCell != playerState.Cell;
-            bool didHealthChange = playerState.Character.CurrentHealth != playerState.Health;
+            bool didCellChange = playerState.CurrentCell != playerState.Cell;
+            bool didHealthChange = playerState.CurrentHealth != playerState.Health;
             bool didAnythingChange = didCellChange || didHealthChange;
             return didAnythingChange ? playerState.Character : null;
         }
@@ -257,7 +257,7 @@ namespace VerticalSlice
             for (int i = 0; i < state.CharacterStateCount; i++)
             {
                 CharacterState characterState = state.GetCharacterState(i);
-                if (characterState.Character.Faction == Battle.PlayerFaction)
+                if (characterState.Faction == Battle.PlayerFaction)
                 {
                     return characterState;
                 }
