@@ -71,7 +71,7 @@ public readonly struct InteractionResult
     private static void Simulate(BattleEvent e, InteractionResult result)
     {
         CharacterEventContext c = new(e, result.Interactor, result.Target);
-        c.ActivateAbilitiesAndStatuses();
+        c.Simulate();
     }
 
     public static bool ShouldOtherCounter(Character interactor, Character target, int targetHealthAfterHit)

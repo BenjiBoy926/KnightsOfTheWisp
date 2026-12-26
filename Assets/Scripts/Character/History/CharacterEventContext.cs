@@ -19,9 +19,9 @@ public class CharacterEventContext
         return Event.Type == BattleEvent.EventType.TurnStart && Self.IsPlayerTurn;
     }
 
-    public void ActivateAbilitiesAndStatuses()
+    public void Simulate()
     {
-        InteractorState.ActivateAbilitiesAndStatuses(this);
-        TargetState.ActivateAbilitiesAndStatuses(this);
+        InteractorState.SimulateEvent(this);
+        TargetState.SimulateEvent(this);
     }
 }

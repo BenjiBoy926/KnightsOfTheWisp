@@ -33,7 +33,7 @@ public class CharacterState
         return Character.GetApplyStateSequence(this);
     }
 
-    public void ActivateAbilitiesAndStatuses(CharacterEventContext context)
+    public void SimulateEvent(CharacterEventContext context)
     {
         Character.ActivateAbilities(context);
         Statuses.Process(context);
