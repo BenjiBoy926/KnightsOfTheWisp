@@ -29,24 +29,18 @@ public readonly struct InteractionResult
         CharacterState targetState = new(target);
         InteractionResult result = new(interactorState, targetState);
 
-        BattleEvent e = BattleEvent.MoveStart(interactor, target);
-        Simulate(e, result);
+        Simulate(BattleEvent.MoveStart(interactor, target), result);
 
         targetState.Health = target.BaseHealth;
         targetState.Energy = target.IsDead ? targetState.Energy - 1 : targetState.Energy;
 
-        e = BattleEvent.AfterInteraction(interactor, target);
-        Simulate(e, result);
-
-        e = BattleEvent.BeforeMoveEnd(interactor, target);
-        Simulate(e, result);
-
-        e = BattleEvent.AfterMoveEnd(interactor, target);
-        Simulate(e, result);
+        Simulate(BattleEvent.AfterInteraction(interactor, target), result);
+        Simulate(BattleEvent.BeforeMoveEnd(interactor, target), result);
+        Simulate(BattleEvent.AfterMoveEnd(interactor, target), result);
 
         interactorState.Energy--;
 
-        return new(interactorState, targetState);
+        return result;
     }
 
     private static InteractionResult CalculateAttackResult(Character interactor, Character target)
@@ -55,25 +49,19 @@ public readonly struct InteractionResult
         CharacterState targetState = new(target);
         InteractionResult result = new(interactorState, targetState);
 
-        BattleEvent e = BattleEvent.MoveStart(interactor, target);
-        Simulate(e, result);
+        Simulate(BattleEvent.MoveStart(interactor, target), result);
 
         targetState.Health = CalculateHealthAfterHit(interactorState, targetState);
-        e = BattleEvent.AfterInteraction(interactor, target);
-        Simulate(e, result);
+        Simulate(BattleEvent.AfterInteraction(interactor, target), result);
 
         if (ShouldOtherCounter(interactor, target, targetState.Health))
         {
             interactorState.Health = CalculateHealthAfterHit(targetState, interactorState);
-            e = BattleEvent.AfterInteraction(target, interactor);
-            Simulate(e, result);
+            Simulate(BattleEvent.AfterInteraction(target, interactor), result);
         }
 
-        e = BattleEvent.BeforeMoveEnd(interactor, target);
-        Simulate(e, result);
-
-        e = BattleEvent.AfterMoveEnd(interactor, target);
-        Simulate(e, result);
+        Simulate(BattleEvent.BeforeMoveEnd(interactor, target), result);
+        Simulate(BattleEvent.AfterMoveEnd(interactor, target), result);
 
         interactorState.Energy--;
 
