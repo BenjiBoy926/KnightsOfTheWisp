@@ -16,7 +16,12 @@ public class CharacterEventContext
 
     public bool DidPlayerTurnStart()
     {
-        Character self = InteractorState.Character;
-        return Event.Type == BattleEvent.EventType.TurnStart && self.CurrentFactionTurn == self.PlayerFaction;
+        return Event.Type == BattleEvent.EventType.TurnStart && Self.IsPlayerTurn;
+    }
+
+    public void ActivateAbilitiesAndStatuses()
+    {
+        InteractorState.ActivateAbilitiesAndStatuses(this);
+        TargetState.ActivateAbilitiesAndStatuses(this);
     }
 }

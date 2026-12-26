@@ -36,7 +36,6 @@ public class Character : MonoBehaviour
     public bool IsMyTurn => _battle.CurrentFactionTurn == _faction;
     public Vector2 VerticalInteractionOffset => _verticalInteractionOffset;
     public bool IsActing => _isActing;
-    public CharacterAbilities Abilities => _abilities;
     public CharacterStatuses Statuses => _statuses;
 
     // Faction
@@ -656,11 +655,18 @@ public class Character : MonoBehaviour
         _footfallAudio.enabled = audible;
     }
 
+    // -- Abilities -----------------------------------------------------------
+
+    public void ActivateAbilities(CharacterEventContext context)
+    {
+        _abilities.Activate(context);
+    }
+
     // -- Statuses -------------------------------------------------------------
 
-    public TStatus StackStatus<TStatus>(int value) where TStatus : CharacterStatus, new()
+    public CharacterStatuses CloneStatuses()
     {
-        return _statuses.Stack<TStatus>(value);
+        return _statuses.Clone();
     }
 
     // ── Battle ───────────────────────────────────────────────────────────

@@ -4,6 +4,7 @@ using UnityEngine;
 public class CharacterState
 {
     public int Power => Statuses.ModifyBasePower(BasePower);
+    public bool IsPlayerTurn => Character.CurrentFactionTurn == Character.PlayerFaction;
 
     public readonly Character Character;
     public int Health;
@@ -21,7 +22,7 @@ public class CharacterState
             Health = character.CurrentHealth;
             BasePower = character.BasePower;
             Energy = character.CurrentEnergy;
-            Statuses = character.Statuses.Clone();
+            Statuses = character.CloneStatuses();
             Direction = character.GetDirection();
             Cell = character.CurrentCell;
         }
@@ -30,5 +31,11 @@ public class CharacterState
     public IEnumerator GetApplySequence()
     {
         return Character.GetApplyStateSequence(this);
+    }
+
+    public void ActivateAbilitiesAndStatuses(CharacterEventContext context)
+    {
+        Character.ActivateAbilities(context);
+        Statuses.Process(context);
     }
 }
