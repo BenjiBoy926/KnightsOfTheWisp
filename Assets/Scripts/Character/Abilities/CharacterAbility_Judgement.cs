@@ -11,7 +11,7 @@ public class CharacterAbility_Judgement : CharacterAbility
 
     public override void Activate(CharacterEventContext context)
     {
-        context.TargetState.Statuses.Stack<CharacterStatus_StrengthThisTurn>(_potency);
-        context.TargetState.Statuses.Stack<CharacterStatus_DefenseThisTurn>(_potency);
+        context.TargetState.StackStatus<CharacterStatus_StrengthThisTurn>(_potency);
+        context.TargetState.StackStatus<CharacterStatus_DefenseThisTurn>(_potency);
     }
 }

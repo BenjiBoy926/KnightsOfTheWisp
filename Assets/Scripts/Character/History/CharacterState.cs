@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -35,6 +36,16 @@ public class CharacterState
     public IEnumerator GetApplySequence()
     {
         return Character.GetApplyStateSequence(this);
+    }
+
+    public void StackStatus<TStatus>(int amount) where TStatus : CharacterStatus, new()
+    {
+        Statuses.Stack<TStatus>(amount);
+    }
+
+    public void RemoveStatus(Type type)
+    {
+        Statuses.Remove(type);
     }
 
     public void PlayEvent(CharacterEventContext context)

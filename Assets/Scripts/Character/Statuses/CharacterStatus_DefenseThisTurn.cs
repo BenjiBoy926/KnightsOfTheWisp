@@ -11,7 +11,7 @@ public class CharacterStatus_DefenseThisTurn : CharacterStatus
     {
         if (context.DidPlayerTurnStart())
         {
-            context.Self.Statuses.Remove(GetType());
+            context.Self.RemoveStatus(GetType());
         }
     }
 }
