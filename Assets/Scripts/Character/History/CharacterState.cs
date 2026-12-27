@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CharacterState
 {
-    public int Power => Statuses.ModifyBasePower(BasePower);
+    public int Power => _statuses.ModifyBasePower(_basePower);
     public bool IsPlayerTurn => Character.CurrentFactionTurn == Character.PlayerFaction;
     public Faction Faction => Character ? Character.Faction : null;
     public bool IsAlive => Character && Character.IsAlive;
@@ -13,11 +13,12 @@ public class CharacterState
 
     public readonly Character Character;
     public int Health;
-    public readonly int BasePower;
     public int Energy;
-    public readonly CharacterStatuses Statuses;
     public readonly Vector2 Direction;
     public readonly Vector2Int Cell;
+
+    private readonly int _basePower;
+    private readonly CharacterStatuses _statuses;
 
     public CharacterState(Character character)
     {
@@ -25,9 +26,9 @@ public class CharacterState
         if (character)
         {
             Health = character.CurrentHealth;
-            BasePower = character.BasePower;
+            _basePower = character.BasePower;
             Energy = character.CurrentEnergy;
-            Statuses = character.CloneStatuses();
+            _statuses = character.CloneStatuses();
             Direction = character.GetDirection();
             Cell = character.CurrentCell;
         }
@@ -39,7 +40,7 @@ public class CharacterState
         {
             Character.SetHealth(Health);
             Character.SetEnergy(Energy);
-            Character.SetStatuses(Statuses.Clone());
+            Character.SetStatuses(_statuses.Clone());
         }
     }
 
@@ -50,22 +51,22 @@ public class CharacterState
 
     public void StackStatus<TStatus>(int amount) where TStatus : CharacterStatus, new()
     {
-        Statuses.Stack<TStatus>(amount);
+        _statuses.Stack<TStatus>(amount);
     }
 
     public void RemoveStatus(Type type)
     {
-        Statuses.Remove(type);
+        _statuses.Remove(type);
     }
 
     public int ModifyIncomingDamage(int damage)
     {
-        return Statuses.ModifyIncomingDamage(damage);
+        return _statuses.ModifyIncomingDamage(damage);
     }
 
     public void PlayEvent(CharacterEventContext context)
     {
         Character.ActivateAbilities(context);
-        Statuses.Process(context);
+        _statuses.Process(context);
     }
 }
