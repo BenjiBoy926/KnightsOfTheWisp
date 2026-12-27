@@ -19,7 +19,7 @@ public class CharacterUndoRedoBehaviour : MonoBehaviour
         bool wasDead = _character.IsDead;
         bool isDead = state.Health <= 0;
 
-        _character.ApplyState(state);
+        state.Apply();
 
         float startTime = Time.time;
         

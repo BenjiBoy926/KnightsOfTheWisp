@@ -268,22 +268,12 @@ public class Character : MonoBehaviour
         CharacterState interactorState = new(interactor);
         CharacterState targetState = new(e.Target);
 
-        ApplyEvent(new(e, interactorState, targetState));
-
-        if (interactor)
-        {
-            interactor.ApplyState(interactorState);
-        }
-        if (e.Target)
-        {
-            e.Target.ApplyState(targetState);
-        }
-    }
-
-    public void ApplyEvent(CharacterEventContext context)
-    {
+        CharacterEventContext context = new(e, interactorState, targetState);
         _abilities.Activate(context);
         _statuses.Process(context);
+
+        interactorState.Apply();
+        targetState.Apply();
     }
 
     public void LookAtHorizontal(Character character)
@@ -340,12 +330,9 @@ public class Character : MonoBehaviour
         return IsDead && !_faction.CanBeRevived;
     }
 
-    public void ApplyState(CharacterState state)
+    public void SetStatuses(CharacterStatuses statuses)
     {
-        SetHealth(state.Health);
-        SetEnergy(state.Energy);
-        _statuses = state.Statuses.Clone();
-        // NOTE: update status UI
+        _statuses = statuses;
     }
 
     // ── Faction ──────────────────────────────────────────────────────────

@@ -33,6 +33,16 @@ public class CharacterState
         }
     }
 
+    public void Apply()
+    {
+        if (Character)
+        {
+            Character.SetHealth(Health);
+            Character.SetEnergy(Energy);
+            Character.SetStatuses(Statuses.Clone());
+        }
+    }
+
     public IEnumerator GetApplySequence()
     {
         return Character.GetApplyStateSequence(this);
@@ -46,6 +56,11 @@ public class CharacterState
     public void RemoveStatus(Type type)
     {
         Statuses.Remove(type);
+    }
+
+    public int ModifyIncomingDamage(int damage)
+    {
+        return Statuses.ModifyIncomingDamage(damage);
     }
 
     public void PlayEvent(CharacterEventContext context)
