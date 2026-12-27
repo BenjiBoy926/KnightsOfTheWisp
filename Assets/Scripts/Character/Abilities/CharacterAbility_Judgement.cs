@@ -4,9 +4,9 @@ public class CharacterAbility_Judgement : CharacterAbility
 {
     [SerializeField] private int _potency = -1;
 
-    public override bool ShouldActivate(BattleEvent e)
+    public override bool ShouldActivate(CharacterEventContext context)
     {
-        return e.Type == BattleEvent.EventType.AfterInteraction && e.IsAttack && e.Interactor.IsMyTurn;
+        return context.Event.Type == BattleEvent.EventType.AfterInteraction && context.Event.IsAttack && context.InteractorState.Character.IsMyTurn;
     }
 
     public override void Activate(CharacterEventContext context)

@@ -13,7 +13,7 @@ public class CharacterAbilities : MonoBehaviour
     {
         foreach (var ability in _abilities)
         {
-            if (ability.ShouldActivate(context.Event))
+            if (ability.ShouldActivate(context))
             {
                 ability.Activate(context);
             }
