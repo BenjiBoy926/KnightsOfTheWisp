@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Player))]
-public class PlayerPreview : MonoBehaviour
+public class PlayerDetailPanels : MonoBehaviour
 {
     [SerializeField] private CharacterDetailPanel _primaryPanel;
     [SerializeField] private CharacterDetailPanel _secondaryPanel;

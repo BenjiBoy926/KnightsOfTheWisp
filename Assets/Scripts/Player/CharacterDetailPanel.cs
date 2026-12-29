@@ -57,6 +57,8 @@ public class CharacterDetailPanel : MonoBehaviour
 
     public void Preview(CharacterState state)
     {
+        ClearPreview();
+
         ShowHealth(state.Health);
         ShowPower(state.Power);
         ShowEnergy(state.Energy);
