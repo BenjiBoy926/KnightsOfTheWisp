@@ -2,8 +2,6 @@ using System;
 
 public class CharacterEventContext
 {
-    // In TurnStart and UndoRedo events, the InteractorState is the state of the character receiving the event
-    public CharacterState Self => _interactorState;
     public bool IsInteractorsTurn => _interactorState.IsMyTurn;
     public BattleEvent.EventType Type => _event.Type;
     public bool IsAttack => _event.IsAttack;
@@ -37,6 +35,8 @@ public class CharacterEventContext
 
     public void RemoveStatusFromSelf(Type statusType)
     {
-        Self.RemoveStatus(statusType);
+        // In TurnStart and UndoRedo events, the InteractorState is the state of the character receiving the event.
+        // This method won't work if invoked from the target during an interaction
+        _interactorState.RemoveStatus(statusType);
     }
 }
