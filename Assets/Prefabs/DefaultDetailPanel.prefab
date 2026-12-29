@@ -516,8 +516,8 @@ MonoBehaviour:
   _iconImage: {fileID: 3717031402152553612}
   _healthImage: {fileID: 6823104753173628746}
   _healthLabel: {fileID: 4643435776080181943}
-  _powerImage: {fileID: 5383357457179522514}
-  _powerLabel: {fileID: 3017941026632438825}
+  _strengthImage: {fileID: 5383357457179522514}
+  _strengthLabel: {fileID: 3017941026632438825}
   _energyLabel: {fileID: 1768832492087357573}
   _previewFadeDuration: 0.35
   _shownXPosition: -10
@@ -1123,7 +1123,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4522079411289844005}
   m_Layer: 0
-  m_Name: PowerSection
+  m_Name: StrengthSection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

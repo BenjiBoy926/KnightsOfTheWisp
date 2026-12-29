@@ -11,7 +11,7 @@ public class CharacterUI : MonoBehaviour
 
     private Character _character;
     private CharacterHealthUI _healthUI;
-    private CharacterPowerUI _powerUI;
+    private CharacterStrengthUI _strengthUI;
     private CharacterEnergyUI _energyUI;
     
     private SortingGroup _sortingGroup;
@@ -21,7 +21,7 @@ public class CharacterUI : MonoBehaviour
     {
         _character = GetComponentInParent<Character>();
         _healthUI = GetComponentInChildren<CharacterHealthUI>();
-        _powerUI = GetComponentInChildren<CharacterPowerUI>();
+        _strengthUI = GetComponentInChildren<CharacterStrengthUI>();
         _energyUI = GetComponentInChildren<CharacterEnergyUI>();
 
         _sortingGroup = GetComponent<SortingGroup>();
@@ -69,11 +69,11 @@ public class CharacterUI : MonoBehaviour
         _energyUI.ShowCurrentEnergy();
     }
 
-    public void ShowPower()
+    public void ShowStrength()
     {
-        if (_powerUI)
+        if (_strengthUI)
         {
-            _powerUI.ShowPower();
+            _strengthUI.ShowStrength();
         }
     }
 

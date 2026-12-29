@@ -43,10 +43,10 @@ public class CharacterStatuses
         }
     }
 
-    public int ModifyBasePower(int power)
+    public int ModifyBaseStrength(int strength)
     {
-        float finalPower = (power + GetOutgoingDamageOffset()) * GetOutgoingDamageMultiplier();
-        return Mathf.RoundToInt(finalPower);
+        float finalStrength = (strength + GetOutgoingDamageOffset()) * GetOutgoingDamageMultiplier();
+        return Mathf.RoundToInt(finalStrength);
     }
 
     public int ModifyIncomingDamage(int damage)

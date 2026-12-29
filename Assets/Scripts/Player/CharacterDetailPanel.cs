@@ -10,8 +10,8 @@ public class CharacterDetailPanel : MonoBehaviour
     [SerializeField] private Image _iconImage;
     [SerializeField] private Image _healthImage;
     [SerializeField] private TMP_Text _healthLabel;
-    [SerializeField] private Image _powerImage;
-    [SerializeField] private TMP_Text _powerLabel;
+    [SerializeField] private Image _strengthImage;
+    [SerializeField] private TMP_Text _strengthLabel;
     [SerializeField] private TMP_Text _energyLabel;
 
     [Space]
@@ -60,16 +60,16 @@ public class CharacterDetailPanel : MonoBehaviour
         ClearPreview();
 
         ShowHealth(state.Health);
-        ShowPower(state.Power);
+        ShowStrength(state.Strength);
         ShowEnergy(state.Energy);
 
         if (state.Health != _target.CurrentHealth)
         {
             PlayLabelPreviewFlash(_healthLabel);
         }
-        if (state.Power != _target.CurrentPower)
+        if (state.Strength != _target.CurrentStrength)
         {
-            PlayLabelPreviewFlash(_powerLabel);
+            PlayLabelPreviewFlash(_strengthLabel);
         }
         if (state.Energy != _target.CurrentEnergy)
         {
@@ -98,7 +98,7 @@ public class CharacterDetailPanel : MonoBehaviour
     private void Refresh()
     {
         _healthLabel.DOKill();
-        _powerLabel.DOKill();
+        _strengthLabel.DOKill();
         _energyLabel.DOKill();
         _allElements.SetActive(_target);
 
@@ -108,7 +108,7 @@ public class CharacterDetailPanel : MonoBehaviour
             _iconImage.sprite = _target.Icon;
 
             ShowHealth(_target.CurrentHealth);
-            ShowPower(_target.CurrentPower);
+            ShowStrength(_target.CurrentStrength);
             ShowEnergy(_target.CurrentEnergy);
         }
         else
@@ -117,11 +117,11 @@ public class CharacterDetailPanel : MonoBehaviour
         }
     }
 
-    private void ShowPower(int power)
+    private void ShowStrength(int strength)
     {
-        _powerImage.sprite = _target.GetPowerIcon();
-        _powerLabel.text = power.ToString();
-        _powerLabel.color = _target.GetPowerColor(power);
+        _strengthImage.sprite = _target.GetStrengthIcon();
+        _strengthLabel.text = strength.ToString();
+        _strengthLabel.color = _target.GetStrengthColor(strength);
     }
 
     private void ShowHealth(int health)

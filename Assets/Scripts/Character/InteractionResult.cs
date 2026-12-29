@@ -99,7 +99,7 @@ public readonly struct InteractionResult
 
     public static int CalculateHealthAfterHit(CharacterState attacker, CharacterState target)
     {
-        int damage = target.ModifyIncomingDamage(attacker.Power);
+        int damage = target.ModifyIncomingDamage(attacker.Strength);
         int health = target.Health - damage;
         return Mathf.Max(0, health);
     }

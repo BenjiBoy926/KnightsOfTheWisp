@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class CharacterState
 {
-    public int Power => _statuses.ModifyBasePower(_basePower);
+    public int Strength => _statuses.ModifyBaseStrength(_baseStrength);
     public bool IsPlayerTurn => Character.CurrentFactionTurn == Character.PlayerFaction;
     public Faction Faction => Character ? Character.Faction : null;
     public bool IsAlive => Character && Character.IsAlive;
@@ -18,7 +18,7 @@ public class CharacterState
     public readonly Vector2 Direction;
     public readonly Vector2Int Cell;
 
-    private readonly int _basePower;
+    private readonly int _baseStrength;
     private readonly CharacterStatuses _statuses;
 
     public CharacterState(Character character)
@@ -31,7 +31,7 @@ public class CharacterState
             Direction = character.GetDirection();
             Cell = character.CurrentCell;
 
-            _basePower = character.BasePower;
+            _baseStrength = character.BaseStrength;
             _statuses = character.CloneStatuses();
         }
     }

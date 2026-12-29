@@ -56,9 +56,9 @@ public class Character : MonoBehaviour
     // Stats
     public int BaseHealth => _stats.BaseHealth;
     public int BaseEnergy => _stats.BaseEnergy;
-    public int BasePower => _stats.BasePower;
+    public int BaseStrength => _stats.BaseStrength;
     public int CurrentHealth => _stats.CurrentHealth;
-    public int CurrentPower => _statuses.ModifyBasePower(_stats.BasePower);
+    public int CurrentStrength => _statuses.ModifyBaseStrength(_stats.BaseStrength);
     public int CurrentEnergy => _stats.CurrentEnergy;
     public int TraversalRange => _stats.TraversalRange;
     public bool IsDead => _stats.IsDead;
@@ -359,14 +359,14 @@ public class Character : MonoBehaviour
         return _uiStyle.GetHealthColor(currentHealth, BaseHealth);
     }
 
-    public Sprite GetPowerIcon()
+    public Sprite GetStrengthIcon()
     {
-        return _uiStyle.GetPowerIcon(_isRanged);
+        return _uiStyle.GetStrengthIcon(_isRanged);
     }
 
-    public Color GetPowerColor(int currentPower)
+    public Color GetStrengthColor(int currentStrength)
     {
-        return _uiStyle.GetPowerColor(currentPower, BasePower);
+        return _uiStyle.GetStrengthColor(currentStrength, BaseStrength);
     }
 
     public Color GetEnergyColor(int currentEnergy)
@@ -482,9 +482,9 @@ public class Character : MonoBehaviour
         _ui.ShowCurrentEnergy();
     }
 
-    public void ShowPower()
+    public void ShowStrength()
     {
-        _ui.ShowPower();
+        _ui.ShowStrength();
     }
 
     public void ShakeHealthUI()

@@ -5,7 +5,7 @@ using UnityEngine;
 public class CharacterStats : MonoBehaviour
 {
     public int BaseHealth => _baseHealth;
-    public int BasePower => _basePower;
+    public int BaseStrength => _baseStrength;
     public int BaseEnergy => _baseEnergy;
     public int CurrentHealth => _currentHealth;
     public int CurrentEnergy => _currentEnergy;
@@ -14,7 +14,7 @@ public class CharacterStats : MonoBehaviour
     public bool IsAlive => _currentHealth > 0;
 
     [SerializeField] private int _baseHealth = 10;
-    [SerializeField] private int _basePower = 3;
+    [SerializeField] private int _baseStrength = 3;
     [SerializeField] private int _baseEnergy = 1;
     [SerializeField] private int _traversalRange = 3;
 
@@ -31,7 +31,7 @@ public class CharacterStats : MonoBehaviour
     private void Start()
     {
         _character.ShowCurrentHealth();
-        _character.ShowPower();
+        _character.ShowStrength();
         _character.ShowCurrentEnergy();
     }
 

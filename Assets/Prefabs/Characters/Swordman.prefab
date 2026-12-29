@@ -856,7 +856,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _baseHealth: 8
-  _basePower: 3
+  _baseStrength: 3
   _baseEnergy: 1
   _traversalRange: 5
 --- !u!114 &6207368685314870910

@@ -19,9 +19,9 @@ public class CharacterUIStyle : ScriptableObject
     [Space]
     [SerializeField] private Sprite _meleeSprite;
     [SerializeField] private Sprite _rangedSprite;
-    [SerializeField] private Color _powerHighColor = Color.green;
-    [SerializeField] private Color _powerNormalColor = Color.white;
-    [SerializeField] private Color _powerLowColor = Color.red;
+    [SerializeField] private Color _strengthHighColor = Color.green;
+    [SerializeField] private Color _strengthNormalColor = Color.white;
+    [SerializeField] private Color _strengthLowColor = Color.red;
 
     [Space]
     [SerializeField] private Color _energyNormalColor = Color.yellow;
@@ -62,24 +62,24 @@ public class CharacterUIStyle : ScriptableObject
         }
     }
 
-    public Sprite GetPowerIcon(bool isRanged)
+    public Sprite GetStrengthIcon(bool isRanged)
     {
         return isRanged ? _rangedSprite : _meleeSprite;
     }
 
-    public Color GetPowerColor(int currentPower, int basePower)
+    public Color GetStrengthColor(int currentStrength, int baseStrength)
     {
-        if (currentPower > basePower)
+        if (currentStrength > baseStrength)
         {
-            return _powerHighColor;
+            return _strengthHighColor;
         }
-        else if (currentPower == basePower)
+        else if (currentStrength == baseStrength)
         {
-            return _powerNormalColor;
+            return _strengthNormalColor;
         }
         else
         {
-            return _powerLowColor;
+            return _strengthLowColor;
         }
     }
 

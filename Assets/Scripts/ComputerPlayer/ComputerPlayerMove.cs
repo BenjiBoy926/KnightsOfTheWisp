@@ -104,7 +104,7 @@ public class ComputerPlayerMove : MonoBehaviour
     private float GetAttackDamageScore(Character target)
     {
         int healthBeforeAttack = target.CurrentHealth;
-        int healthAfterAttack = healthBeforeAttack - _character.CurrentPower;
+        int healthAfterAttack = healthBeforeAttack - _character.CurrentStrength;
         int damageDealt = healthBeforeAttack - healthAfterAttack;
         return (float)damageDealt / healthBeforeAttack;
     }
@@ -116,7 +116,7 @@ public class ComputerPlayerMove : MonoBehaviour
         {
             return 1;
         }
-        int healthAfterHit = target.CurrentHealth - _character.CurrentPower;
+        int healthAfterHit = target.CurrentHealth - _character.CurrentStrength;
         float percentHealthLoss = (_character.CurrentHealth - healthAfterHit) / _character.CurrentHealth;
         return 1 - percentHealthLoss;
     }

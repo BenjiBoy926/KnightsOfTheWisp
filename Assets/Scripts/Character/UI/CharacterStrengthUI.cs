@@ -1,14 +1,14 @@
 using TMPro;
 using UnityEngine;
 
-public class CharacterPowerUI : MonoBehaviour
+public class CharacterStrengthUI : MonoBehaviour
 {
     private Character _character;
     private TMP_Text _label;
 
-    public void ShowPower()
+    public void ShowStrength()
     {
-        _label.text = _character.CurrentPower.ToString();
+        _label.text = _character.CurrentStrength.ToString();
     }
 
     private void Awake()
