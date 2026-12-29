@@ -36,7 +36,6 @@ public class Player : MonoBehaviour
     [SerializeField] private AudioSource _cellHoverAudio;
     [SerializeField] private AudioClip _moveStartClip;
     [SerializeField] private CharacterDetailPanel _detailPanel;
-    [SerializeField] private CharacterDetailPanel _previewDetailPanel;
     [SerializeField] private bool _controlsEnemies = false;
 
     private Battle _battle;
@@ -66,7 +65,6 @@ public class Player : MonoBehaviour
     private void Start()
     {
         _detailPanel.HideImmediately();
-        _previewDetailPanel.HideImmediately();
     }
 
     private void Update()
@@ -266,7 +264,6 @@ public class Player : MonoBehaviour
 
     private void Deselect()
     {
-        ClearPreview();
         SetCharacterAtCurrentCell(null);
         SetHoveredCharacter(null);
         SetActiveCharacter(null);
@@ -325,7 +322,6 @@ public class Player : MonoBehaviour
             _cellHoverAudio.Play();
         }
         RefreshHoveredCharacter();
-        RefreshMovePreview();
     }
 
     private void SetCharacterAtCurrentCell(Character character)
@@ -366,7 +362,13 @@ public class Player : MonoBehaviour
 
     private void SetActiveCharacter(Character activeCharacter)
     {
-        if (activeCharacter == _activeCharacter) return;
+        if (activeCharacter == _activeCharacter) 
+            return;
+
+        if (_activeCharacter)
+        {
+            _activeCharacter.ClearInteractionPreview();
+        }
         _activeCharacter = activeCharacter;
         RefreshWarningSystem();
         RefreshDetailPanel();
@@ -414,40 +416,9 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void RefreshMovePreview()
-    {
-        if (!_activeCharacter) 
-            return;
-
-        if (IsTargettingOtherCharacter())
-        {
-            _activeCharacter.PreviewInteraction(_characterAtCurrentCell);
-
-            InteractionResult result = InteractionResult.Calculate(_activeCharacter, _characterAtCurrentCell);
-            _detailPanel.Preview(result.Interactor);
-            _previewDetailPanel.Populate(_characterAtCurrentCell);
-            _previewDetailPanel.Preview(result.Target);
-            _previewDetailPanel.Show();
-        }
-        else
-        {
-            ClearPreview();
-        }
-    }
-
     public bool IsTargettingOtherCharacter()
     {
         return _activeCharacter && _characterAtCurrentCell && _characterAtCurrentCell != _activeCharacter && _activeCharacter.IsReachable(_currentCell);
-    }
-
-    private void ClearPreview()
-    {
-        if (_activeCharacter)
-        {
-            _activeCharacter.ClearInteractionPreview();
-        }
-        _detailPanel.ClearPreview();
-        _previewDetailPanel.Hide();
     }
 
     private bool CanMoveCharacter(Character character)

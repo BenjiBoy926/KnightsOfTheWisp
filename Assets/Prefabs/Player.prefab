@@ -51,6 +51,7 @@ MonoBehaviour:
   _transparentAlpha: 0.2
   _opaqueAlpha: 0.5
   _previewAlpha: 0.1
+  _interactionStayableAlpha: 1
 --- !u!1 &430649564306579427
 GameObject:
   m_ObjectHideFlags: 0
@@ -1229,6 +1230,7 @@ GameObject:
   - component: {fileID: 5261092033870524227}
   - component: {fileID: 1064187996658969247}
   - component: {fileID: 5761849213994155780}
+  - component: {fileID: 1921185307808028239}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1289,7 +1291,7 @@ MonoBehaviour:
   _cellHoverAudio: {fileID: 7090440810606284232}
   _moveStartClip: {fileID: 8300000, guid: f8b2e1ca4efac664cb77d8c1ad3437cf, type: 3}
   _detailPanel: {fileID: 7262512040316438750}
-  _previewDetailPanel: {fileID: 5941015209225193940}
+  _controlsEnemies: 0
 --- !u!114 &3656688436091672680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1363,6 +1365,20 @@ MonoBehaviour:
   _duration: 1
   _quickRepeatScalar: 1
   _quickRepeatWindow: 0.35
+--- !u!114 &1921185307808028239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7649388802242260027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc04109da1d4e24e98b31761bf59140, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _interactorPanel: {fileID: 7262512040316438750}
+  _targetPanel: {fileID: 5941015209225193940}
 --- !u!1 &7695488129941037061
 GameObject:
   m_ObjectHideFlags: 0

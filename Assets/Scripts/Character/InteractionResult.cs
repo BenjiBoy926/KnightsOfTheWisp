@@ -14,7 +14,7 @@ public readonly struct InteractionResult
 
     public static InteractionResult Calculate(Character interactor, Character target)
     {
-        if (!target)
+        if (!target || interactor == target)
         {
             return CalculateDefendResult(interactor);
         }
