@@ -306,9 +306,16 @@ public class Player : MonoBehaviour
 
     private void SetCurrentCell(Vector2Int cell)
     {
-        if (_currentCell == cell) return;
+        if (_currentCell == cell)
+            return;
 
         _currentCell = cell;
+        ReflectCurrentCell();
+        CurrentCellChanged.Invoke();
+    }
+
+    private void ReflectCurrentCell()
+    {
         SetCharacterAtCurrentCell(_battle.GetOccupant(_currentCell));
 
         Vector2 worldPosition = _battle.CellToWorld(_currentCell);
@@ -319,7 +326,6 @@ public class Player : MonoBehaviour
         }
         RefreshHoveredCharacter();
         RefreshMovePreview();
-        CurrentCellChanged.Invoke();
     }
 
     private void SetCharacterAtCurrentCell(Character character)
@@ -468,6 +474,7 @@ public class Player : MonoBehaviour
         if (isInputAllowed)
         {
             SetPosition(CursorPosition);
+            ReflectCurrentCell();
         }
         else
         {
