@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public readonly struct InteractionResult
 {
@@ -13,7 +14,11 @@ public readonly struct InteractionResult
 
     public static InteractionResult Calculate(Character interactor, Character target)
     {
-        if (interactor.Faction == target.Faction)
+        if (!target)
+        {
+            return CalculateDefendResult(interactor);
+        }
+        else if (interactor.Faction == target.Faction)
         {
             return CalculateHealResult(interactor, target);
         }
@@ -23,11 +28,25 @@ public readonly struct InteractionResult
         }
     }
 
+    private static InteractionResult CalculateDefendResult(Character interactor)
+    {
+        CharacterState interactorState = new(interactor);
+
+        PlayEvent(BattleEvent.MoveStart(interactor, null), interactorState, null);
+        PlayEvent(BattleEvent.AfterInteraction(interactor, null), interactorState, null);
+        PlayEvent(BattleEvent.BeforeMoveEnd(interactor, null), interactorState, null);
+        PlayEvent(BattleEvent.AfterMoveEnd(interactor, null), interactorState, null);
+
+        interactorState.Energy--;
+
+        return new(interactorState, null);
+
+    }
+
     private static InteractionResult CalculateHealResult(Character interactor, Character target)
     {
         CharacterState interactorState = new(interactor);
         CharacterState targetState = new(target);
-        InteractionResult result = new(interactorState, targetState);
 
         PlayEvent(BattleEvent.MoveStart(interactor, target), interactorState, targetState);
 
@@ -40,14 +59,13 @@ public readonly struct InteractionResult
 
         interactorState.Energy--;
 
-        return result;
+        return new(interactorState, targetState);
     }
 
     private static InteractionResult CalculateAttackResult(Character interactor, Character target)
     {
         CharacterState interactorState = new(interactor);
         CharacterState targetState = new(target);
-        InteractionResult result = new(interactorState, targetState);
 
         PlayEvent(BattleEvent.MoveStart(interactor, target), interactorState, targetState);
 
@@ -65,7 +83,7 @@ public readonly struct InteractionResult
 
         interactorState.Energy--;
 
-        return result;
+        return new(interactorState, targetState);
     }
 
     private static void PlayEvent(BattleEvent e, CharacterState interactor, CharacterState target)

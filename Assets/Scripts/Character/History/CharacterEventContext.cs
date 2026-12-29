@@ -25,12 +25,12 @@ public class CharacterEventContext
     public void Play()
     {
         _interactorState.PlayEvent(this);
-        _targetState.PlayEvent(this);
+        _targetState?.PlayEvent(this);
     }
 
     public void StackStatusOnTarget<TStatus>(int value) where TStatus : CharacterStatus, new()
     {
-        _targetState.StackStatus<TStatus>(value);
+        _targetState?.StackStatus<TStatus>(value);
     }
 
     public void RemoveStatusFromSelf(Type statusType)
