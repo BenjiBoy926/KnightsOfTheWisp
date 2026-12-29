@@ -1,17 +1,18 @@
 public class CharacterEventContext
 {
     // In TurnStart and UndoRedo events, the InteractorState is the state of the character receiving the event
-    public CharacterState Self => InteractorState;
+    public CharacterState Self => _interactorState;
+    public bool IsInteractorsTurn => _interactorState.IsMyTurn;
 
     public readonly BattleEvent Event;
-    public readonly CharacterState InteractorState;
-    public readonly CharacterState TargetState;
+    private readonly CharacterState _interactorState;
+    private readonly CharacterState _targetState;
 
     public CharacterEventContext(BattleEvent @event, CharacterState interactorState, CharacterState targetState)
     {
         Event = @event;
-        InteractorState = interactorState;
-        TargetState = targetState;
+        _interactorState = interactorState;
+        _targetState = targetState;
     }
 
     public bool DidPlayerTurnStart()
@@ -21,7 +22,12 @@ public class CharacterEventContext
 
     public void Play()
     {
-        InteractorState.PlayEvent(this);
-        TargetState.PlayEvent(this);
+        _interactorState.PlayEvent(this);
+        _targetState.PlayEvent(this);
+    }
+
+    public void StackStatusOnTarget<TStatus>(int value) where TStatus : CharacterStatus, new()
+    {
+        _targetState.StackStatus<TStatus>(value);
     }
 }

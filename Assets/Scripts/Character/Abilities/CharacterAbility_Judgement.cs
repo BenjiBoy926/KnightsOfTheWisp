@@ -6,12 +6,12 @@ public class CharacterAbility_Judgement : CharacterAbility
 
     public override bool ShouldActivate(CharacterEventContext context)
     {
-        return context.Event.Type == BattleEvent.EventType.AfterInteraction && context.Event.IsAttack && context.InteractorState.Character.IsMyTurn;
+        return context.Event.Type == BattleEvent.EventType.AfterInteraction && context.Event.IsAttack && context.IsInteractorsTurn;
     }
 
     public override void Activate(CharacterEventContext context)
     {
-        context.TargetState.StackStatus<CharacterStatus_StrengthThisTurn>(_potency);
-        context.TargetState.StackStatus<CharacterStatus_DefenseThisTurn>(_potency);
+        context.StackStatusOnTarget<CharacterStatus_StrengthThisTurn>(_potency);
+        context.StackStatusOnTarget<CharacterStatus_DefenseThisTurn>(_potency);
     }
 }

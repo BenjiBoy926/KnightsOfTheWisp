@@ -10,6 +10,7 @@ public class CharacterState
     public bool IsAlive => Character && Character.IsAlive;
     public Vector2Int CurrentCell => Character ? Character.CurrentCell : default;
     public int CurrentHealth => Character ? Character.CurrentHealth : default;
+    public bool IsMyTurn => Character ? Character.IsMyTurn : false;
 
     public readonly Character Character;
     public int Health;
@@ -26,11 +27,12 @@ public class CharacterState
         if (character)
         {
             Health = character.CurrentHealth;
-            _basePower = character.BasePower;
             Energy = character.CurrentEnergy;
-            _statuses = character.CloneStatuses();
             Direction = character.GetDirection();
             Cell = character.CurrentCell;
+
+            _basePower = character.BasePower;
+            _statuses = character.CloneStatuses();
         }
     }
 
