@@ -35,7 +35,6 @@ public class Player : MonoBehaviour
     [SerializeField] private Faction _faction;
     [SerializeField] private AudioSource _cellHoverAudio;
     [SerializeField] private AudioClip _moveStartClip;
-    [SerializeField] private CharacterDetailPanel _detailPanel;
     [SerializeField] private bool _controlsEnemies = false;
 
     private Battle _battle;
@@ -60,11 +59,6 @@ public class Player : MonoBehaviour
         _actionTimer = GetComponent<PlayerActionTimer>();
         _rangeWarning = GetComponent<RangeWarningSystem>();
         _minimap = GetComponentInChildren<PlayerMinimap>(true);
-    }
-
-    private void Start()
-    {
-        _detailPanel.HideImmediately();
     }
 
     private void Update()
@@ -356,7 +350,6 @@ public class Player : MonoBehaviour
             _hoveredCharacter.RefreshRange();
         }
         RefreshWarningSystem();
-        RefreshDetailPanel();
         HoveredCharacterChanged.Invoke();
     }
 
@@ -371,7 +364,6 @@ public class Player : MonoBehaviour
         }
         _activeCharacter = activeCharacter;
         RefreshWarningSystem();
-        RefreshDetailPanel();
         if (_activeCharacter)
         {
             SetHoveredCharacter(null);
@@ -400,20 +392,6 @@ public class Player : MonoBehaviour
     private bool ShouldShowRangeWarnings(Character character)
     {
         return character && character.Faction == _faction;
-    }
-
-    private void RefreshDetailPanel()
-    {
-        if (_activeCharacter)
-        {
-            _detailPanel.Populate(_activeCharacter);
-            _detailPanel.Show();
-        }
-        else if (_hoveredCharacter)
-        {
-            _detailPanel.Populate(_hoveredCharacter);
-            _detailPanel.Show();
-        }
     }
 
     public bool IsTargettingOtherCharacter()
@@ -449,7 +427,6 @@ public class Player : MonoBehaviour
         }
         else
         {
-            _detailPanel.Hide();
             Deselect();
         }
         IsInputAllowedChanged.Invoke();

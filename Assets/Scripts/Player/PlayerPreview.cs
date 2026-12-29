@@ -3,8 +3,8 @@ using UnityEngine;
 [RequireComponent(typeof(Player))]
 public class PlayerPreview : MonoBehaviour
 {
-    [SerializeField] private CharacterDetailPanel _interactorPanel;
-    [SerializeField] private CharacterDetailPanel _targetPanel;
+    [SerializeField] private CharacterDetailPanel _primaryPanel;
+    [SerializeField] private CharacterDetailPanel _secondaryPanel;
     private Player _player;
 
     private void Awake()
@@ -14,68 +14,96 @@ public class PlayerPreview : MonoBehaviour
 
     private void Start()
     {
-        _targetPanel.HideImmediately();
-        Refresh();
+        _primaryPanel.HideImmediately();
+        _secondaryPanel.HideImmediately();
     }
 
     private void OnEnable()
     {
+        _player.HoveredCharacterChanged += OnHoveredCharacterChanged;
         _player.ActiveCharacterChanged += OnActiveCharacterChanged;
         _player.CharacterAtCurrentCellChanged += OnCharacterAtCurrentCellChanged;
+        _player.IsInputAllowedChanged += OnInputAllowedChanged;
     }
 
     private void OnDisable()
     {
+        _player.HoveredCharacterChanged -= OnHoveredCharacterChanged;
         _player.ActiveCharacterChanged -= OnActiveCharacterChanged;
         _player.CharacterAtCurrentCellChanged -= OnCharacterAtCurrentCellChanged;
+        _player.IsInputAllowedChanged -= OnInputAllowedChanged;
+    }
+
+    private void OnHoveredCharacterChanged()
+    {
+        PopulatePrimaryPanel(_player.HoveredCharacter);
     }
 
     private void OnActiveCharacterChanged()
     {
-        Refresh();
+        PopulatePrimaryPanel(_player.ActiveCharacter);
+        RefreshPreview();
     }
 
     private void OnCharacterAtCurrentCellChanged()
     {
-        Refresh();
+        RefreshPreview();
     }
 
-    private void Refresh()
+    private void OnInputAllowedChanged()
     {
-        if (ShouldBeEnabled())
+        if (!_player.IsInputAllowed)
         {
-            Enable();
+            _primaryPanel.Hide();
+            _secondaryPanel.Hide();
+        }
+    }
+
+    private void PopulatePrimaryPanel(Character character)
+    {
+        if (character)
+        {
+            _primaryPanel.Show();
+            _primaryPanel.Populate(character);
+        }
+    }
+
+    private void RefreshPreview()
+    {
+        if (ShouldPreviewBeEnabled())
+        {
+            EnablePreview();
         }
         else
         {
-            Disable();
+            DisablePreview();
         }
     }
 
-    private bool ShouldBeEnabled()
+    private bool ShouldPreviewBeEnabled()
     {
         return _player.ActiveCharacter;
     }
 
-    private void Enable()
+    private void EnablePreview()
     {
         InteractionResult result = InteractionResult.Calculate(_player.ActiveCharacter, _player.CharacterAtCurrentCell);
-        _interactorPanel.Preview(result.Interactor);
+        _primaryPanel.Preview(result.Interactor);
         if (_player.IsTargettingOtherCharacter())
         {
-            _targetPanel.Populate(_player.CharacterAtCurrentCell);
-            _targetPanel.Preview(result.Target);
-            _targetPanel.Show();
+            _secondaryPanel.Populate(_player.CharacterAtCurrentCell);
+            _secondaryPanel.Preview(result.Target);
+            _secondaryPanel.Show();
         }
         else
         {
-            _targetPanel.Hide();
+            _secondaryPanel.Hide();
         }
     }
 
-    private void Disable()
+    private void DisablePreview()
     {
-        _interactorPanel.ClearPreview();
-        _targetPanel.Hide();
+        _primaryPanel.ClearPreview();
+        _secondaryPanel.Hide();
     }
 }
