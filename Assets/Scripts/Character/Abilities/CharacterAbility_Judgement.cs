@@ -6,7 +6,7 @@ public class CharacterAbility_Judgement : CharacterAbility
 
     public override bool ShouldActivate(CharacterEventContext context)
     {
-        return context.Event.Type == BattleEvent.EventType.AfterInteraction && context.Event.IsAttack && context.IsInteractorsTurn;
+        return context.Type == BattleEvent.EventType.AfterInteraction && context.IsAttack && context.IsInteractorsTurn;
     }
 
     public override void Activate(CharacterEventContext context)
