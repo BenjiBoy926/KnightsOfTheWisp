@@ -267,6 +267,7 @@ public class Player : MonoBehaviour
     private void Deselect()
     {
         ClearPreview();
+        SetCharacterAtCurrentCell(null);
         SetHoveredCharacter(null);
         SetActiveCharacter(null);
     }
