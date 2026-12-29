@@ -12,7 +12,7 @@ public class CharacterStatus_StrengthThisTurn : CharacterStatus
         // we just do this because it is the most straightforward
         if (context.DidPlayerTurnStart())
         {
-            context.Self.RemoveStatus(GetType());
+            context.RemoveStatusFromSelf(GetType());
         }
     }
 }
