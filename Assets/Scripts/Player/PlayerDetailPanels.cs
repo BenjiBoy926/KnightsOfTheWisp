@@ -94,10 +94,12 @@ public class PlayerDetailPanels : MonoBehaviour
             _secondaryPanel.Populate(_player.CharacterAtCurrentCell);
             _secondaryPanel.Preview(result.Target);
             _secondaryPanel.Show();
+            _player.ActiveCharacter.PreviewInteraction(_player.CharacterAtCurrentCell);
         }
         else
         {
             _secondaryPanel.Hide();
+            _player.ActiveCharacter.ClearInteractionPreview();
         }
     }
 
