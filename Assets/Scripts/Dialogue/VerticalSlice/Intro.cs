@@ -62,7 +62,7 @@ namespace VerticalSlice
             yield return new WaitForSeconds(_alfredPause);
             yield return Alfred.Say("I'm bored.");
             yield return Alfred.Say("If something doesn't happen soon, I'm turning back.");
-            yield return Gregory.Say("Nonesense! We must stick together!");
+            yield return Gregory.Say("Nonsense! We must stick together!");
             yield return Hayden.Say("Shh!");
 
             yield return LightFadeInSequence();
