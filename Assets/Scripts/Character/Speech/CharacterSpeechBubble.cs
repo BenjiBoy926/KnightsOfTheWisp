@@ -55,10 +55,10 @@ public class CharacterSpeechBubble : MonoBehaviour
         _fullText = text;
         gameObject.SetActive(true);
 
+        Reposition();
         transform.DOKill();
         transform.DOScale(1, _repositionDuration);
 
-        Reposition();
         yield return ScrollText();
         yield return _continueMarker.Wait();
 
