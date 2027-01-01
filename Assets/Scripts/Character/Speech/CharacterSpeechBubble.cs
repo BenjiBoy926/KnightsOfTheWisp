@@ -68,12 +68,10 @@ public class CharacterSpeechBubble : MonoBehaviour
 
     private void Reposition()
     {
+        Vector2 pivot = CalculatePivot();
+
         Vector2 worldTargetPosition = _anchor.position;
         Vector2 screenTargetPosition = _character.WorldToScreen(worldTargetPosition);
-        Vector2 screenCenter = _canvas.pixelRect.center;
-        Vector2 targetToCenter = screenTargetPosition - screenCenter;
-        Vector2 targetToCenterSign = new(Mathf.Sign(targetToCenter.x), Mathf.Sign(targetToCenter.y));
-        Vector2 pivot = new(targetToCenterSign.x < 0 ? 0 : 1, targetToCenterSign.y < 0 ? 0 : 1);
 
         _rectTransform.pivot = pivot;
         _rectTransform.anchoredPosition = screenTargetPosition;
@@ -112,5 +110,15 @@ public class CharacterSpeechBubble : MonoBehaviour
             yield return null;
             elapsedTime = Time.time - startTime;
         }
+    }
+
+    private Vector2 CalculatePivot()
+    {
+        Vector2 worldTargetPosition = _character.Position;
+        Vector2 screenTargetPosition = _character.WorldToScreen(worldTargetPosition);
+        Vector2 screenCenter = _canvas.pixelRect.center;
+        Vector2 targetToCenter = screenTargetPosition - screenCenter;
+        Vector2 targetToCenterSign = new(Mathf.Sign(targetToCenter.x), Mathf.Sign(targetToCenter.y));
+        return new(targetToCenterSign.x < 0 ? 0 : 1, targetToCenterSign.y < 0 ? 0 : 1);
     }
 }
