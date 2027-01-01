@@ -114,8 +114,8 @@ public class CharacterSpeechBubble : MonoBehaviour
 
         // NOTE: add a step to convert screen to canvas
         Vector2 screenTargetPosition = _character.WorldToScreen(worldTargetPosition);
-        Vector2 screenCenter = _canvas.pixelRect.center;
-        Vector2 targetToCenter = screenTargetPosition - screenCenter;
+        Vector2 canvasCenter = _canvas.pixelRect.center;
+        Vector2 targetToCenter = screenTargetPosition - canvasCenter;
         Vector2 targetToCenterSign = new(Mathf.Sign(targetToCenter.x), Mathf.Sign(targetToCenter.y));
         return new(targetToCenterSign.x < 0 ? 0 : 1, targetToCenterSign.y < 0 ? 0 : 1);
     }
