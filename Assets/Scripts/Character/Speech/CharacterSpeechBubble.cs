@@ -69,12 +69,8 @@ public class CharacterSpeechBubble : MonoBehaviour
     private void Reposition()
     {
         Vector2 pivot = CalculatePivot();
-
-        Vector2 worldTargetPosition = _anchor.position;
-        Vector2 screenTargetPosition = _character.WorldToScreen(worldTargetPosition);
-
         _rectTransform.pivot = pivot;
-        _rectTransform.anchoredPosition = screenTargetPosition;
+        _rectTransform.anchoredPosition = CalculateTargetAnchoredPosition(pivot);
     }
 
     private IEnumerator ScrollText()
@@ -115,10 +111,25 @@ public class CharacterSpeechBubble : MonoBehaviour
     private Vector2 CalculatePivot()
     {
         Vector2 worldTargetPosition = _character.Position;
+
+        // NOTE: add a step to convert screen to canvas
         Vector2 screenTargetPosition = _character.WorldToScreen(worldTargetPosition);
         Vector2 screenCenter = _canvas.pixelRect.center;
         Vector2 targetToCenter = screenTargetPosition - screenCenter;
         Vector2 targetToCenterSign = new(Mathf.Sign(targetToCenter.x), Mathf.Sign(targetToCenter.y));
         return new(targetToCenterSign.x < 0 ? 0 : 1, targetToCenterSign.y < 0 ? 0 : 1);
+    }
+
+    private Vector2 CalculateTargetAnchoredPosition(Vector2 pivot)
+    {
+        Vector2 targetLocalPosition = _anchor.localPosition;
+        if (Mathf.Approximately(pivot.x, 1))
+        {
+            targetLocalPosition.x *= -1;
+        }
+        Vector2 targetWorldPosition = _anchor.parent.TransformPoint(targetLocalPosition);
+
+        // NOTE: add a step to convert screen to canvas
+        return _character.WorldToScreen(targetWorldPosition);
     }
 }
