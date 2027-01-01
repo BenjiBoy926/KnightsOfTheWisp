@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using TMPro;
+using TMPro.EditorUtilities;
 using UnityEngine;
 
 [RequireComponent(typeof(RectTransform))]
@@ -60,6 +61,8 @@ public class CharacterSpeechBubble : MonoBehaviour
 
     private void Reposition()
     {
+        Vector2 worldTargetPosition = _anchor.position;
+        Vector2 screenTargetPosition = _character.WorldToScreen(worldTargetPosition);
 
     }
 
@@ -96,40 +99,5 @@ public class CharacterSpeechBubble : MonoBehaviour
             yield return null;
             elapsedTime = Time.time - startTime;
         }
-    }
-
-    private Vector2 GetTargetScreenPosition(Vector2 speechBubbleSize)
-    {
-        Vector2 anchorScreenPos = GetAnchorScreenPosition();
-        Rect boundingRect = GetPositionRange(speechBubbleSize);
-        return Clamp(anchorScreenPos, boundingRect);
-    }
-
-    private Rect GetPositionRange(Vector2 speechBubbleSize)
-    {
-        Rect boundingRect = Rect.MinMaxRect(0, 0, Screen.width, Screen.height);
-        Vector2 screenPadding = new(_screenPadding, _screenPadding);
-        boundingRect.position += screenPadding;
-        boundingRect.size -= screenPadding * 2;
-        boundingRect.size -= speechBubbleSize;
-        return boundingRect;
-    }
-
-    private Vector2 Clamp(Vector2 point, Rect rect)
-    {
-        point.x = Mathf.Clamp(point.x, rect.xMin, rect.xMax);
-        point.y = Mathf.Clamp(point.y, rect.yMin, rect.yMax);
-        return point;
-    }
-
-    private Vector2 GetAnchorScreenPosition()
-    {
-        Vector2 worldPos = GetAnchorWorldPosition();
-        return _character.WorldToScreen(worldPos);
-    }
-
-    private Vector2 GetAnchorWorldPosition()
-    {
-        return _anchor.position;
     }
 }
