@@ -8,16 +8,13 @@ public class CharacterSpeechBubble : MonoBehaviour
 {
     [SerializeField] private TMP_Text _name;
     [SerializeField] private Transform _anchor;
-    [SerializeField] private float _minWidth = 100;
     [SerializeField] private float _timeBetweenCharacters = 0.05f;
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private float _repositionDuration = 0.1f;
     [SerializeField] private float _screenPadding = 10;
     private RectTransform _rectTransform;
     private CharacterSpeechBodyText _body;
-    private CharacterSpeechBubblePointer _pointer;
     private ContinueMarker _continueMarker;
-    private Vector2 _textPadding;
     private Character _character;
     private TweenCallback _disableAction;
     private string _fullText;
@@ -26,13 +23,10 @@ public class CharacterSpeechBubble : MonoBehaviour
     {
         _rectTransform = GetComponent<RectTransform>();
         _body = GetComponentInChildren<CharacterSpeechBodyText>();
-        _pointer = GetComponentInChildren<CharacterSpeechBubblePointer>();
         _continueMarker = GetComponentInChildren<ContinueMarker>(true);
         _character = GetComponentInParent<Character>();
         _name.text = _character.Name;
         _disableAction = () => gameObject.SetActive(false);
-
-        _textPadding = _rectTransform.sizeDelta - _body.Size;
 
         transform.localScale = Vector3.zero;
         gameObject.SetActive(false);
@@ -55,7 +49,6 @@ public class CharacterSpeechBubble : MonoBehaviour
 
         transform.DOKill();
         transform.DOScale(1, _repositionDuration);
-        _body.Resize(_fullText);
 
         Reposition();
         yield return ScrollText();
@@ -67,15 +60,7 @@ public class CharacterSpeechBubble : MonoBehaviour
 
     private void Reposition()
     {
-        Vector2 size = _body.Size + _textPadding;
-        size.x = Mathf.Max(size.x, _minWidth);
-        Vector2 position = GetTargetScreenPosition(size);
 
-        _rectTransform.anchoredPosition = position;
-        _rectTransform.DOSizeDelta(size, _repositionDuration);
-
-        Vector2 pointerTarget = GetAnchorScreenPosition();
-        _pointer.PointTo(pointerTarget, new(position, size));
     }
 
     private IEnumerator ScrollText()
