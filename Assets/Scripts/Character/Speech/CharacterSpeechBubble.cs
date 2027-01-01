@@ -17,6 +17,7 @@ public class CharacterSpeechBubble : MonoBehaviour
     private CharacterSpeechBodyText _body;
     private ContinueMarker _continueMarker;
     private Character _character;
+    private Canvas _canvas;
     private TweenCallback _disableAction;
     private string _fullText;
 
@@ -26,6 +27,7 @@ public class CharacterSpeechBubble : MonoBehaviour
         _body = GetComponentInChildren<CharacterSpeechBodyText>();
         _continueMarker = GetComponentInChildren<ContinueMarker>(true);
         _character = GetComponentInParent<Character>();
+        _canvas = GetComponentInParent<Canvas>();
         _name.text = _character.Name;
         _disableAction = () => gameObject.SetActive(false);
 
@@ -41,6 +43,11 @@ public class CharacterSpeechBubble : MonoBehaviour
     private void OnDisable()
     {
         Fullscreen.Changed -= Reposition;
+    }
+
+    private void Update()
+    {
+        Reposition();
     }
 
     public IEnumerator GetDisplaySequence(string text)
@@ -63,7 +70,13 @@ public class CharacterSpeechBubble : MonoBehaviour
     {
         Vector2 worldTargetPosition = _anchor.position;
         Vector2 screenTargetPosition = _character.WorldToScreen(worldTargetPosition);
+        Vector2 screenCenter = _canvas.pixelRect.center;
+        Vector2 targetToCenter = screenTargetPosition - screenCenter;
+        Vector2 targetToCenterSign = new(Mathf.Sign(targetToCenter.x), Mathf.Sign(targetToCenter.y));
+        Vector2 pivot = new(targetToCenterSign.x < 0 ? 0 : 1, targetToCenterSign.y < 0 ? 0 : 1);
 
+        _rectTransform.pivot = pivot;
+        _rectTransform.anchoredPosition = screenTargetPosition;
     }
 
     private IEnumerator ScrollText()
