@@ -9,10 +9,10 @@ public class CharacterSpeechBubble : MonoBehaviour
 {
     [SerializeField] private TMP_Text _name;
     [SerializeField] private Transform _anchor;
+    [SerializeField] private RectTransform _pointer;
     [SerializeField] private float _timeBetweenCharacters = 0.05f;
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private float _repositionDuration = 0.1f;
-    [SerializeField] private float _screenPadding = 10;
     private RectTransform _rectTransform;
     private CharacterSpeechBodyText _body;
     private ContinueMarker _continueMarker;
@@ -71,6 +71,10 @@ public class CharacterSpeechBubble : MonoBehaviour
         Vector2 pivot = CalculatePivot();
         _rectTransform.pivot = pivot;
         _rectTransform.anchoredPosition = CalculateTargetAnchoredPosition(pivot);
+
+        _pointer.anchorMin = _pointer.anchorMax = pivot;
+        _pointer.anchoredPosition = Vector2.zero;
+        _pointer.up = 2 * pivot - Vector2.one;
     }
 
     private IEnumerator ScrollText()
