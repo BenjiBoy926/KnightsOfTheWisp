@@ -1,8 +1,6 @@
 using DG.Tweening;
 using System.Collections;
 using TMPro;
-using TMPro.EditorUtilities;
-using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(RectTransform))]
