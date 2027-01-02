@@ -97,6 +97,7 @@ public class CharacterSpeechBubble : MonoBehaviour
         {
             char c = _fullText[i];
             _body.Append(c);
+            _audioSource.pitch = 1 + Random.Range(-_pitchVariance, _pitchVariance);
             _audioSource.Play();
             yield return YieldOneCharacter();
         }
