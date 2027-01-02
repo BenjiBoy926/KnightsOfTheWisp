@@ -143,8 +143,7 @@ public class CharacterSpeechBubble : MonoBehaviour
 
     private Vector2 ScreenToCanvas(Vector2 screenPoint)
     {
-        // This logic does not work yet
-        // RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasTransform, screenPoint, _canvas.worldCamera, out Vector2 localPoint);
-        return screenPoint;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasTransform, screenPoint, _canvas.worldCamera, out Vector2 localPoint);
+        return localPoint;
     }
 }
