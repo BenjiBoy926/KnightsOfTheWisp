@@ -121,7 +121,7 @@ public class CharacterSpeechBubble : MonoBehaviour
         Vector2 canvasCenter = _canvas.pixelRect.center;
         Vector2 targetToCenter = screenTargetPosition - canvasCenter;
         Vector2 targetToCenterSign = new(Mathf.Sign(targetToCenter.x), Mathf.Sign(targetToCenter.y));
-        return new(targetToCenterSign.x < 0 ? 0 : 1, targetToCenterSign.y < 0 ? 0 : 1);
+        return (targetToCenterSign + Vector2.one) / 2f;
     }
 
     private Vector2 CalculateTargetAnchoredPosition(Vector2 pivot)
