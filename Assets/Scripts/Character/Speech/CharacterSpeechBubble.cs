@@ -2,6 +2,7 @@ using DG.Tweening;
 using System.Collections;
 using TMPro;
 using TMPro.EditorUtilities;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(RectTransform))]
@@ -13,8 +14,10 @@ public class CharacterSpeechBubble : MonoBehaviour
     [SerializeField] private float _timeBetweenCharacters = 0.05f;
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private float _repositionDuration = 0.1f;
+    [SerializeField] private float _minWidth = 100;
     private RectTransform _rectTransform;
     private CharacterSpeechBodyText _body;
+    private Vector2 _textPadding;
     private ContinueMarker _continueMarker;
     private Character _character;
     private Canvas _canvas;
@@ -30,6 +33,8 @@ public class CharacterSpeechBubble : MonoBehaviour
         _canvas = GetComponentInParent<Canvas>();
         _name.text = _character.Name;
         _disableAction = () => gameObject.SetActive(false);
+
+        _textPadding = _rectTransform.sizeDelta - _body.Size;
 
         transform.localScale = Vector3.zero;
         gameObject.SetActive(false);
@@ -55,8 +60,9 @@ public class CharacterSpeechBubble : MonoBehaviour
         _fullText = text;
         gameObject.SetActive(true);
 
-        Reposition();
         transform.DOKill();
+        Resize();
+        Reposition();
         transform.DOScale(1, _repositionDuration);
 
         yield return ScrollText();
@@ -64,6 +70,15 @@ public class CharacterSpeechBubble : MonoBehaviour
 
         transform.DOKill();
         transform.DOScale(0, _repositionDuration).OnComplete(_disableAction);
+    }
+
+    private void Resize()
+    {
+        _body.Resize(_fullText);
+
+        Vector2 mySize = _body.Size + _textPadding;
+        mySize.x = Mathf.Max(mySize.x, _minWidth);
+        _rectTransform.DOSizeDelta(mySize, _repositionDuration);
     }
 
     private void Reposition()
