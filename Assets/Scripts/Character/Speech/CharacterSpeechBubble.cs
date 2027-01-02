@@ -21,6 +21,7 @@ public class CharacterSpeechBubble : MonoBehaviour
     private ContinueMarker _continueMarker;
     private Character _character;
     private Canvas _canvas;
+    private RectTransform _canvasTransform;
     private TweenCallback _disableAction;
     private string _fullText;
 
@@ -31,6 +32,7 @@ public class CharacterSpeechBubble : MonoBehaviour
         _continueMarker = GetComponentInChildren<ContinueMarker>(true);
         _character = GetComponentInParent<Character>();
         _canvas = GetComponentInParent<Canvas>();
+        _canvasTransform = _canvas.transform as RectTransform;
         _name.text = _character.Name;
         _disableAction = () => gameObject.SetActive(false);
 
@@ -38,16 +40,6 @@ public class CharacterSpeechBubble : MonoBehaviour
 
         transform.localScale = Vector3.zero;
         gameObject.SetActive(false);
-    }
-
-    private void OnEnable()
-    {
-        Fullscreen.Changed += Reposition;
-    }
-
-    private void OnDisable()
-    {
-        Fullscreen.Changed -= Reposition;
     }
 
     private void Update()
@@ -129,12 +121,10 @@ public class CharacterSpeechBubble : MonoBehaviour
 
     private Vector2 CalculatePivot()
     {
-        Vector2 worldTargetPosition = _character.Position;
-
-        // NOTE: add a step to convert screen to canvas
-        Vector2 screenTargetPosition = _character.WorldToScreen(worldTargetPosition);
-        Vector2 canvasCenter = _canvas.pixelRect.center;
-        Vector2 targetToCenter = screenTargetPosition - canvasCenter;
+        Vector2 targetWorldPosition = _character.Position;
+        Vector2 targetScreenPosition = _character.WorldToScreen(targetWorldPosition);
+        Vector2 screenCenter = new Vector2(Screen.width, Screen.height) / 2f;
+        Vector2 targetToCenter = targetScreenPosition - screenCenter;
         Vector2 targetToCenterSign = new(Mathf.Sign(targetToCenter.x), Mathf.Sign(targetToCenter.y));
         return (targetToCenterSign + Vector2.one) / 2f;
     }
@@ -147,8 +137,14 @@ public class CharacterSpeechBubble : MonoBehaviour
             targetLocalPosition.x *= -1;
         }
         Vector2 targetWorldPosition = _anchor.parent.TransformPoint(targetLocalPosition);
+        Vector2 targetScreenPosition = _character.WorldToScreen(targetWorldPosition);
+        return ScreenToCanvas(targetScreenPosition);
+    }
 
-        // NOTE: add a step to convert screen to canvas
-        return _character.WorldToScreen(targetWorldPosition);
+    private Vector2 ScreenToCanvas(Vector2 screenPoint)
+    {
+        // This logic does not work yet
+        // RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasTransform, screenPoint, _canvas.worldCamera, out Vector2 localPoint);
+        return screenPoint;
     }
 }
