@@ -210,11 +210,11 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 7c56e629966e10c4cbb58c8f5df24bb3, type: 3}
+  m_audioClip: {fileID: 8300000, guid: e7fe6fec86c9917439f0addcd7fb73d4, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

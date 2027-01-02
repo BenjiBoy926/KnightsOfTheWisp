@@ -9,10 +9,16 @@ public class CharacterSpeechBubble : MonoBehaviour
     [SerializeField] private TMP_Text _name;
     [SerializeField] private Transform _anchor;
     [SerializeField] private RectTransform _pointer;
+
+    [Space]
     [SerializeField] private float _timeBetweenCharacters = 0.05f;
-    [SerializeField] private AudioSource _audioSource;
     [SerializeField] private float _repositionDuration = 0.1f;
     [SerializeField] private float _minWidth = 100;
+
+    [Space]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private float _pitchVariance = 0.1f;
+
     private RectTransform _rectTransform;
     private CharacterSpeechBodyText _body;
     private Vector2 _textPadding;
@@ -85,16 +91,15 @@ public class CharacterSpeechBubble : MonoBehaviour
     private IEnumerator ScrollText()
     {
         _body.Clear();
-        _audioSource.Play();
 
         _continueMarker.Listen();
         for (int i = 0; i < _fullText.Length && !_continueMarker.Continue; i++)
         {
             char c = _fullText[i];
             _body.Append(c);
+            _audioSource.Play();
             yield return YieldOneCharacter();
         }
-        _audioSource.Stop();
 
         if (_continueMarker.Continue)
         {

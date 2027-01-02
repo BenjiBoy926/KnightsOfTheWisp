@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3595441044946160068, guid: e378b6fd4e989aa4eb14d256e961cfcb, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 9cb02d267050c5544b13501b94639d15, type: 3}
     - target: {fileID: 6488659438344168918, guid: e378b6fd4e989aa4eb14d256e961cfcb, type: 3}
       propertyPath: _name
       value: Gregory

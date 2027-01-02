@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: _name
       value: Alfred
       objectReference: {fileID: 0}
+    - target: {fileID: 5343942600130749977, guid: 6864bbdc36a816042a5241943d7c5ce1, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: f1424f36d651b1445887a4694c2f73a1, type: 3}
     - target: {fileID: 7225956596583314917, guid: 6864bbdc36a816042a5241943d7c5ce1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

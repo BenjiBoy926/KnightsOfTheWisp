@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Robin
       objectReference: {fileID: 0}
+    - target: {fileID: 2630298039668137319, guid: a4833b4fb7eb38e4dab55a662163f3c8, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7f209ba641b8cfb4c8a2aea12889aff4, type: 3}
     - target: {fileID: 5722238754598302069, guid: a4833b4fb7eb38e4dab55a662163f3c8, type: 3}
       propertyPath: _name
       value: Robin

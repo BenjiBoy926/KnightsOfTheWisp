@@ -291,10 +291,11 @@ MonoBehaviour:
   _name: {fileID: 3337572845597729610}
   _anchor: {fileID: 0}
   _pointer: {fileID: 3495080127346331537}
-  _timeBetweenCharacters: 0.025
-  _audioSource: {fileID: 0}
+  _timeBetweenCharacters: 0.045
   _repositionDuration: 0.1
   _minWidth: 200
+  _audioSource: {fileID: 0}
+  _pitchVariance: 0.1
 --- !u!1 &5342317778002706022
 GameObject:
   m_ObjectHideFlags: 0
