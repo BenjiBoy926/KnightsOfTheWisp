@@ -136,9 +136,15 @@ public class CharacterSpeechBubble : MonoBehaviour
         {
             targetLocalPosition.x *= -1;
         }
+
         Vector2 targetWorldPosition = _anchor.parent.TransformPoint(targetLocalPosition);
         Vector2 targetScreenPosition = _character.WorldToScreen(targetWorldPosition);
-        return ScreenToCanvas(targetScreenPosition);
+        Vector2 targetCanvasPosition = ScreenToCanvas(targetScreenPosition);
+
+        Rect rect = _canvasTransform.rect;
+        targetCanvasPosition.x = Mathf.Clamp(targetCanvasPosition.x, rect.xMin, rect.xMax);
+        targetCanvasPosition.y = Mathf.Clamp(targetCanvasPosition.y, rect.yMin, rect.yMax);
+        return targetCanvasPosition;
     }
 
     private Vector2 ScreenToCanvas(Vector2 screenPoint)
