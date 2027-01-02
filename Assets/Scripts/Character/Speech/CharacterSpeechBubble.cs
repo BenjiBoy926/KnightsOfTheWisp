@@ -1,6 +1,8 @@
 using DG.Tweening;
 using System.Collections;
 using TMPro;
+using TMPro.EditorUtilities;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [RequireComponent(typeof(RectTransform))]
@@ -8,17 +10,18 @@ public class CharacterSpeechBubble : MonoBehaviour
 {
     [SerializeField] private TMP_Text _name;
     [SerializeField] private Transform _anchor;
-    [SerializeField] private float _minWidth = 100;
+    [SerializeField] private RectTransform _pointer;
     [SerializeField] private float _timeBetweenCharacters = 0.05f;
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private float _repositionDuration = 0.1f;
-    [SerializeField] private float _screenPadding = 10;
+    [SerializeField] private float _minWidth = 100;
     private RectTransform _rectTransform;
     private CharacterSpeechBodyText _body;
-    private CharacterSpeechBubblePointer _pointer;
-    private ContinueMarker _continueMarker;
     private Vector2 _textPadding;
+    private ContinueMarker _continueMarker;
     private Character _character;
+    private Canvas _canvas;
+    private RectTransform _canvasTransform;
     private TweenCallback _disableAction;
     private string _fullText;
 
@@ -26,9 +29,10 @@ public class CharacterSpeechBubble : MonoBehaviour
     {
         _rectTransform = GetComponent<RectTransform>();
         _body = GetComponentInChildren<CharacterSpeechBodyText>();
-        _pointer = GetComponentInChildren<CharacterSpeechBubblePointer>();
         _continueMarker = GetComponentInChildren<ContinueMarker>(true);
         _character = GetComponentInParent<Character>();
+        _canvas = GetComponentInParent<Canvas>();
+        _canvasTransform = _canvas.transform as RectTransform;
         _name.text = _character.Name;
         _disableAction = () => gameObject.SetActive(false);
 
@@ -38,14 +42,9 @@ public class CharacterSpeechBubble : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private void OnEnable()
+    private void Update()
     {
-        Fullscreen.Changed += Reposition;
-    }
-
-    private void OnDisable()
-    {
-        Fullscreen.Changed -= Reposition;
+        Reposition();
     }
 
     public IEnumerator GetDisplaySequence(string text)
@@ -54,10 +53,10 @@ public class CharacterSpeechBubble : MonoBehaviour
         gameObject.SetActive(true);
 
         transform.DOKill();
-        transform.DOScale(1, _repositionDuration);
-        _body.Resize(_fullText);
-
+        Resize();
         Reposition();
+        transform.DOScale(1, _repositionDuration);
+
         yield return ScrollText();
         yield return _continueMarker.Wait();
 
@@ -65,17 +64,24 @@ public class CharacterSpeechBubble : MonoBehaviour
         transform.DOScale(0, _repositionDuration).OnComplete(_disableAction);
     }
 
+    private void Resize()
+    {
+        _body.Resize(_fullText);
+
+        Vector2 mySize = _body.Size + _textPadding;
+        mySize.x = Mathf.Max(mySize.x, _minWidth);
+        _rectTransform.DOSizeDelta(mySize, _repositionDuration);
+    }
+
     private void Reposition()
     {
-        Vector2 size = _body.Size + _textPadding;
-        size.x = Mathf.Max(size.x, _minWidth);
-        Vector2 position = GetTargetScreenPosition(size);
+        Vector2 pivot = CalculatePivot();
+        _rectTransform.pivot = pivot;
+        _rectTransform.anchoredPosition = CalculateTargetAnchoredPosition(pivot);
 
-        _rectTransform.anchoredPosition = position;
-        _rectTransform.DOSizeDelta(size, _repositionDuration);
-
-        Vector2 pointerTarget = GetAnchorScreenPosition();
-        _pointer.PointTo(pointerTarget, new(position, size));
+        _pointer.anchorMin = _pointer.anchorMax = pivot;
+        _pointer.anchoredPosition = Vector2.zero;
+        _pointer.up = 2 * pivot - Vector2.one;
     }
 
     private IEnumerator ScrollText()
@@ -113,38 +119,37 @@ public class CharacterSpeechBubble : MonoBehaviour
         }
     }
 
-    private Vector2 GetTargetScreenPosition(Vector2 speechBubbleSize)
+    private Vector2 CalculatePivot()
     {
-        Vector2 anchorScreenPos = GetAnchorScreenPosition();
-        Rect boundingRect = GetPositionRange(speechBubbleSize);
-        return Clamp(anchorScreenPos, boundingRect);
+        Vector2 targetWorldPosition = _character.Position;
+        Vector2 targetScreenPosition = _character.WorldToScreen(targetWorldPosition);
+        Vector2 screenCenter = new Vector2(Screen.width, Screen.height) / 2f;
+        Vector2 targetToCenter = targetScreenPosition - screenCenter;
+        Vector2 targetToCenterSign = new(Mathf.Sign(targetToCenter.x), Mathf.Sign(targetToCenter.y));
+        return (targetToCenterSign + Vector2.one) / 2f;
     }
 
-    private Rect GetPositionRange(Vector2 speechBubbleSize)
+    private Vector2 CalculateTargetAnchoredPosition(Vector2 pivot)
     {
-        Rect boundingRect = Rect.MinMaxRect(0, 0, Screen.width, Screen.height);
-        Vector2 screenPadding = new(_screenPadding, _screenPadding);
-        boundingRect.position += screenPadding;
-        boundingRect.size -= screenPadding * 2;
-        boundingRect.size -= speechBubbleSize;
-        return boundingRect;
+        Vector2 targetLocalPosition = _anchor.localPosition;
+        if (Mathf.Approximately(pivot.x, 1))
+        {
+            targetLocalPosition.x *= -1;
+        }
+
+        Vector2 targetWorldPosition = _anchor.parent.TransformPoint(targetLocalPosition);
+        Vector2 targetScreenPosition = _character.WorldToScreen(targetWorldPosition);
+        Vector2 targetCanvasPosition = ScreenToCanvas(targetScreenPosition);
+
+        Rect rect = _canvasTransform.rect;
+        targetCanvasPosition.x = Mathf.Clamp(targetCanvasPosition.x, rect.xMin, rect.xMax);
+        targetCanvasPosition.y = Mathf.Clamp(targetCanvasPosition.y, rect.yMin, rect.yMax);
+        return targetCanvasPosition;
     }
 
-    private Vector2 Clamp(Vector2 point, Rect rect)
+    private Vector2 ScreenToCanvas(Vector2 screenPoint)
     {
-        point.x = Mathf.Clamp(point.x, rect.xMin, rect.xMax);
-        point.y = Mathf.Clamp(point.y, rect.yMin, rect.yMax);
-        return point;
-    }
-
-    private Vector2 GetAnchorScreenPosition()
-    {
-        Vector2 worldPos = GetAnchorWorldPosition();
-        return _character.WorldToScreen(worldPos);
-    }
-
-    private Vector2 GetAnchorWorldPosition()
-    {
-        return _anchor.position;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasTransform, screenPoint, _canvas.worldCamera, out Vector2 localPoint);
+        return localPoint;
     }
 }
